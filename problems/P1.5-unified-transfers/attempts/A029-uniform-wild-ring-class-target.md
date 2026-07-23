@@ -241,6 +241,12 @@ branch, and (A029.15) is precisely the exposed additive
 The result is nevertheless important as a target theorem: it removes the
 uniform prescribed-order construction gap completely.
 
+A030 subsequently proves the exact source-side consequence. Formula
+(A029.14) has \(r\)-adic valuation one, so (A029.10) is the unique Sylow
+\(r\)-subgroup of the whole class group. A polynomial-time nonzero evaluator
+into this target is therefore polynomial-time equivalent to source ECDLP.
+This confirms, rather than weakens, A029's target-only boundary.
+
 ## 9. Infinite-family validation
 
 `code/construct_sg30_ring_class_target.py` implements the constructor and

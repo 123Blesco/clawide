@@ -35,7 +35,7 @@ source DLP.
 
 ## Execution log
 
-- [EMPIRICAL: literature and structure scan on 2026-06-26] No evaluator was
+- [EMPIRICAL: literature and structure scan on 2026-07-22] No evaluator was
   identified; only the target-side subexponential algorithm was verified.
 - [PROVED] A003 shows that the annihilator, cyclic kernel, and kernel-isogeny
   quotient of a nonzero point all forget which generator of the order-$r$
@@ -72,7 +72,7 @@ source DLP.
 - [PROVED] A017 shows that canonical residue representatives in the explicit
   Buell formula have point-dependent discriminants and do not land in one
   class group.
-- [EMPIRICAL: bounded literature search on 2026-07-10] A018 found only
+- [EMPIRICAL: bounded literature search on 2026-07-22] A018 found only
   characteristic-zero point-to-class pairings and finite-field class actions
   in the reverse direction, not the required direct cross-characteristic map.
 - [PROVED] A019 gives a uniform exact order-$r$ ideal class in discriminant
@@ -82,7 +82,7 @@ source DLP.
   finds much smaller exact-order toy targets: every least qualifying
   discriminant has class number $r$ and $0.684711\le|\Delta|/r^2\le2.555556$.
   The exhaustive search is not a uniform polynomial-time construction.
-- [EMPIRICAL: bounded primary-source search on 2026-07-10] A021 found
+- [EMPIRICAL: bounded primary-source search on 2026-07-22] A021 found
   prescribed-order existence theorems and $n$-th-power discriminant families,
   but no uniform polynomial-bit exact-order constructor.  This target-only
   gap is separate from the evaluator; A004 supplies a succinct ray target,
@@ -141,6 +141,18 @@ source DLP.
   \(-4r^4\), and the reduced form
   \([r^2,2r,r^2+1]\) has exact class order \(r\). This construction is
   unconditional, uniform, and has \(\Theta(\log r)\)-bit output.
+- [PROVED] A030 proves that a polynomial-time nonzero evaluator into this
+  target exists if and only if source ECDLP is polynomial-time solvable. The
+  class number contains exactly one factor of \(r\), so every nonzero image
+  lands in the explicit wild line.
+- [PROVED] A031 classifies arbitrary evaluators into every
+  polynomial-dimensional same-characteristic affine target: an order-\(r\)
+  image matrix forces anomalous trace one when \(r=p\), and forces
+  polynomial embedding degree when \(r\ne p\).
+- [PROVED] A032 combines A028 and A031. The only ordinary-class endpoint not
+  reduced to a polynomial scalar solver or MOV/Frey--Rück is a
+  cross-characteristic multiplicative representation converter. Its
+  construction or unconditional coordinate-aware exclusion remains SG-39.
 
 ## Falsifier
 

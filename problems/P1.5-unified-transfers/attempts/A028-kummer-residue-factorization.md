@@ -393,6 +393,14 @@ target nor uses such a construction.
 A029 subsequently closes that separate target-only problem by taking the
 Gaussian order of conductor \(r^2\). This does not alter any A028 proof.
 
+A031 subsequently sharpens A028's endpoint caveat. If the finite/local
+post-character has source characteristic and a polynomial-size faithful
+matrix representation, its order-\(r\) image forces anomalous trace one or
+polynomial embedding degree, without inspecting the source evaluator. Thus
+A032 leaves only a multiplicative post-character in characteristic
+\(\ell\ne p\) as the ordinary-class residual. A028 itself remains the
+class-layer factorization used in that trichotomy.
+
 ## 9. Infinite-family and computation check
 
 - [CITED] Lim proves that, for every squarefree odd integer \(n>1\), there
