@@ -14,4 +14,18 @@
 - [x] **SG-09.** Prove or refute $\operatorname{sd}_{\mathrm{grevlex}}=q$ for the deterministic quadratic construction. Proved conditionally on field-equation nonredundancy, with an unconditional upper bound $\operatorname{sd}\le q$.
 - [x] **SG-10.** Relate the general Weil-restriction regularity bounds of Caminata–Ceria–Gorla and the solving-degree bounds of Caminata–Gorla and Salizzoni to explicit Semaev parameters, without identifying regularity with solving degree.
 - [x] **SG-11.** Refuted automatic field-equation nonredundancy with an infinite genuine-Semaev family for every $q\equiv3\pmod4$, $q\ge7$, and an exact $q=7$ certificate.
-- [ ] **SG-12.** Find a constant-degree replacement family, or a counterexample to one, for $n=3,m=2$ and then $m>2$. A bounded four-case check found degree-at-most-3 core bases and degree-at-most-2 remainders, but no universal proof was attempted.
+- [x] **SG-12.** Extend the constant-degree replacement family through
+  \(n=3,m=2\). A006 proves the stronger result for every extension degree
+  at \(m=2\), with
+  \(\operatorname{sd}\le\max\{q,5\}\).
+- [x] **SG-13.** Give a literal all-parameter bound. A007 proves
+  \(d_{\mathrm{reg}}\le m(q-1)+1\) and
+  \(\operatorname{sd}\le\max\{m(q-1)+2,m2^{m-1}\}\), resolving the formal
+  question without a first-fall assumption.
+- [x] **SG-14.** Improve the global bound for \(m>2\) with a
+  constant-degree or otherwise cryptanalytically meaningful mutant family,
+  or prove that such an improvement fails for a specified family. A008 proves
+  the stronger general obstruction \(\operatorname{sd}\ge q\) for every
+  proper core with \(n<m\), and an exact \(m=3\) family with
+  \(d_{\mathrm{ff}}=14\) and
+  \(q\le\operatorname{sd}\le2q+2\).

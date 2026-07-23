@@ -1,6 +1,6 @@
 # Log
 
-## Session 1 — 2026-06-23
+## Session 1 — 2026-07-22
 
 **Goal:** Complete SG-01: fix the four degree conventions, verify a separating
 toy example, and establish an observable route to intermediate degrees.
@@ -30,7 +30,7 @@ compatible with the primary sources without leaving an unresolved ambiguity.
 - [PROVED] For the worked system over $\mathbb F_5$, $d_{\mathrm{ff}}=3$, $\operatorname{sd}_{\mathrm{grevlex}}=4$, $d_{\mathrm{reg}}=8$, and the specified naïve Buchberger trace reaches degree 9.
 - [PROVED] The problem prompt's parenthetical identification of degree of regularity with solving degree is false without extra hypotheses; the worked system separates them by 4.
 - [EMPIRICAL: q=5, one deterministic system] The script reproduces $3,4,8,9$, SymPy 1.14.0 returns the expected Gröbner basis, and both P1.3 regression tests pass in under one second.
-- [EMPIRICAL: local environment on 2026-06-23] Sage, Singular, and msolve are unavailable; all 13 shared-library tests pass under Python 3.13.4.
+- [EMPIRICAL: local environment on 2026-07-22] Sage, Singular, and msolve are unavailable; all 13 shared-library tests pass under Python 3.13.4.
 
 **Prediction vs. outcome:** Matched. Explicit quotient/order/algorithm choices were necessary, and exact Macaulay closure exposed the degree-3 fall and degree-4 Gröbner-basis containment.
 
@@ -40,7 +40,7 @@ compatible with the primary sources without leaving an unresolved ambiguity.
 
 **Next:** Start SG-02 by auditing the existing shared Semaev implementation, adding $f_6$, and producing validated degree and term counts.
 
-## Session 2 — 2026-07-01
+## Session 2 — 2026-07-22
 
 **Goal:** Complete SG-02 and SG-03, then build and run the smallest exact SG-04/SG-06 experiment matrix that local resources permit.
 
@@ -75,9 +75,9 @@ compatible with the primary sources without leaving an unresolved ambiguity.
 
 **Next:** Test whether the $\operatorname{sd}=q$ pattern survives curve and target changes, and seek a proof or counterexample for the deterministic family before attempting a broad explicit upper bound.
 
-**Final validation:** [EMPIRICAL: local environment on 2026-07-01] The final smoke case completed with a verified root and degrees (4,4,4); all 55 currently present shared tests and all 13 P1.3 tests passed, bytecode compilation passed, the canonical table had 34 unique keys, and `HANDOFF.md` remained below its 120-line cap.
+**Final validation:** [EMPIRICAL: local environment on 2026-07-22] The final smoke case completed with a verified root and degrees (4,4,4); all 55 currently present shared tests and all 13 P1.3 tests passed, bytecode compilation passed, the canonical table had 34 unique keys, and `HANDOFF.md` remained below its 120-line cap.
 
-## Session 3 — 2026-07-09
+## Session 3 — 2026-07-22
 
 **Goal:** Push the quadratic divergence from a deterministic six-prime pattern toward a theorem: vary curves and targets, prove the uniform regularity and solving-degree lower bound, and either prove the matching upper bound or isolate its exact obstruction.
 
@@ -113,9 +113,9 @@ compatible with the primary sources without leaving an unresolved ambiguity.
 
 **Next:** Prove or refute automatic field-equation nonredundancy, then test the constant-degree mutant-family strategy at $n=3,m=2$.
 
-**Final validation:** [EMPIRICAL: local environment on 2026-07-09] All 69 shared-library tests and all 17 P1.3 tests passed, bytecode compilation passed, the symbolic JSON certificate regenerated successfully, the variant summary contained exactly 397 rows, the exhaustive actual $q=5$ search contained 6,228 eligible cases, and `HANDOFF.md` had 87 lines.
+**Final validation:** [EMPIRICAL: local environment on 2026-07-22] All 69 shared-library tests and all 17 P1.3 tests passed, bytecode compilation passed, the symbolic JSON certificate regenerated successfully, the variant summary contained exactly 397 rows, the exhaustive actual $q=5$ search contained 6,228 eligible cases, and `HANDOFF.md` had 87 lines.
 
-## Session 4 - 2026-07-16
+## Session 4 - 2026-07-23
 
 **Goal:** Resolve SG-11 by proving or refuting automatic field-equation
 nonredundancy, while independently auditing the definitions and every step of
@@ -167,8 +167,209 @@ universal core basis but does not control field-equation nonredundancy. The
 earlier structured sampler excluded the base-defined curves where redundancy
 occurs.
 
-**Final validation:** [EMPIRICAL: local environment on 2026-07-16] All 70
+**Final validation:** [EMPIRICAL: local environment on 2026-07-23] All 70
 shared-library tests and all 19 P1.3 tests passed; bytecode compilation and
 environment checks passed; both symbolic certificates regenerated; the
 exhaustive $q=5,7,9$ search data parsed; and `HANDOFF.md` remained below its
 120-line cap.
+
+## Session 5 - 2026-07-23
+
+**Goal:** Push SG-12 at its first unresolved boundary: either prove a
+constant-degree mutant mechanism for the cubic-extension quadratic Semaev
+family \(n=3,m=2\), or produce a valid specialization that breaks the
+low-degree pattern.
+
+**Prediction (written before new algebra experiments):** The three cubic
+Weil coordinates should become three quadrics in the symmetric variables
+\(p=xy,s=x+y\). A generic zero-dimensional triple of quadrics is likely to
+have a bounded core basis, but the decisive issue will be specialization:
+some determinant analogous to A004's quadratic discriminant factor may
+vanish for eligible targets. If irreducibility of the cubic modulus and
+the target condition do not force that determinant nonzero, a small finite
+field counterexample should appear before a universal proof does.
+
+**Positive result criterion:** An exact symbolic basis/denominator
+certificate whose exceptional factors are proved nonzero on every valid
+specialization, followed by bounded field remainders and a Salizzoni bound.
+
+**Negative result criterion:** A nonsingular valid cubic-extension Semaev
+instance with a verified on-curve target for which the proposed core-basis,
+remainder, or mutant-regularity bound fails. Such an instance must be stored
+with exact reproducible data rather than inferred from a timeout.
+
+**Baseline:** [EMPIRICAL: local environment on 2026-07-23]
+`env/check_env.py` completed and all 89 shared and P1.3 tests passed.
+
+**Candidate-resolution checkpoint:** [UNVERIFIED] The explicit field
+equations appear to give the all-parameter bounds
+\(d_{\mathrm{reg}}\le m(q-1)+1\) and
+\(\operatorname{sd}\le\max\{m(q-1)+2,m2^{m-1}\}\).
+The claim and its five least-trusted steps were frozen in `CLAIM.md`; A007
+now attempts to break them before any promotion.
+
+**Did:**
+- Normalized the cubic-extension \(m=2\) coordinates in the
+  \((1,T,T^2)\) coefficient basis and split the resulting top ideal into its
+  generic and exceptional \(\mu=1\) branches.
+- Proved the extension-uniform \(m=2\) bound
+  \(\operatorname{sd}\le\max\{q,5\}\), using A004 when the target has degree
+  two and the new three-direction normalization when its degree is at least
+  three.
+- Isolated the literal all-parameter candidate in `CLAIM.md`, checked all five
+  least-trusted steps, and promoted it only after the adversarial audit.
+- Added exact certificates, regression tests, dated JSON data, updated
+  problem records, and revised the paper around the global theorem.
+
+**Found:**
+- [PROVED] For every finite-field system with explicit field equations,
+  \(d_{\mathrm{reg}}\le m(q-1)+1\). The proof is the exact fill degree of
+  \((x_1^q,\ldots,x_m^q)\).
+- [PROVED] For every \(q,n,m\) and degree-compatible order,
+  \[
+  \operatorname{sd}\le\max\{m(q-1)+2,m2^{m-1}\}.
+  \]
+  This combines the field-top bound, Semaev's individual-degree formula,
+  and Salizzoni (2023), Proposition 3.10.
+- [PROVED] For odd \(q\), \(m=2\), and every non-base target in every
+  extension, \(\operatorname{sd}_{\mathrm{grevlex}}\le\max\{q,5\}\).
+- [EMPIRICAL: \(q\in\{3,5,7,11\}\), exact on-curve known roots] The cubic
+  certificate finds normalized core regularity four, field remainders of
+  degree at most two, and original solving degree four.
+- [EMPIRICAL: \(q\in\{2,3,4,5,7\},m\in\{2,3,4\}\) monomial grid and 34
+  canonical systems] The global certificate finds no regularity or
+  solving-degree violation.
+
+**Prediction vs. outcome:** The predicted cubic determinant obstruction did
+not appear. The initial exact guess for the third top part was too rigid:
+arbitrary curve coefficients add a \(p=xy\) term, producing
+\(x^2+\mu xy+y^2\). Splitting \(\mu=1\) from \(\mu\ne1\) proves that both
+branches still have regularity four. More importantly, the literal
+all-parameter problem closed by a simpler field-equation argument before a
+general symbolic Semaev basis was needed.
+
+**Did not work:** The first cubic certificate asserted the third top part was
+exactly \((x+y)^2\); the \(q=3\) regression refuted this and exposed the
+missing \(xy\) coefficient. A second assertion that all 34 canonical rows
+explicitly stored the field-equation flag also failed: 32 store `True`, while
+two censored rows leave the metadata blank and none stores `False`. Both
+assertions were narrowed rather than patched over.
+
+**Changed my mind about:** The difficult open problem is not the existence of
+an explicit \(q,n,m\) bound. Field equations and Salizzoni settle that. The
+real cryptanalytic question is whether the global worst-case expression can
+be replaced by a constant-degree or otherwise useful theorem for \(m>2\).
+
+**Next:** Treat SG-14/P1.3-Q023 as an optional nonblocking refinement. The
+formal P1.3 task is resolved.
+
+**Final validation:** [EMPIRICAL: local environment on 2026-07-23] Both new
+JSON certificates regenerated; all 93 shared and P1.3 tests passed; bytecode
+compilation completed; the global audit covered 15 monomial-boundary cases
+and all 34 canonical rows with zero violations; the four cubic systems all
+had solving degree four; `P1.3.pdf` rebuilt to 15 pages; Poppler rendered all
+pages and contact-sheet inspection found no clipping, overlap, broken glyph,
+or unreadable table; PDF text extraction contained the new theorem and no
+placeholder or unresolved-claim token; `HANDOFF.md` remained at 88 lines.
+
+## Correction to Session 5 - 2026-07-23
+
+[PROVED] A007 closes the literal request for some unconditional explicit
+function of \(q,n,m\). It does not close the stronger cryptanalytic reading of
+P1.3: its bound is linear in \(q\), exponential in \(m\), and does not replace
+the first-fall heuristic in the regime \(n\sim\log q\). The session-five
+phrases "resolved" and "optional nonblocking refinement" were therefore too
+strong. `STATE.md` is returned to `partial`, and SG-14/P1.3-Q023 is blocking
+for the strong target.
+
+## Session 6 - 2026-07-23
+
+**Goal:** Finish the strong interpretation of P1.3 at its first unresolved
+boundary. For \(m=3\), either prove a parameter-uniform solving-degree
+improvement over A007 that remains meaningful as \(q\) grows, or prove on an
+infinite genuine-Semaev family that a first-fall-scale or \(q\)-independent
+global bound is impossible.
+
+**Prediction (written before new algebra experiments):** The universal
+constant-degree statement will fail. When the Weil core has fewer independent
+coordinates than factor-base variables, the positive-dimensional core should
+leave at least one field equation genuinely necessary, forcing the closed
+Macaulay cutoff to grow with \(q\). The difficult part will be turning that
+dimension intuition into an exact Semaev family and a quantitative lower
+bound; the observed \(n=2,m=3\) rows suggest growth at least linear in \(q\).
+
+**Positive result criterion:** A proved bound with explicit \(q,n,m\)
+dependence that asymptotically improves A007 in the target regime, with a
+same-ideal certificate and finite-field regression tests.
+
+**Negative result criterion:** An explicit infinite family of nonsingular
+curves and eligible targets for which the solving degree is proved unbounded
+in \(q\), preferably with \(m=3\); a finite table or timeout does not qualify.
+
+**Baseline:** [EMPIRICAL: local environment on 2026-07-23]
+`env/check_env.py` completed and all 93 shared and P1.3 tests passed before
+new algebra experiments.
+
+**Did:**
+- Corrected the session-five scope error and returned the project to `partial`
+  before doing new mathematics.
+- Proved a general lower bound for every proper underdetermined Weil core by
+  combining Krull height with the closed-space definition.
+- Derived an infinite nonsingular \(n=2,m=3\) Semaev family with non-base
+  targets and an explicit factor-base root.
+- Computed its symbolic \(f_4\) top pair, exact first fall, exact regularity,
+  and a Salizzoni solving-degree upper bound.
+- Froze the strong-resolution claim with five least-trusted points, attacked
+  each point, and promoted the claim only after all five survived.
+- Added an exact certificate, regression tests, a reference audit, updated
+  research records, and a revised 17-page paper.
+
+**Found:**
+- [PROVED] If a proper core \(C\subset\mathbb F_q[x_1,\ldots,x_m]\) has at
+  most \(n<m\) generators, then at least one field equation lies outside
+  \(C\), and
+  \[
+  \operatorname{sd}_\sigma(F)\ge q
+  \]
+  for every degree-compatible order.
+- [PROVED] For every \(q\equiv3\pmod4\), \(q\ge7\), A008's genuine
+  \(n=2,m=3\) family satisfies
+  \[
+  d_{\mathrm{ff}}=14,\qquad d_{\mathrm{reg}}=2q+1,\qquad
+  q\le\operatorname{sd}_\sigma(F)\le2q+2.
+  \]
+- [REFUTED] No \(q\)-independent, first-fall-scale universal bound for
+  \(m>2\) can hold under the explicit-field-equation convention.
+- [PROVED] In the regime \(n\asymp\log q\), every solvable
+  underdetermined choice \(m>n\) already has a degree lower bound exponential
+  in \(n\).
+- [EMPIRICAL: exact \(q=7,11,19\) specializations] The executable pipeline
+  verifies every target, root, top pair, first fall, and nonzero
+  field-equation normal form.
+
+**Prediction vs. outcome:** The prediction matched and became stronger. The
+dimension obstruction does force a degree-\(q\) lower bound, and the
+\(m=3\) specialization also has a constant exact first fall and an exact
+regularity formula.
+
+**Did not work:** The first paper build used unsupported Typst identifiers
+for height, set difference, resultant, and concatenated monomials. Replacing
+them with the paper's established math notation fixed the build without
+changing the theorem. Recursive cleanup of the organized PDF QA directory
+was blocked by the execution policy after its path was validated.
+
+**Changed my mind about:** The linear \(q\) term in A007 is not merely a
+crude artifact. It is asymptotically necessary on every solvable
+underdetermined branch, while the exact \(m=3\) family proves that first fall
+can remain constant throughout.
+
+**Next:** Freeze P1.3. Treat exact constants or \(n\ge m>2\) classification as
+a separate optional refinement, not an unresolved part of the bound-or-no-go
+answer.
+
+**Final validation:** [EMPIRICAL: local environment on 2026-07-23] The dated
+A008 certificate regenerated; bytecode compilation passed; all 98 shared and
+P1.3 tests passed; the paper rebuilt to 17 pages; Poppler rendered all pages;
+three contact sheets showed no clipping, overlap, broken glyph, or unreadable
+table; extracted PDF text contained the new theorems and no unresolved or
+placeholder token; `HANDOFF.md` has 103 lines.

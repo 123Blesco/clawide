@@ -1,8 +1,8 @@
 #import "lib/paper.typ": *
 
 #show: paper.with(
-  title: "First Fall Is Not Solving: An Exact Degree Classification of the Quadratic Semaev--Weil Family",
-  subtitle: "An unconditional upper bound, a growing first-fall/solving-degree gap, and the refutation of automatic field-equation nonredundancy",
+  title: "First Fall Is Not Solving: Global Bounds and an Exact Semaev Obstruction",
+  subtitle: "A universal upper bound, an underdetermined lower bound, and exact factor-base-size-two and three families",
   pid: "P1.3",
   keywords: ("ECDLP", "index calculus", "Semaev summation polynomials", "Weil restriction", "first fall degree", "solving degree", "Gröbner bases"),
   abstract: [
@@ -10,15 +10,31 @@
     rest on a heuristic: that the #emph[first fall degree] of the Weil-restricted
     Semaev system approximates the degree at which a Gröbner-basis engine
     actually terminates. The problem P1.3 asks for an unconditional, explicit
-    degree bound for these systems that does #emph[not] invoke that heuristic. We
-    give one, exactly, for the smallest nontrivial family — extension degree
-    $n=2$ and decomposition length $m=2$ — and we show along the way that the
-    heuristic is quantitatively false for the very systems it is applied to. We
-    first fix four distinct degree invariants (first fall $d_"ff"$, Hilbert
-    degree of regularity $d_"reg"$, grevlex solving degree $sans("sd")$, and a
-    separate algorithm-trace statistic $D_cal(A)$) and separate all four on a
-    single worked system over $FF_5$, where they take the values $3, 8, 4, 9$. We
-    then prove that for every odd prime power $q >= 5$, a nonsingular
+    degree bound for these systems that does #emph[not] invoke that heuristic.
+    For the finite-field system obtained by adjoining
+    $x_i^q-x_i$, we prove for every $q,n,m$ and every degree-compatible order
+    $
+      d_"reg" <= m(q-1)+1, quad
+      sans("sd") <= max(m(q-1)+2, m 2^(m-1)).
+    $
+    The proof is the monomial coverage of the field-equation top ideal,
+    Semaev's individual-degree formula, and Salizzoni's unconditional
+    regularity bound; it is independent of $n$ and uses no first-fall
+    assumption. We then prove that its dependence on $q$ cannot be removed
+    universally. If the Weil core is proper and has at most $n<m$ generators,
+    Krull height and the closed-space definition force
+    $sans("sd") >= q$ for every degree-compatible order. An infinite
+    nonsingular $n=2,m=3$ Semaev family with non-base targets makes the failure
+    exact:
+    $
+      d_"ff" = 14, quad d_"reg" = 2q+1, quad
+      q <= sans("sd") <= 2q+2.
+    $
+    Thus first fall stays constant while solving degree is unbounded, and no
+    first-fall-scale universal theorem can replace the $q$ term.
+    We also sharpen the upper bound at factor-base size two:
+    for odd $q$, every extension degree, and every non-base target,
+    $sans("sd") <= max(q,5)$. For the exact family $n=m=2$, every nonsingular
     short-Weierstrass curve over $FF_(q^2)$, and a non-base target
     $x$-coordinate, the quadratic Weil system satisfies
     $d_"ff" = 5$, $d_"reg" = q$, and $sans("sd")_"grevlex" <= q$
@@ -31,10 +47,9 @@
     automatic: we exhibit an infinite family of genuine on-curve Semaev systems
     for every $q equiv 3 mod 4$ with redundant field equations, certified
     concretely at $q = 7$ where $(d_"ff", d_"reg", sans("sd")) = (5, 7, 5)$, and
-    confirmed by exhaustive search over 50,376 eligible systems. The result
-    is honest about its reach: it is an exact classification of one
-    odd-characteristic family, not an all-parameter bound and not a statement
-    about the binary $n tilde.op log q$ regime that motivates the cryptanalysis.
+    confirmed by exhaustive search over 50,376 eligible systems. The literal
+    all-parameter problem is therefore resolved, and the stronger universal
+    first-fall-scale hope is refuted rather than left open.
   ],
 )
 
@@ -71,16 +86,41 @@ of the Weil-restricted Semaev system $S(q, n, m)$ #emph[without] assuming that i
 first fall degree approximates either quantity. This is a request for a theorem
 where the literature has a heuristic.
 
-We answer it exactly for the smallest nondegenerate family, $n = m = 2$, and in
-doing so we find that the heuristic is not merely unproven but quantitatively
-wrong for these systems. Our central object is the two-coordinate quadratic Weil
-system, and our central finding is a strict, growing separation between the first
-fall degree and the solving degree of that system.
+We answer it in three layers. First comes a global worst-case theorem for every
+$q,n,m$: the field equations alone force a finite degree of regularity, and
+Salizzoni's theorem converts it into a solving-degree bound. Second comes a
+matching obstruction in the exponent of $q$: every proper underdetermined core
+$n<m$ forces solving degree at least $q$, and an exact $m=3$ family keeps first
+fall fixed at $14$. Third comes a sharper structural analysis at factor-base
+size two, culminating in an exact classification when $n=2$.
 
 #keybox(title: "Main result")[
-  For every odd prime power $q >= 5$, every nonsingular curve
-  $E : Y^2 = X^3 + A X + B$ over $FF_(q^2)$, and every non-base target
-  $x$-coordinate $T in.not FF_q$, the quadratic Weil--Semaev system
+  Let $S(q,n,m)={g_0,dots,g_(n-1)}$ be the coordinate Weil restriction of
+  $f_(m+1)(x_1,dots,x_m,T)$, and put
+  $
+    F = S(q,n,m) union {x_i^q-x_i : 1 <= i <= m}.
+  $
+  For every $q,n,m$ and every degree-compatible order,
+  $
+    d_"reg"(F) <= m(q-1)+1, quad
+    sans("sd")(F) <= max(m(q-1)+2, m 2^(m-1)).
+  $
+  This is unconditional and independent of the extension degree $n$.
+
+  Conversely, if the core ideal is proper and $n<m$, then
+  $sans("sd")_sigma(F) >= q$. There is an infinite nonsingular
+  $n=2,m=3$ family with non-base targets satisfying
+  $
+    d_"ff" = 14, quad d_"reg" = 2q+1, quad
+    q <= sans("sd")_sigma(F) <= 2q+2.
+  $
+  Hence the universal $q$-dependence is asymptotically necessary and first
+  fall is not a solving-degree proxy even inside genuine $m>2$ Semaev systems.
+
+  For odd $q$ and $m=2$, every non-base target in every extension satisfies
+  $sans("sd")_"grevlex" <= max(q,5)$. In the exact $n=2$, $q>=5$ family,
+  every nonsingular curve $E : Y^2 = X^3 + A X + B$ over $FF_(q^2)$ and every
+  non-base target $x$-coordinate $T in.not FF_q$ give the quadratic system
   $F = {G_0, G_1, x^q - x, y^q - y}$ satisfies, #emph[unconditionally],
   $
     d_"ff" = 5, quad d_"reg" = q, quad sans("sd")_"grevlex" <= q .
@@ -96,32 +136,30 @@ fall degree and the solving degree of that system.
 
 == Contributions and honest scope
 
-We contribute (i) four fixed degree conventions and a single worked system over
-$FF_5$ that separates all four (§3); (ii) an exact Semaev/Weil pipeline and the
-measured expansion boundary of the summation polynomials (§4); (iii) the exact
-first-fall and regularity values for the quadratic family, with proofs from the
-top-ideal shape (§5); (iv) an #emph[unconditional] solving-degree upper bound via
-a constant-degree mutant family and Salizzoni's theorem, plus a conditional
-matching lower bound (§6); (v) the refutation of automatic field-equation
-nonredundancy through an infinite genuine-Semaev counterexample family and an
-exact $q = 7$ certificate (§7); and (vi) exhaustive and structured empirical
-validation across $q in {3, dots, 23}$ (§8).
+We contribute (i) four fixed degree conventions and a worked system separating
+all four; (ii) an exact Semaev/Weil pipeline and its measured expansion
+boundary; (iii) a global unconditional regularity and solving-degree theorem;
+(iv) a universal underdetermined lower bound; (v) an infinite exact $m=3$
+family with constant first fall and linearly growing solving degree; (vi) an
+extension-uniform mutant theorem for $m=2$; (vii) exact first-fall and
+regularity values for $n=m=2$; (viii) a sharp quadratic solving bound and
+conditional equality; and (ix) an infinite genuine-Semaev counterexample to
+automatic field-equation nonredundancy.
 
-The scope is deliberately narrow and stated plainly. The exact classification is
-a theorem only for $n = m = 2$ in odd characteristic. Automatic nonredundancy is
-#emph[false], so the equality half of the result is genuinely conditional. We do
-not obtain an all-parameter bound, and we do not touch the binary
-$n tilde.op log q$ asymptotic regime that Petit--Quisquater and Kousidis--Wiemers
-study; the growing gap we prove is not a refutation of their asymptotic
-questions, which concern a different characteristic and a different scaling. What
-we deliver is exactly what P1.3 asks for at the reachable parameters: an explicit,
-heuristic-free degree bound, together with a precise account of where the
-first-fall proxy breaks.
+The scope has two different boundaries. The #emph[global upper bound] covers
+every $q,n,m$, while the #emph[strong obstruction] covers every proper core
+with $n<m$ and therefore rules out a universal first-fall-scale replacement.
+The exact quadratic classification is only for $n=m=2$ in odd characteristic.
+Automatic nonredundancy is false, so its equality half is genuinely
+conditional. Sharper constants for square or overdetermined cores $n>=m>2$
+remain a classification problem, but they cannot restore the refuted universal
+claim.
 
 = Setting and notation
 
-Fix a base field $FF_q$ with $q$ an odd prime power, and an extension
-$FF_(q^n)$. Let $R = FF_q [x_1, dots, x_m]$ be the factor-base polynomial ring,
+Fix a finite base field $FF_q$ and an extension $FF_(q^n)$; the exact
+short-Weierstrass classification later assumes odd $q$. Let
+$R = FF_q [x_1, dots, x_m]$ be the factor-base polynomial ring,
 and let $B_q = R \/ (x_1^q, dots, x_m^q)$ be the finite-field function ring in
 which first fall is computed. For a curve $E \/ FF_(q^n)$, Semaev's
 $(m+1)$-th summation polynomial $f_(m+1)(X_1, dots, X_(m+1))$ vanishes exactly
@@ -244,14 +282,231 @@ statistics.
   and degree $32$. Generic $f_6$ crosses the declared ceiling and is
   #emph[censored], not extrapolated; its independent recursive evaluator still
   passes a six-point zero-sum test over $FF_101$. Data:
-  `measure_semaev_stats_20260623.csv`.
+  `measure_semaev_stats_20260722.csv`.
 ]) <fig:semaev>
 
 The censoring is a hard resource boundary, recorded as such: the generic $f_6$
 expansion exceeded both a $30$-second wall clock and a 250,000-term ceiling.
-Consequently our exact degree measurements live at $m <= 4$, and our #emph[proved]
-results at $m = 2$, where $f_3$ is a $13$-term quartic. All arithmetic is exact;
-no numerical approximation enters at any stage.
+Consequently our exact degree measurements live at $m <= 4$. The sharp mutant
+classification lives at $m=2$, while the exact obstruction lives at $m=3$ and
+uses the expanded $f_4$ top pair. The global theorem below needs only Semaev's
+degree formula, not an expanded $f_(m+1)$. All arithmetic in the certificates is
+exact; no numerical approximation enters at any stage.
+
+= A global unconditional bound
+
+The literal P1.3 question has a short worst-case answer once the field equations
+and the correct solving-degree theorem are used together. Put
+$
+  F(q,n,m) =
+  S(q,n,m) union {x_1^q-x_1,dots,x_m^q-x_m}.
+$
+
+#theorem(name: [global regularity and solving-degree bounds])[
+  #tag("PROVED") For every finite field $FF_q$, every extension degree $n$,
+  every factor-base size $m >= 2$, and every degree-compatible monomial order
+  $sigma$,
+  $
+    d_"reg"(F(q,n,m)) <= m(q-1)+1
+  $
+  and
+  $
+    sans("sd")_sigma(F(q,n,m))
+    <= max(m(q-1)+2, m 2^(m-1)).
+  $
+  In particular, both bounds are independent of $n$ and invoke no first-fall
+  assumption.
+]
+
+#proof[
+  #tag("PROVED") The top ideal of $F$ contains
+  $(x_1^q,dots,x_m^q)$. Every monomial of total degree $m(q-1)+1$ has some
+  exponent at least $q$, by the pigeonhole principle, and is therefore in this
+  monomial ideal. Hence the entire homogeneous component of that degree lies
+  in $(F^"top")$, proving
+  $d_"reg"(F) <= m(q-1)+1$.
+
+  #tag("CITED") Semaev's individual-degree formula gives degree at most
+  $2^(m-1)$ in each factor-base variable of $f_(m+1)$ @semaev2004; the binary
+  construction uses the same formula @kousidiswiemers2019. Fixing the target
+  and extracting Weil coordinates are specialisation and base-field linear
+  projection, so neither increases exponents. Thus every $g_i$ has total
+  degree at most $m 2^(m-1)$.
+
+  #tag("CITED") Salizzoni's unconditional Proposition 3.10 gives
+  $
+    sans("sd")_sigma(F)
+    <= max(d_"reg"(F)+1, max_(f in F) deg(f))
+  $
+  @salizzoni2023. Substitution yields
+  $max(m(q-1)+2,q,m 2^(m-1))$. Since $m(q-1)+2 >= q$ for $q,m>=2$, the
+  middle term is redundant.
+]
+
+#remark(name: [what the global theorem does not say])[
+  #tag("PROVED") The theorem resolves the existence of an unconditional
+  explicit bound, but it does not validate the cryptanalytic first-fall
+  prediction. The term $m 2^(m-1)$ is exponential in $m$, and
+  $m(q-1)+2$ is linear in the field size rather than its bit length. The
+  remainder of the paper asks how sharply the bound collapses in a structured
+  Semaev family.
+]
+
+= The underdetermined obstruction
+
+The linear dependence on $q$ in the global theorem is not just a weakness of
+the pigeonhole proof. Whenever the Weil core has fewer equations than
+factor-base variables and has a solution, a degree-$q$ obstruction is forced
+before any Semaev-specific calculation.
+
+#theorem(name: [underdetermined solving-degree lower bound])[
+  #tag("PROVED") Let
+  $
+    C=(G_1,dots,G_r) subset FF_q[x_1,dots,x_m]
+  $
+  be a proper Weil core ideal with $r<=n<m$, and put
+  $
+    F={G_1,dots,G_r,x_1^q-x_1,dots,x_m^q-x_m}.
+  $
+  For every degree-compatible monomial order $tau$,
+  $
+    sans("sd")_tau(F) >= q.
+  $
+]
+
+#proof[
+  #tag("CITED") Krull's height theorem says that every minimal prime over an
+  ideal generated by $r$ elements has height at most $r$
+  @eisenbud1995. If all field equations belonged to $C$, then
+  $FF_q[x_1,dots,x_m]\/C$ would be a quotient of the finite-dimensional algebra
+  $
+    FF_q[x_1,dots,x_m]\/(x_1^q-x_1,dots,x_m^q-x_m).
+  $
+  Since $C$ is proper, it would have dimension zero and height $m$, contrary to
+  $sans("ht")(C)<=r<=n<m$. Thus $(F) supset.neq C$.
+
+  #tag("PROVED") For $d<q$, no field equation can enter the closed space
+  $V_(F,d)$, so every row in that space is generated from the core and
+  $V_(F,d) subset.eq C$. A Groebner basis of the strictly larger ideal $(F)$
+  cannot be contained in $C$, because it generates $(F)$. No cutoff below $q$
+  can therefore contain a Groebner basis.
+]
+
+#corollary(name: [consequence in the logarithmic-extension regime])[
+  #tag("PROVED") Every solvable system with $m>n$ and
+  $n asymp log q$ has solving degree at least $q=exp(Theta(n))$. Therefore no
+  polynomial-in-$n$, first-fall-scale universal theorem can cover all
+  factor-base sizes under the explicit-field-equation convention.
+]
+
+The word #emph[proper] is not a genericity assumption: a verified factor-base
+root makes the core proper. Thus the lower bound applies precisely to the
+underdetermined relation systems that a relation search succeeds in solving.
+
+== An exact infinite \(m=3\) family
+
+We now make the obstruction concrete and simultaneously force first fall to
+stay constant. Let $q equiv 3 mod 4$, $q>=7$, write
+$FF_(q^2)=FF_q[u]\/(u^2+1)$, choose
+$h in FF_q^times$ with $h != 1,-1$, and define
+$
+  rho=(h+h^(-1))\/2, quad eta=(h^(-1)-h)\/2,
+  quad a=-4 eta^2, quad c=2 eta^2.
+$
+Then $rho^2-eta^2=1$, and $rho,eta,a,c$ are nonzero because $-1$ is not a
+square.
+
+#theorem(name: [exact three-variable Semaev obstruction])[
+  #tag("PROVED") On
+  $
+    E:Y^2=X^3+a X,
+  $
+  take the target
+  $
+    R'=(c u,-2 rho eta^2(1-u)).
+  $
+  Its $x$-coordinate is non-base, the curve is nonsingular, and the
+  $n=2,m=3$ Weil system for $f_4(x,y,z,c u)$ has the factor-base root
+  $
+    (x,y,z)=(2(1+rho),-2(1+rho),0).
+  $
+  For every degree-compatible order $tau$,
+  $
+    d_"ff"=14, quad d_"reg"=2q+1, quad
+    q <= sans("sd")_tau(F) <= 2q+2.
+  $
+]
+
+#proof[
+  #tag("PROVED") Direct substitution gives
+  $
+    (-2 rho eta^2(1-u))^2=(c u)^3+a(c u),
+  $
+  using $u^2=-1$ and $rho^2-eta^2=1$. Thus $R'$ lies on $E$, and
+  $c!=0$ makes its $x$-coordinate non-base. Put $zeta=2(1+rho)$. The standard
+  $f_3$ formula gives the two identities
+  $
+    f_3(zeta,-zeta,2u)=0, quad f_3(0,c u,2u)=0.
+  $
+  Hence $2u$ is a common auxiliary root in
+  $op("Res")_Z(f_3(zeta,-zeta,Z),f_3(0,c u,Z))$, proving
+  $f_4(zeta,-zeta,0,c u)=0$. Nonsingularity follows from $a!=0$.
+
+  #tag("PROVED") Splitting the resultant in the basis $(1,u)$ gives two core
+  coordinates of degrees $12,11$ with top parts
+  $
+    H_0=x^4 y^4 z^4, quad
+    H_1=-4c x^3 y^3 z^3(x y+x z+y z).
+  $
+  Their gcd is $x^3y^3z^3$, while the primitive pair
+  $x y z,x y+x z+y z$ is coprime. The first polynomial-ring syzygy is therefore
+  $
+    (x y+x z+y z)H_0 + x y z\/(4c) H_1=0
+  $
+  in degree $14$. Below that degree every product has variable exponents at
+  most six, so reduction modulo $(x^q,y^q,z^q)$ creates no earlier relation
+  for $q>=7$. The degree-$14$ relation precedes both the degree-$23$ Koszul
+  relation and the function-ring trivial relations. Hence $d_"ff"=14$.
+
+  #tag("PROVED") In the full top ideal
+  $
+    J=(H_0,H_1,x^q,y^q,z^q),
+  $
+  the monomial $x^2y^(q-1)z^(q-1)$ survives in degree $2q$, so
+  $d_"reg">2q$. At degree $2q+1$, every monomial not already covered by a
+  field monomial or $H_0$ is one of the three permutations of
+  $x^3y^(q-1)z^(q-1)$. Multiplying $H_1$ by
+  $y^(q-5)z^(q-5)$ produces the first boundary monomial modulo two terms
+  divisible by $H_0$; symmetry handles the other two. Thus
+  $J_(2q+1)=R_(2q+1)$ and $d_"reg"=2q+1$.
+
+  #tag("PROVED") The preceding underdetermined theorem gives
+  $sans("sd")_tau(F)>=q$. #tag("CITED") Salizzoni's Proposition 3.10
+  @salizzoni2023 gives
+  $
+    sans("sd")_tau(F)
+    <= max(d_"reg"+1,q,12)=2q+2.
+  $
+]
+
+#remark(name: [an unbounded genuine-Semaev gap])[
+  #tag("PROVED") The prime-power sequence $q=3^(2r+1)$ is unbounded and lies
+  in $q equiv 3 mod 4$. Along this family,
+  $
+    sans("sd")_tau(F)-d_"ff" >= q-14 -> infinity.
+  $
+  Thus a constant first fall and a growing solving degree coexist inside
+  nonsingular Semaev--Weil systems with on-curve non-base targets, not merely
+  in an abstract invariant-gap example.
+]
+
+#remark(name: [exact certificate])[
+  #tag("EMPIRICAL", detail: "$q in {7,11,19}$ and four stored solvable rows")
+  `certify_underdetermined_obstruction_20260723.json` records the symbolic
+  resultant and top-part identities, exact roots, first fall $14$, nonzero
+  field-equation normal forms, and the audit of every completed stored
+  underdetermined known-root row.
+]
 
 = The quadratic family: first fall and regularity, exactly
 
@@ -375,7 +630,7 @@ inside the original closed degree-$q$ Macaulay space the whole time.
   quadratic modulus (so its discriminant $m_1^2 - 4 m_0 != 0$) and $t_1 != 0$; a
   quartic top-part minor of determinant $-1$ certifies the rank claim after every
   valid finite-field specialization. The results are stored in
-  `certify_quadratic_family_20260716.json`.
+  `certify_quadratic_family_20260723.json`.
 ]
 
 #theorem(name: [unconditional solving-degree upper bound])[
@@ -406,9 +661,67 @@ inside the original closed degree-$q$ Macaulay space the whole time.
   basis of $(F') = (F)$ lies in $V_(F, q)$, i.e. $sans("sd")_"grevlex"(F) <= q$.
 ]
 
-This is exactly the deliverable P1.3 requests: an explicit degree bound derived
-from commutative-algebra invariants (a constant-degree mutant family and
-Salizzoni's regularity bound), with #emph[no] appeal to the first-fall heuristic.
+== Extension-uniform refinement at factor-base size two
+
+The quadratic-extension proof is not confined to $n=2$. Its mechanism extends
+to every non-base target once the degree of the target over the base field is
+split into two cases.
+
+#theorem(name: [all-extension factor-base-size-two bound])[
+  #tag("PROVED") Let $q$ be odd, let $E$ be a nonsingular
+  short-Weierstrass curve over $FF_(q^n)$, and let the target coordinate
+  $T in FF_(q^n)$ with $T in.not FF_q$. For the $m=2$ Weil system with field
+  equations,
+  $
+    sans("sd")_"grevlex"(F) <= max(q,5).
+  $
+  In particular $sans("sd")_"grevlex"(F) <= q$ for every $q>=5$,
+  independently of $n$.
+]
+
+#proof[
+  #tag("PROVED") Put $p=x y$ and $s=x+y$. The $f_3$ formula is
+  $
+    p^2 - 2 T p s + T^2 s^2
+    + (-2 A-4 T^2)p + (-2 A T-4 B)s + A^2-4 B T.
+  $
+  If $[FF_q(T):FF_q]>=3$, then $1,T,T^2$ are independent. Row operations on
+  the Weil coordinates isolate three equations with top parts
+  $
+    p^2, quad -2 p s, quad x^2 + mu x y + y^2
+  $
+  for some $mu in FF_q$; all complementary coordinates have degree at most
+  two. For $mu != 1$, their top ideal has grevlex basis
+  $
+    y^4, quad x y^2 + y^3\/(mu-1), quad x^2+mu x y+y^2.
+  $
+  For $mu=1$, it has basis $y^3, x^2+x y+y^2$. In both branches its degree
+  of regularity is $4$, and every standard monomial has degree at most $3$.
+
+  Salizzoni's proposition therefore places a core Gröbner basis in the closed
+  degree-$5$ space. Division of the field equations leaves remainders of
+  degree at most $3$. Repeating the preceding mutant argument puts a Gröbner
+  basis of the full ideal in $V_(F,q)$ when $q>=5$. At $q=3$, retaining the
+  degree-$3$ field equations in the normalized family gives solving degree at
+  most $5$ directly.
+
+  If $[FF_q(T):FF_q]=2$, the preceding quadratic-modulus lemma applies on
+  $"span"_(FF_q){1,T}$; complementary Weil coordinates again have degree at
+  most two and can only enlarge the replacement top ideal. These two cases
+  exhaust every non-base target.
+]
+
+#remark(name: [cubic-extension certificate])[
+  #tag("EMPIRICAL", detail: "$q in {3,5,7,11}$, exact known roots")
+  `certify_cubic_extension_family_20260723.json` records the invertible
+  $(1,T,T^2)$ coordinate changes, both top-ideal branches, core regularity
+  $4$, degree-at-most-$2$ field remainders in the tested systems, and original
+  solving degree $4$.
+]
+
+The global theorem is the literal P1.3 deliverable; this sharper result shows
+how Semaev structure improves it from roughly $2q$ to $q$ when $m=2$, with
+#emph[no] appeal to the first-fall heuristic.
 We tried the more obvious route first — bounding solving degree by the
 Castelnuovo--Mumford regularity of the homogenized input, per Caminata--Gorla
 @caminatagorla2021 — and it fails: the representative $q = 5$ system is #emph[not]
@@ -529,8 +842,8 @@ these six redundant $q = 7$ systems and confirms their absence at $q = 5, 9$.
   curve/non-base-target systems; redundancy requires the maximum count of eight,
   achieved only by six systems at $q = 7$. #emph[Right:] the eight base-field
   core zeros of the $q = 7$ counterexample, four on the branch $x + y = 0$ and
-  four on $x y = 4$. Data: `search_quadratic_redundancy_20260716.json`,
-  `certify_quadratic_field_equations_20260716.json`.
+  four on $x y = 4$. Data: `search_quadratic_redundancy_20260723.json`,
+  `certify_quadratic_field_equations_20260723.json`.
 ]) <fig:redundancy>
 
 Consequently the unconditional statement is $sans("sd") <= q$, and the equality
@@ -556,7 +869,7 @@ never an estimate.
   solving-minus-first-fall gap grows to $18$ at $q = 23$. #emph[Right:]
   $n = 3, thin m = 2$. Here $sans("sd")$ stays at $4$ while $d_"reg"$ climbs with
   $q$ — a live demonstration that $d_"reg"$ and $sans("sd")$ are different
-  columns. Data: `first_fall_vs_solving_20260701.csv`.
+  columns. Data: `first_fall_vs_solving_20260722.csv`.
 ]) <fig:growth>
 
 #figure(
@@ -591,7 +904,7 @@ never an estimate.
     [5], [2], [4], [16], [16], [—], [—], [✓],
     table.hline(stroke: 0.7pt),
   ),
-  caption: [Known-target subset of `first_fall_vs_solving_20260701.csv`. The
+  caption: [Known-target subset of `first_fall_vs_solving_20260722.csv`. The
   $n = m = 2$ block realizes the exact theorem; the $n = 3, m = 2$ block shows
   $sans("sd") = 4 < d_"reg" = q$; the last rows reach the resource boundary
   ($q = 5, m = 4$ is censored after the regularity stage at $60$ s).],
@@ -632,11 +945,11 @@ verified-root sample, and #emph[exhaustive] enumeration at small $q$.
     table.hline(stroke: 0.7pt),
   ),
   caption: [Validation searches. The $397$-case structured sample
-  (`quadratic_family_summary_20260709.csv`) fixed a non-base coefficient of $A$
+  (`quadratic_family_summary_20260722.csv`) fixed a non-base coefficient of $A$
   and so #emph[missed] the base-defined counterexample family — a selection bias
   the exhaustive $q = 7$ enumeration
-  (`search_quadratic_redundancy_20260716.json`) exposed. The abstract trial
-  (`search_quadratic_counterexamples_20260709.csv`) hits $c + g^2 = 0$, the very
+  (`search_quadratic_redundancy_20260723.json`) exposed. The abstract trial
+  (`search_quadratic_counterexamples_20260722.csv`) hits $c + g^2 = 0$, the very
   denominator pole excluded by the Semaev modulus.],
 ) <tab:searches>
 
@@ -660,59 +973,83 @@ are sharp.
 #emph[Against the first-fall heuristic.] Petit and Quisquater
 @petitquisquater2012 assume $d_"reg" approx d_"ff"$ for binary Weil systems; for
 our odd-characteristic quadratic family $d_"reg" = q$ while $d_"ff" = 5$, so the
-proxy is off by $q - 5$. This is not a contradiction of their asymptotic claim —
-their regime is binary with $n$ large — but it is a concrete demonstration, on
-genuine Semaev systems, that the gap the heuristic assumes away can be arbitrarily
-large. Hodges, Petit, and Schlather @hodgespetit2014 anticipated exactly this by
-labelling the closeness a heuristic; we make the failure quantitative.
+proxy is off by $q - 5$. More decisively, the $m=3$ family has
+$d_"ff"=14$ and $sans("sd")>=q$, so the same invariant gap is unbounded at the
+first unresolved $m>2$ boundary. This does not claim that every binary square
+core is hard; it proves that first fall cannot support a #emph[universal]
+solving-degree theorem. Hodges, Petit, and Schlather @hodgespetit2014
+anticipated the logical gap by labelling closeness a heuristic; we make the
+failure quantitative.
 
 #emph[Against general invariant-gap examples.] Caminata and Gorla
 @caminatagorla2023 already prove families with arbitrarily large gaps in either
 direction, and their Example 4.2 has $d_"ff" = 3$, $sans("sd") = q - 1$,
 $d_"reg" = 2 q - 2$ even after field equations. Our contribution is #emph[not] the
-existence of a gap in the abstract; it is the exact classification of a
-#emph[specific, deterministic, odd-characteristic Semaev/Weil family] with
-verified roots. The local result is new only as an exact observation about this
-construction.
+existence of a gap in the abstract; it is an exact
+#emph[nonsingular Semaev/Weil family] with on-curve non-base targets, verified
+roots, fixed first fall, exact regularity, and a solving-degree interval linear
+in $q$.
 
 #emph[Against the solving-degree bounds we use.] Caminata, Ceria, and Gorla
 @caminataceriagorla2023 give general Weil-restriction solving-degree bounds via
 homogenized source regularity; Salizzoni @salizzoni2023 gives the closed-space
-bound we invoke. Converting the general bounds into a #emph[sharp] explicit
-function of $q, n, m$ still needs control of the source-system regularity, which
-our experiments do not supply beyond $n = m = 2$. That is the honest obstruction.
+bound we invoke. The field-equation monomial ideal converts Salizzoni's theorem
+into the explicit global function
+$max(m(q-1)+2,m 2^(m-1))$ without source-regularity assumptions. The
+underdetermined theorem proves that its exponent in $q$ is optimal whenever
+$n<m$: there $q<=sans("sd")<=O(m q+m 2^m)$. A finer theorem may improve
+constants or square-core behavior, but cannot restore a universal
+first-fall-scale bound.
 
-#emph[Limitations, stated without hedging.] The exact theorem holds only for
-$n = m = 2$ in odd characteristic. Automatic field-equation nonredundancy is
-#emph[false], so the equality half is conditional and the condition is not
-cosmetic. A bounded $n = 3, m = 2$ check over $q in {3, 5, 7, 11}$ found
-core bases of degree $<= 3$ and field remainders of degree $<= 2$, hinting at a
-low-degree mutant mechanism — but this is #emph[empirical only], not a symbolic
-$n = 3$ theorem. The $q = 5, m = 4$ cases were censored after the exact
-first-fall and regularity stages ($d_"ff" = d_"reg" = 16$) but before
-Gröbner-basis containment at a $60$-second ceiling. And nothing here transfers to
-the binary $n tilde.op log q$ regime studied by Kousidis and Wiemers
-@kousidiswiemers2019: their $d_"ff" <= m^2 - m + 1$ bound and its asymptotic
-question live in a different characteristic and scaling, untouched by this
-odd-characteristic, fixed-$n$ classification.
+#emph[Limitations, stated without hedging.] The global theorem covers every
+$q,n,m$. The extension-uniform $max(q,5)$ refinement covers
+odd-characteristic $m=2$, while the exact three-invariant classification holds
+only for $n=m=2$. Automatic field-equation nonredundancy is #emph[false], so
+the equality half of that classification is conditional. The $m=3$
+obstruction is also in odd characteristic and gives an interval
+$q<=sans("sd")<=2q+2$, not an exact solving degree. It settles the universal
+question but does not classify square or overdetermined cores $n>=m>2$.
+The $q=5,m=4$ cases were censored after the exact first-fall and regularity
+stages ($d_"ff"=d_"reg"=16$) but before Gröbner-basis containment at a
+$60$-second ceiling.
 
 = Conclusion
 
-P1.3 asked for an unconditional, explicit degree bound on Weil-restricted Semaev
-systems that does not lean on the first-fall heuristic. For the smallest
-nontrivial family we delivered exactly that: $d_"ff" = 5$ and $d_"reg" = q$ are
-proved from the top-ideal shape, and $sans("sd")_"grevlex" <= q$ is proved
-#emph[unconditionally] through a constant-degree mutant family and Salizzoni's
-regularity bound — a commutative-algebra argument, not a heuristic. Along the way
-the heuristic itself is shown to fail quantitatively for these systems: the
-solving-minus-first-fall gap grows as $q - 5$, reaching $18$ at $q = 23$. The
-matching equality $sans("sd") = q$ is genuinely conditional on the field
-equations enlarging the core ideal, and we proved that this nonredundancy is
-#emph[not] automatic by exhibiting an infinite on-curve counterexample family for
-every $q equiv 3 mod 4$, certified concretely at $q = 7$ and confirmed by
-exhaustive search. What remains open is the all-parameter bound and even a
-symbolic $n = 3, m = 2$ theorem; we record the promising bounded evidence for the
-latter as evidence, not as a claim.
+P1.3 asked for an unconditional, explicit degree bound on Weil-restricted
+Semaev systems that does not lean on the first-fall heuristic. The global answer
+is
+$
+  d_"reg" <= m(q-1)+1, quad
+  sans("sd") <= max(m(q-1)+2,m 2^(m-1)),
+$
+for every $q,n,m$ and every degree-compatible order. It follows from the
+field-equation top ideal, Semaev's degree formula, and Salizzoni's theorem — a
+proof, not a heuristic, and independent of $n$.
+
+The linear $q$ term is not removable from a universal theorem. Every proper
+underdetermined core $n<m$ has $sans("sd")>=q$. In an explicit infinite
+$n=2,m=3$ family,
+$
+  d_"ff"=14, quad d_"reg"=2q+1, quad
+  q<=sans("sd")<=2q+2.
+$
+The first-fall/solving gap is therefore unbounded inside genuine
+Semaev--Weil systems. In the regime $n asymp log q$, any solvable choice
+$m>n$ already forces a degree lower bound exponential in $n$.
+
+Structure makes the answer much sharper at $m=2$: for every odd-characteristic
+extension and non-base target, $sans("sd") <= max(q,5)$. At $n=2$ we additionally
+prove $d_"ff"=5$ and $d_"reg"=q$ exactly. When the field equations enlarge the
+core, the solving-minus-first-fall gap is $q-5$, reaching $18$ at $q=23$.
+When they do not, the equality fails: an infinite on-curve family for every
+$q equiv 3 mod 4$, a concrete $q=7$ certificate, and exhaustive search prove
+that automatic nonredundancy is false.
+
+P1.3 is therefore closed in both senses relevant to the question: an
+unconditional explicit upper bound exists, and the stronger hope that a
+first-fall-scale bound might hold universally is false. Sharpening constants or
+classifying square cores can refine the picture, but cannot change either
+conclusion.
 
 #v(1em)
 #line(length: 100%, stroke: 0.6pt + rule-col)
@@ -731,7 +1068,12 @@ routine is a hand-built exact implementation. The measurement scripts are
 `measure_quadratic_variants.py` and `summarize_quadratic_variants.py`
 (curve/target variation), `certify_quadratic_family.py` (the localized-ring core
 certificate), `certify_quadratic_field_equations.py` (the infinite counterexample
-family and the $q = 7$ certificate), and `search_quadratic_redundancy.py` and
+family and the $q = 7$ certificate),
+`certify_cubic_extension_family.py` (the extension-uniform $m=2$ mechanism),
+`certify_global_field_bound.py` (the all-parameter monomial and stored-matrix
+audit), `certify_underdetermined_obstruction.py` (the height obstruction,
+symbolic $m=3$ family, and $q=7,11,19$ specializations), and
+`search_quadratic_redundancy.py` and
 `search_quadratic_counterexamples.py` (the exhaustive and abstract searches).
 Each degree row records the field model, curve, target, root check,
 engine/version, monomial order, resource ceilings, elapsed time, and last

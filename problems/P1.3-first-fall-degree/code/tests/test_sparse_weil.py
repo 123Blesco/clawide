@@ -28,6 +28,22 @@ from certify_quadratic_field_equations import (  # noqa: E402
     concrete_q7_certificate,
     symbolic_infinite_family_certificate,
 )
+from certify_cubic_extension_family import (  # noqa: E402
+    finite_cubic_certificate,
+    symbolic_cubic_top_certificate,
+)
+from certify_global_field_bound import (  # noqa: E402
+    global_degree_bounds,
+    monomial_coverage_certificate,
+    stored_matrix_certificate,
+)
+from certify_underdetermined_obstruction import (  # noqa: E402
+    concrete_q7_m3_certificate,
+    finite_prime_family_certificate,
+    stored_solvable_row_audit,
+    symbolic_m3_family_certificate,
+    symbolic_m3_top_certificate,
+)
 from search_quadratic_counterexamples import abstract_core  # noqa: E402
 from measure_semaev_stats import measure_index  # noqa: E402
 from measure_weil_degrees import (  # noqa: E402
@@ -145,6 +161,97 @@ class SparseWeilTests(unittest.TestCase):
         result = symbolic_infinite_family_certificate()
         self.assertEqual(result["eight_symbolic_core_points_checked"], 8)
         self.assertIn("q == 3 mod 4", result["base_field_conditions"])
+
+    def test_symbolic_cubic_extension_top_ideal(self) -> None:
+        result = symbolic_cubic_top_certificate()
+        self.assertTrue(result["symmetric_f3_coefficient_identity"])
+        self.assertEqual(result["top_ideal_degree_of_regularity"], 4)
+        self.assertEqual(result["top_ideal_quotient_dimension"], 6)
+        self.assertEqual(result["salizzoni_core_solving_bound"], 5)
+
+    def test_cubic_extension_normalization_on_known_roots(self) -> None:
+        rows = finite_cubic_certificate((3, 5))
+        self.assertEqual([row["q"] for row in rows], [3, 5])
+        self.assertTrue(all(row["known_root_verified"] for row in rows))
+        self.assertTrue(
+            all(row["normalized_top_parts_verified"] for row in rows)
+        )
+        self.assertTrue(
+            all(row["mutant_degree_of_regularity"] <= 4 for row in rows)
+        )
+        self.assertTrue(all(row["mutant_solving_degree"] <= 5 for row in rows))
+
+    def test_global_field_bound_monomial_coverage(self) -> None:
+        self.assertEqual(
+            global_degree_bounds(2, 2),
+            {
+                "q": 2,
+                "m": 2,
+                "regularity_bound": 3,
+                "semaev_coordinate_total_degree_bound": 4,
+                "solving_degree_bound": 4,
+            },
+        )
+        for q in (2, 3, 5):
+            for m in (2, 3, 4):
+                result = monomial_coverage_certificate(q, m)
+                self.assertEqual(result["fill_degree_uncovered_count"], 0)
+
+    def test_global_bound_covers_canonical_matrix(self) -> None:
+        matrix = (
+            CODE_DIR.parent
+            / "data"
+            / "first_fall_vs_solving_20260722.csv"
+        )
+        result = stored_matrix_certificate(matrix)
+        self.assertEqual(result["rows"], 34)
+        self.assertEqual(result["violation_count"], 0)
+        self.assertEqual(result["rows_recording_explicit_field_equations"], 32)
+        self.assertEqual(
+            result["rows_with_unrecorded_field_equation_metadata"], 2
+        )
+        self.assertEqual(result["rows_explicitly_excluding_field_equations"], 0)
+
+    def test_symbolic_underdetermined_m3_family(self) -> None:
+        result = symbolic_m3_family_certificate()
+        self.assertTrue(result["f4_resultant_identity"])
+        self.assertTrue(result["derived_target_is_nonbase"])
+        self.assertEqual(len(result["factor_base_root"]), 3)
+
+    def test_q7_underdetermined_m3_root(self) -> None:
+        result = concrete_q7_m3_certificate()
+        self.assertTrue(result["target_is_on_curve"])
+        self.assertTrue(result["root_verified_in_all_coordinates"])
+        self.assertLess(
+            result["nonzero_core_generator_count"],
+            result["factor_base_size"],
+        )
+        self.assertEqual(result["first_fall_degree"], 14)
+        self.assertEqual(result["solving_degree_lower_bound"], 7)
+
+    def test_symbolic_underdetermined_m3_top_pair(self) -> None:
+        result = symbolic_m3_top_certificate()
+        self.assertEqual(result["coordinate_total_degrees"], [12, 11])
+        self.assertEqual(result["first_fall_degree_for_q_at_least_7"], 14)
+        self.assertTrue(result["primitive_pair_is_coprime"])
+
+    def test_finite_underdetermined_m3_family(self) -> None:
+        rows = finite_prime_family_certificate((7, 11))
+        self.assertEqual([row["q"] for row in rows], [7, 11])
+        self.assertTrue(all(row["root_verified"] for row in rows))
+        self.assertTrue(
+            all(
+                row["field_equation_normal_forms_are_not_all_zero"]
+                for row in rows
+            )
+        )
+        self.assertTrue(all(row["first_fall_degree"] == 14 for row in rows))
+
+    def test_stored_underdetermined_rows_obey_lower_bound(self) -> None:
+        data_directory = CODE_DIR.parent / "data"
+        result = stored_solvable_row_audit(data_directory)
+        self.assertGreaterEqual(result["row_count"], 2)
+        self.assertEqual(result["violation_count"], 0)
 
     def test_top_shape_alone_does_not_force_solving_degree_q(self) -> None:
         q = 5

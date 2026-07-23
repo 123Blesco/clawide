@@ -120,6 +120,56 @@ Validation: the concrete on-curve system is nonsingular, has eight distinct
 $\mathbb F_7^2$ core zeros, zero normal forms for both field equations, and
 $(d_{\mathrm{ff}},d_{\mathrm{reg}},\operatorname{sd})=(5,7,5)$.
 
+## `certify_cubic_extension_family.py`
+
+Checks the \(n=3,m=2\) normalization in the coefficient basis
+\((1,T,T^2)\), certifies that the normalized top ideal
+\(((xy)^2,xy(x+y),(x+y)^2)\) has degree of regularity four, and validates
+the resulting degree-five mutant bound on exact known-root systems over
+\(q=3,5,7,11\).
+
+```powershell
+python certify_cubic_extension_family.py
+```
+
+Validation: the generated JSON records invertible coordinate changes,
+the three exact normalized top parts, degree-at-most-three field-equation
+remainders, and original/replacement solving degrees.
+
+## `certify_global_field_bound.py`
+
+Audits the all-parameter bounds
+\(d_{\mathrm{reg}}\le m(q-1)+1\) and
+\(\operatorname{sd}\le\max\{m(q-1)+2,m2^{m-1}\}\). It enumerates the
+field-top monomial boundary including \(q=2,3\), checks the exact local
+\(f_3,f_4,f_5\) expansions against the Semaev degree formula, and verifies
+every available exact row in the canonical 34-case matrix.
+
+```powershell
+python certify_global_field_bound.py
+```
+
+Validation: every checked fill-degree monomial is divisible by a field
+top term, the previous-degree witness survives, and the stored matrix has
+no regularity or solving-degree violation. Thirty-two rows explicitly record
+field equations; the two censored rows omit that metadata and none excludes
+them.
+
+## `certify_underdetermined_obstruction.py`
+
+Certifies the \(n<m\) solving-degree lower bound, the infinite
+\(n=2,m=3\) Semaev family, its exact top pair and first fall degree \(14\),
+exact \(q=7,11,19\) specializations, and every stored solvable
+underdetermined row.
+
+```powershell
+python certify_underdetermined_obstruction.py
+```
+
+Validation: symbolic resultants and top parts match the executable Weil
+pipeline; each finite specialization has a verified non-base target and
+factor-base root, first fall \(14\), and nonzero field-equation normal forms.
+
 ## `search_quadratic_counterexamples.py`
 
 Separates the Semaev coefficient constraint from the top shape by searching
@@ -150,7 +200,7 @@ and none at the non-prime field $q=9$. The scopes contain respectively
 ## `summarize_quadratic_variants.py`
 
 Validates and condenses the curve/target CSV files into the three-row
-`quadratic_family_summary_20260709.csv` table.
+`quadratic_family_summary_20260722.csv` table.
 
 ## Tests
 
