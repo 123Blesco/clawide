@@ -1,0 +1,357 @@
+{
+  "finite_field_checks": [
+    {
+      "coordinate_change_inverse": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ]
+      ],
+      "core_degree_of_regularity": 4,
+      "core_groebner_max_degree": 3,
+      "core_solving_degree": 4,
+      "curve_a": [
+        0,
+        1,
+        0
+      ],
+      "curve_b": [
+        1,
+        0,
+        0
+      ],
+      "factor_base_root": [
+        0,
+        2
+      ],
+      "field_equation_remainders": [
+        "-x - y**2 + y - 1",
+        "x + y**2 - y + 1"
+      ],
+      "field_remainder_max_degree": 2,
+      "full_solving_degree": 4,
+      "known_root_verified": true,
+      "modulus": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "mutant_degree_of_regularity": 3,
+      "mutant_solving_degree": 3,
+      "normalized_quadratic_mu": 0,
+      "normalized_top_parts_verified": true,
+      "proved_ceiling": 5,
+      "q": 3,
+      "target_basis_determinant": 1,
+      "target_x": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "coordinate_change_inverse": [
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          0,
+          3,
+          3
+        ]
+      ],
+      "core_degree_of_regularity": 4,
+      "core_groebner_max_degree": 2,
+      "core_solving_degree": 4,
+      "curve_a": [
+        0,
+        1,
+        0
+      ],
+      "curve_b": [
+        1,
+        0,
+        0
+      ],
+      "factor_base_root": [
+        0,
+        2
+      ],
+      "field_equation_remainders": [
+        "0",
+        "0"
+      ],
+      "field_remainder_max_degree": -1,
+      "full_solving_degree": 4,
+      "known_root_verified": true,
+      "modulus": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "mutant_degree_of_regularity": 4,
+      "mutant_solving_degree": 4,
+      "normalized_quadratic_mu": 2,
+      "normalized_top_parts_verified": true,
+      "proved_ceiling": 5,
+      "q": 5,
+      "target_basis_determinant": 4,
+      "target_x": [
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "coordinate_change_inverse": [
+        [
+          1,
+          4,
+          6
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          3,
+          2
+        ]
+      ],
+      "core_degree_of_regularity": 4,
+      "core_groebner_max_degree": 2,
+      "core_solving_degree": 4,
+      "curve_a": [
+        0,
+        1,
+        0
+      ],
+      "curve_b": [
+        1,
+        0,
+        0
+      ],
+      "factor_base_root": [
+        0,
+        3
+      ],
+      "field_equation_remainders": [
+        "0",
+        "0"
+      ],
+      "field_remainder_max_degree": -1,
+      "full_solving_degree": 4,
+      "known_root_verified": true,
+      "modulus": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "mutant_degree_of_regularity": 4,
+      "mutant_solving_degree": 4,
+      "normalized_quadratic_mu": 6,
+      "normalized_top_parts_verified": true,
+      "proved_ceiling": 7,
+      "q": 7,
+      "target_basis_determinant": 2,
+      "target_x": [
+        6,
+        4,
+        1
+      ]
+    },
+    {
+      "coordinate_change_inverse": [
+        [
+          1,
+          5,
+          3
+        ],
+        [
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          5,
+          8
+        ]
+      ],
+      "core_degree_of_regularity": 4,
+      "core_groebner_max_degree": 2,
+      "core_solving_degree": 4,
+      "curve_a": [
+        0,
+        1,
+        0
+      ],
+      "curve_b": [
+        1,
+        0,
+        0
+      ],
+      "factor_base_root": [
+        0,
+        6
+      ],
+      "field_equation_remainders": [
+        "0",
+        "0"
+      ],
+      "field_remainder_max_degree": -1,
+      "full_solving_degree": 4,
+      "known_root_verified": true,
+      "modulus": [
+        1,
+        0,
+        4,
+        1
+      ],
+      "mutant_degree_of_regularity": 4,
+      "mutant_solving_degree": 4,
+      "normalized_quadratic_mu": 10,
+      "normalized_top_parts_verified": true,
+      "proved_ceiling": 11,
+      "q": 11,
+      "target_basis_determinant": 7,
+      "target_x": [
+        1,
+        1,
+        9
+      ]
+    }
+  ],
+  "scope": {
+    "characteristic": "odd",
+    "claim_use": "finite checks validate, symbolic top calculation proves",
+    "extension_degree": 3,
+    "factor_base_size": 2
+  },
+  "symbolic": {
+    "coefficient_basis": [
+      "1",
+      "T",
+      "T^2"
+    ],
+    "degree_remainders": {
+      "exceptional_mu_eq_1": {
+        "0": [
+          "1"
+        ],
+        "1": [
+          "y",
+          "x"
+        ],
+        "2": [
+          "y**2",
+          "x*y",
+          "-x*y - y**2"
+        ],
+        "3": [
+          "0",
+          "x*y**2",
+          "-x*y**2",
+          "0"
+        ],
+        "4": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "generic_mu_ne_1": {
+        "0": [
+          "1"
+        ],
+        "1": [
+          "y",
+          "x"
+        ],
+        "2": [
+          "y**2",
+          "x*y",
+          "-mu*x*y - y**2"
+        ],
+        "3": [
+          "y**3",
+          "-y**3/(mu - 1)",
+          "y**3/(mu - 1)",
+          "-y**3"
+        ],
+        "4": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    "exceptional_mu": "1",
+    "exceptional_top_ideal_groebner_basis": [
+      "y**3",
+      "x**2 + x*y + y**2"
+    ],
+    "exceptional_top_ideal_standard_monomials": [
+      "1",
+      "y",
+      "y^2",
+      "x",
+      "xy",
+      "xy^2"
+    ],
+    "generic_top_ideal_groebner_basis": [
+      "y**4",
+      "x*y**2 + y**3/(mu - 1)",
+      "mu*x*y + x**2 + y**2"
+    ],
+    "generic_top_ideal_leading_monomials": [
+      "x**0*y**4",
+      "x**1*y**2",
+      "x**2*y**0"
+    ],
+    "generic_top_ideal_standard_monomials": [
+      "1",
+      "y",
+      "y^2",
+      "y^3",
+      "x",
+      "xy"
+    ],
+    "normalized_top_parts": [
+      "(xy)^2",
+      "-2xy(x+y)",
+      "x^2+mu*xy+y^2"
+    ],
+    "salizzoni_core_solving_bound": 5,
+    "symmetric_f3_coefficient_identity": true,
+    "top_ideal_degree_of_regularity": 4,
+    "top_ideal_quotient_dimension": 6
+  }
+}

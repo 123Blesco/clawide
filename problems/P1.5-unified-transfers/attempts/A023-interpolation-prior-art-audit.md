@@ -11,10 +11,11 @@ status: folded-into-A001
   the cryptographic polynomial-interpolation literature omitted by its first
   search, and whether the character-sum machinery improves the adversarial
   piecewise exponent from $B^2$ toward $B$.
-- [EMPIRICAL: bounded primary-source reconciliation on 2026-07-20] The checked
+- [EMPIRICAL: bounded primary-source reconciliation on 2026-07-23] The checked
   line is Coppersmith--Shparlinski (2000), Winterhof (2002),
-  Lange--Winterhof (2002), Kiltz--Winterhof (2006), Verheul (2001/2004),
-  Moody (2008/2009), and Koblitz--Menezes (2007).
+  Lange--Winterhof (2002, 2003), Kiltz--Winterhof (2006), Satoh (2006),
+  Verheul (2001/2004), Moody (2008/2009), Koblitz--Menezes (2007), and
+  Maurer--Raub (2007).
 - [CITED] The requested "Meidl--Winterhof, Polynomial Interpolation of the
   Discrete Logarithm" citation conflates two papers. The paper with that title
   is sole-authored by Arne Winterhof; the separate Meidl--Winterhof paper is
@@ -49,6 +50,20 @@ status: folded-into-A001
 - [CITED] Kiltz--Winterhof gives reductions and interpolation lower bounds for
   polynomially transformed Diffie--Hellman and discrete-logarithm functions.
   It remains a finite-field scalar-function model.
+- [CITED] Lange--Winterhof also prove Boolean degree/sparsity lower bounds for
+  bits of the finite-field discrete logarithm and multivariate polynomial
+  lower bounds for the logarithm modulo a divisor of \(q-1\). These are
+  inverse-exponent functions on a finite-field representation, not forward
+  conversion from an elliptic representation.
+- [CITED] Satoh studies the reverse same-characteristic Verheul map from
+  roots of unity to an elliptic subgroup. Its univariate \(x\)-coordinate
+  interpolation has full degree \(N-1\) and is dense for a positive
+  proportion of the stated level structures. Satoh explicitly notes that
+  polynomial density is not a computational hardness proof.
+- [CITED] Maurer--Raub reduce black-box extension-field representation to
+  prime-field extraction and exclude field-homomorphic one-way permutations
+  in small characteristic. Their theorem requires both field operations;
+  an SG-39 converter is only group-homomorphic on one prime-order subgroup.
 
 ## Verdicts on the five synthesis items
 
@@ -58,7 +73,7 @@ after stating the missing scope, and (c) open.
 
 | Repository item | Verdict | Proof or exact scope comparison |
 |---|---|---|
-| Theorem 3.1, affine $D\ge r/2$ | **(b) Incomparable, with a prior-art scalar specialization.** | Applying (A023.1) on the full multiplicative group already gives the same half-ambient degree scale for a polynomial computing the scalar logarithm. Lange--Winterhof gives elliptic-coordinate scalar bounds under different sampling hypotheses. Neither result treats a rational map $E\dashrightarrow H$, homomorphic only on $C$, into an arbitrary affine algebraic group $H$ through a fixed faithful representation; neither proves that a vanished translation defect makes the common pole divisor invariant and hence empty. Thus Theorem 3.1 is not derivable as stated, while its scalar degree scale is not new. |
+| Theorem 3.1, affine $D\ge r/2$ | **(b) Incomparable, with prior-art scalar and reverse-map specializations.** | Applying (A023.1) on the full multiplicative group already gives the same half-ambient degree scale for a polynomial computing the scalar logarithm. Lange--Winterhof gives elliptic-coordinate scalar bounds under different sampling hypotheses, and Satoh gives full degree for the reverse same-characteristic Verheul interpolation. None treats a rational map $E\dashrightarrow H$, homomorphic only on $C$, into an arbitrary affine algebraic group $H$ through a fixed faithful representation; none proves that a vanished translation defect makes the common pole divisor invariant and hence empty. Thus Theorem 3.1 is not derivable as stated, while its scalar degree scale and reverse-map density are not new. |
 | Theorem 4.1, exact overlap and $D_+B^2\ge r/4$ | **(b) Strictly broader in source/target scope, but quantitatively anticipated.** | Equation (A023.1) already proves the quadratic subset-over-ambient-size obstruction for one polynomial branch of the finite-field discrete-log function, using essentially the same ordered-pair averaging. It therefore recovers a $D_+B^2=\Omega(r)$ consequence in that scalar specialization after choosing a largest branch. It does not reprove Theorem 4.1 for rational maps on an elliptic curve, common pole divisors, arbitrary affine targets, or faithful matrix representations. The exact inequality $m(m-1)\le2D(r-1)$ in that general setting remains the repository synthesis, not a literature-novel combinatorial mechanism. |
 | Corollary 7.2, $d+2b$ depth bound | **(b) Incomparable.** | Coppersmith--Shparlinski explicitly derive parallel arithmetic/Boolean consequences from interpolation degree, so degree-to-depth reasoning is prior art. The checked papers do not define P1.5's rational decision-tree evaluator, charge arbitrary branch predicates through $B\le2^b$, bound a faithful matrix representation by $M2^dD_0$, or conclude $d+2b\ge\log_2r-O(\log\log r)$. The corollary is a synthesis of a standard degree-to-depth step with the broader Theorem 4.1. |
 | Theorem 5.2, proper $B<r$ branch collapse | **(b) Strictly outside the checked interpolation scope.** | The interpolation papers study affine polynomial encodings of scalar cryptographic functions. They do not use properness to extend rational maps, the rigidity lemma for pointed maps of abelian varieties, conjugation in a disconnected/noncommutative proper group, or the fact that one branch containing two points determines the homomorphism on a prime-order subgroup. No checked result derives the proper-branch collapse. |
@@ -98,6 +113,11 @@ the remaining mathematical strengthening of the branch exponent is open.
 - [PROVED] The character sums therefore do not supply the missing universal
   assertion $D=\Omega(|S|)$ for every branch. They cannot, as currently
   stated, be substituted into Section 4 to obtain $D_+B=\Omega(r)$.
+- [PROVED] The Boolean sparsity bounds do not improve this adversarial branch
+  exponent either. They concern a fixed inverse discrete-log bit on a
+  prescribed digit box. They do not constrain the forward representation
+  change \(xP\mapsto\zeta^x\), and a one-way forward circuit need not make its
+  inverse bit circuit sparse.
 - [CONJECTURE] Whether a different argument using the homomorphism values
   across several branches can improve the exponent from $2$ to $1$
   remains open. A proof must exploit more than the single-branch overlap
@@ -136,3 +156,8 @@ the remaining mathematical strengthening of the branch exponent is open.
 - [PROVED] The interpolation literature does not cover A024's ordinary-class
   reduced-form evaluator with canonical lifts and integer valuations. A024
   therefore analyzes that exact model separately.
+- [PROVED] Satoh's direct Verheul-interpolation result and the
+  Lange--Winterhof Boolean line narrow the novelty boundary further but do
+  not close cross-characteristic forward conversion. Maurer--Raub likewise
+  closes full field-homomorphic representation changes, not a cyclic
+  group-only homomorphism.

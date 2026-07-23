@@ -6,6 +6,11 @@ DOI: 10.1515/jmc-2017-0022; arXiv:1906.05594.
 
 ## Results used here
 
+[CITED] Section 2 uses the characteristic-two summation polynomials with
+individual degree \(2^{r-2}\) for \(S_r\). This supplies the binary
+individual-degree input to A007's total-degree bound after one target is
+fixed.
+
 [CITED] Theorem 3.2 proves the upper bound
 $d_{\mathrm{ff}}\le m^2-m+1$ for the paper's binary Weil descent of
 $S_{m+1}$, under its factor-base and nonzero-constant hypotheses.

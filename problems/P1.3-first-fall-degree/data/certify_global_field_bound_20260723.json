@@ -1,0 +1,655 @@
+{
+  "formula": {
+    "degree_of_regularity": "m*(q-1)+1",
+    "extension_degree_dependence": "none",
+    "order_scope": "every degree-compatible term order",
+    "solving_degree": "max(m*(q-1)+2, m*2^(m-1))"
+  },
+  "least_trusted_steps": {
+    "characteristic_scope": "degree is an upper bound under reduction; q=2 included",
+    "explicit_field_equation_convention": "32 canonical rows record True; two censored rows omit the metadata; none records False",
+    "salizzoni_unconditional_max_form": "checked against Proposition 3.10",
+    "small_edge_cases": "q=2,3 and m=2 included in monomial grid",
+    "weil_coordinate_degree_increase": "zero by base-field linear extraction"
+  },
+  "monomial_coverage_checks": [
+    {
+      "field_top_ideal_exact_fill_degree": 3,
+      "fill_degree_monomials_checked": 4,
+      "fill_degree_uncovered_count": 0,
+      "m": 2,
+      "previous_degree_uncovered_witness": [
+        1,
+        1
+      ],
+      "q": 2,
+      "regularity_bound": 3,
+      "semaev_coordinate_total_degree_bound": 4,
+      "solving_degree_bound": 4
+    },
+    {
+      "field_top_ideal_exact_fill_degree": 4,
+      "fill_degree_monomials_checked": 15,
+      "fill_degree_uncovered_count": 0,
+      "m": 3,
+      "previous_degree_uncovered_witness": [
+        1,
+        1,
+        1
+      ],
+      "q": 2,
+      "regularity_bound": 4,
+      "semaev_coordinate_total_degree_bound": 12,
+      "solving_degree_bound": 12
+    },
+    {
+      "field_top_ideal_exact_fill_degree": 5,
+      "fill_degree_monomials_checked": 56,
+      "fill_degree_uncovered_count": 0,
+      "m": 4,
+      "previous_degree_uncovered_witness": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "q": 2,
+      "regularity_bound": 5,
+      "semaev_coordinate_total_degree_bound": 32,
+      "solving_degree_bound": 32
+    },
+    {
+      "field_top_ideal_exact_fill_degree": 5,
+      "fill_degree_monomials_checked": 6,
+      "fill_degree_uncovered_count": 0,
+      "m": 2,
+      "previous_degree_uncovered_witness": [
+        2,
+        2
+      ],
+      "q": 3,
+      "regularity_bound": 5,
+      "semaev_coordinate_total_degree_bound": 4,
+      "solving_degree_bound": 6
+    },
+    {
+      "field_top_ideal_exact_fill_degree": 7,
+      "fill_degree_monomials_checked": 36,
+      "fill_degree_uncovered_count": 0,
+      "m": 3,
+      "previous_degree_uncovered_witness": [
+        2,
+        2,
+        2
+      ],
+      "q": 3,
+      "regularity_bound": 7,
+      "semaev_coordinate_total_degree_bound": 12,
+      "solving_degree_bound": 12
+    },
+    {
+      "field_top_ideal_exact_fill_degree": 9,
+      "fill_degree_monomials_checked": 220,
+      "fill_degree_uncovered_count": 0,
+      "m": 4,
+      "previous_degree_uncovered_witness": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "q": 3,
+      "regularity_bound": 9,
+      "semaev_coordinate_total_degree_bound": 32,
+      "solving_degree_bound": 32
+    },
+    {
+      "field_top_ideal_exact_fill_degree": 7,
+      "fill_degree_monomials_checked": 8,
+      "fill_degree_uncovered_count": 0,
+      "m": 2,
+      "previous_degree_uncovered_witness": [
+        3,
+        3
+      ],
+      "q": 4,
+      "regularity_bound": 7,
+      "semaev_coordinate_total_degree_bound": 4,
+      "solving_degree_bound": 8
+    },
+    {
+      "field_top_ideal_exact_fill_degree": 10,
+      "fill_degree_monomials_checked": 66,
+      "fill_degree_uncovered_count": 0,
+      "m": 3,
+      "previous_degree_uncovered_witness": [
+        3,
+        3,
+        3
+      ],
+      "q": 4,
+      "regularity_bound": 10,
+      "semaev_coordinate_total_degree_bound": 12,
+      "solving_degree_bound": 12
+    },
+    {
+      "field_top_ideal_exact_fill_degree": 13,
+      "fill_degree_monomials_checked": 560,
+      "fill_degree_uncovered_count": 0,
+      "m": 4,
+      "previous_degree_uncovered_witness": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "q": 4,
+      "regularity_bound": 13,
+      "semaev_coordinate_total_degree_bound": 32,
+      "solving_degree_bound": 32
+    },
+    {
+      "field_top_ideal_exact_fill_degree": 9,
+      "fill_degree_monomials_checked": 10,
+      "fill_degree_uncovered_count": 0,
+      "m": 2,
+      "previous_degree_uncovered_witness": [
+        4,
+        4
+      ],
+      "q": 5,
+      "regularity_bound": 9,
+      "semaev_coordinate_total_degree_bound": 4,
+      "solving_degree_bound": 10
+    },
+    {
+      "field_top_ideal_exact_fill_degree": 13,
+      "fill_degree_monomials_checked": 105,
+      "fill_degree_uncovered_count": 0,
+      "m": 3,
+      "previous_degree_uncovered_witness": [
+        4,
+        4,
+        4
+      ],
+      "q": 5,
+      "regularity_bound": 13,
+      "semaev_coordinate_total_degree_bound": 12,
+      "solving_degree_bound": 14
+    },
+    {
+      "field_top_ideal_exact_fill_degree": 17,
+      "fill_degree_monomials_checked": 1140,
+      "fill_degree_uncovered_count": 0,
+      "m": 4,
+      "previous_degree_uncovered_witness": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "q": 5,
+      "regularity_bound": 17,
+      "semaev_coordinate_total_degree_bound": 32,
+      "solving_degree_bound": 32
+    },
+    {
+      "field_top_ideal_exact_fill_degree": 13,
+      "fill_degree_monomials_checked": 14,
+      "fill_degree_uncovered_count": 0,
+      "m": 2,
+      "previous_degree_uncovered_witness": [
+        6,
+        6
+      ],
+      "q": 7,
+      "regularity_bound": 13,
+      "semaev_coordinate_total_degree_bound": 4,
+      "solving_degree_bound": 14
+    },
+    {
+      "field_top_ideal_exact_fill_degree": 19,
+      "fill_degree_monomials_checked": 210,
+      "fill_degree_uncovered_count": 0,
+      "m": 3,
+      "previous_degree_uncovered_witness": [
+        6,
+        6,
+        6
+      ],
+      "q": 7,
+      "regularity_bound": 19,
+      "semaev_coordinate_total_degree_bound": 12,
+      "solving_degree_bound": 20
+    },
+    {
+      "field_top_ideal_exact_fill_degree": 25,
+      "fill_degree_monomials_checked": 3276,
+      "fill_degree_uncovered_count": 0,
+      "m": 4,
+      "previous_degree_uncovered_witness": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "q": 7,
+      "regularity_bound": 25,
+      "semaev_coordinate_total_degree_bound": 32,
+      "solving_degree_bound": 32
+    }
+  ],
+  "semaev_degree_checks": {
+    "coordinate_extraction_degree_increase": 0,
+    "exact_expansions_checked": [
+      {
+        "factor_base_size": 2,
+        "individual_degree": 2,
+        "individual_degree_bound": 2,
+        "summation_index": 3,
+        "total_degree": 4,
+        "total_degree_bound_after_fixing_target": 4
+      },
+      {
+        "factor_base_size": 3,
+        "individual_degree": 4,
+        "individual_degree_bound": 4,
+        "summation_index": 4,
+        "total_degree": 12,
+        "total_degree_bound_after_fixing_target": 12
+      },
+      {
+        "factor_base_size": 4,
+        "individual_degree": 8,
+        "individual_degree_bound": 8,
+        "summation_index": 5,
+        "total_degree": 32,
+        "total_degree_bound_after_fixing_target": 32
+      }
+    ]
+  },
+  "stored_exact_matrix": {
+    "checked_rows": [
+      {
+        "degree_of_regularity": 4,
+        "m": 2,
+        "n": 2,
+        "q": 3,
+        "regularity_bound": 5,
+        "solving_degree": 4,
+        "solving_degree_bound": 6,
+        "status": "complete",
+        "target_mode": "external"
+      },
+      {
+        "degree_of_regularity": 4,
+        "m": 2,
+        "n": 2,
+        "q": 3,
+        "regularity_bound": 5,
+        "solving_degree": 4,
+        "solving_degree_bound": 6,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 6,
+        "m": 3,
+        "n": 2,
+        "q": 3,
+        "regularity_bound": 7,
+        "solving_degree": 6,
+        "solving_degree_bound": 12,
+        "status": "complete",
+        "target_mode": "external"
+      },
+      {
+        "degree_of_regularity": 5,
+        "m": 3,
+        "n": 2,
+        "q": 3,
+        "regularity_bound": 7,
+        "solving_degree": 6,
+        "solving_degree_bound": 12,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 8,
+        "m": 4,
+        "n": 2,
+        "q": 3,
+        "regularity_bound": 9,
+        "solving_degree": 8,
+        "solving_degree_bound": 32,
+        "status": "complete",
+        "target_mode": "external"
+      },
+      {
+        "degree_of_regularity": 8,
+        "m": 4,
+        "n": 2,
+        "q": 3,
+        "regularity_bound": 9,
+        "solving_degree": 8,
+        "solving_degree_bound": 32,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 3,
+        "m": 2,
+        "n": 3,
+        "q": 3,
+        "regularity_bound": 5,
+        "solving_degree": 3,
+        "solving_degree_bound": 6,
+        "status": "complete",
+        "target_mode": "external"
+      },
+      {
+        "degree_of_regularity": 4,
+        "m": 2,
+        "n": 3,
+        "q": 3,
+        "regularity_bound": 5,
+        "solving_degree": 4,
+        "solving_degree_bound": 6,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 6,
+        "m": 3,
+        "n": 3,
+        "q": 3,
+        "regularity_bound": 7,
+        "solving_degree": 6,
+        "solving_degree_bound": 12,
+        "status": "complete",
+        "target_mode": "external"
+      },
+      {
+        "degree_of_regularity": 5,
+        "m": 3,
+        "n": 3,
+        "q": 3,
+        "regularity_bound": 7,
+        "solving_degree": 5,
+        "solving_degree_bound": 12,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 8,
+        "m": 4,
+        "n": 3,
+        "q": 3,
+        "regularity_bound": 9,
+        "solving_degree": 8,
+        "solving_degree_bound": 32,
+        "status": "complete",
+        "target_mode": "external"
+      },
+      {
+        "degree_of_regularity": 8,
+        "m": 4,
+        "n": 3,
+        "q": 3,
+        "regularity_bound": 9,
+        "solving_degree": 8,
+        "solving_degree_bound": 32,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 5,
+        "m": 2,
+        "n": 2,
+        "q": 5,
+        "regularity_bound": 9,
+        "solving_degree": 5,
+        "solving_degree_bound": 10,
+        "status": "complete",
+        "target_mode": "external"
+      },
+      {
+        "degree_of_regularity": 5,
+        "m": 2,
+        "n": 2,
+        "q": 5,
+        "regularity_bound": 9,
+        "solving_degree": 5,
+        "solving_degree_bound": 10,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 12,
+        "m": 3,
+        "n": 2,
+        "q": 5,
+        "regularity_bound": 13,
+        "solving_degree": 12,
+        "solving_degree_bound": 14,
+        "status": "complete",
+        "target_mode": "external"
+      },
+      {
+        "degree_of_regularity": 12,
+        "m": 3,
+        "n": 2,
+        "q": 5,
+        "regularity_bound": 13,
+        "solving_degree": 12,
+        "solving_degree_bound": 14,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 16,
+        "m": 4,
+        "n": 2,
+        "q": 5,
+        "regularity_bound": 17,
+        "solving_degree_bound": 32,
+        "status": "censored: wall clock exceeded 60s",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 4,
+        "m": 2,
+        "n": 3,
+        "q": 5,
+        "regularity_bound": 9,
+        "solving_degree": 5,
+        "solving_degree_bound": 10,
+        "status": "complete",
+        "target_mode": "external"
+      },
+      {
+        "degree_of_regularity": 5,
+        "m": 2,
+        "n": 3,
+        "q": 5,
+        "regularity_bound": 9,
+        "solving_degree": 4,
+        "solving_degree_bound": 10,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 11,
+        "m": 3,
+        "n": 3,
+        "q": 5,
+        "regularity_bound": 13,
+        "solving_degree": 12,
+        "solving_degree_bound": 14,
+        "status": "complete",
+        "target_mode": "external"
+      },
+      {
+        "degree_of_regularity": 12,
+        "m": 3,
+        "n": 3,
+        "q": 5,
+        "regularity_bound": 13,
+        "solving_degree": 12,
+        "solving_degree_bound": 14,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 16,
+        "m": 4,
+        "n": 3,
+        "q": 5,
+        "regularity_bound": 17,
+        "solving_degree_bound": 32,
+        "status": "censored: wall clock exceeded 60s",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 7,
+        "m": 2,
+        "n": 2,
+        "q": 7,
+        "regularity_bound": 13,
+        "solving_degree": 7,
+        "solving_degree_bound": 14,
+        "status": "complete",
+        "target_mode": "external"
+      },
+      {
+        "degree_of_regularity": 7,
+        "m": 2,
+        "n": 2,
+        "q": 7,
+        "regularity_bound": 13,
+        "solving_degree": 7,
+        "solving_degree_bound": 14,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 4,
+        "m": 2,
+        "n": 3,
+        "q": 7,
+        "regularity_bound": 13,
+        "solving_degree": 7,
+        "solving_degree_bound": 14,
+        "status": "complete",
+        "target_mode": "external"
+      },
+      {
+        "degree_of_regularity": 7,
+        "m": 2,
+        "n": 3,
+        "q": 7,
+        "regularity_bound": 13,
+        "solving_degree": 4,
+        "solving_degree_bound": 14,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 11,
+        "m": 2,
+        "n": 2,
+        "q": 11,
+        "regularity_bound": 21,
+        "solving_degree": 11,
+        "solving_degree_bound": 22,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 11,
+        "m": 2,
+        "n": 3,
+        "q": 11,
+        "regularity_bound": 21,
+        "solving_degree": 4,
+        "solving_degree_bound": 22,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 13,
+        "m": 2,
+        "n": 2,
+        "q": 13,
+        "regularity_bound": 25,
+        "solving_degree": 13,
+        "solving_degree_bound": 26,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 13,
+        "m": 2,
+        "n": 3,
+        "q": 13,
+        "regularity_bound": 25,
+        "solving_degree": 4,
+        "solving_degree_bound": 26,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 17,
+        "m": 2,
+        "n": 2,
+        "q": 17,
+        "regularity_bound": 33,
+        "solving_degree": 17,
+        "solving_degree_bound": 34,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 17,
+        "m": 2,
+        "n": 3,
+        "q": 17,
+        "regularity_bound": 33,
+        "solving_degree": 4,
+        "solving_degree_bound": 34,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 19,
+        "m": 2,
+        "n": 2,
+        "q": 19,
+        "regularity_bound": 37,
+        "solving_degree": 19,
+        "solving_degree_bound": 38,
+        "status": "complete",
+        "target_mode": "known"
+      },
+      {
+        "degree_of_regularity": 23,
+        "m": 2,
+        "n": 2,
+        "q": 23,
+        "regularity_bound": 45,
+        "solving_degree": 23,
+        "solving_degree_bound": 46,
+        "status": "complete",
+        "target_mode": "known"
+      }
+    ],
+    "rows": 34,
+    "rows_explicitly_excluding_field_equations": 0,
+    "rows_recording_explicit_field_equations": 32,
+    "rows_with_exact_regularity": 34,
+    "rows_with_exact_solving_degree": 32,
+    "rows_with_unrecorded_field_equation_metadata": 2,
+    "source": "C:\\Users\\gimal\\Documents\\mathst\\problems\\P1.3-first-fall-degree\\data\\first_fall_vs_solving_20260722.csv",
+    "violation_count": 0
+  }
+}
