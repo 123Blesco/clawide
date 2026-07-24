@@ -473,7 +473,7 @@ prime-order rational subgroup, yielding:
 
 ## 10. Prior-art search and interpolation reconciliation
 
-The initial search on 2026-07-20 covered algebraic-group interpolation, zero
+The initial search on 2026-07-23 covered algebraic-group interpolation, zero
 estimates, rational-function values in subgroups, and algebraic computation
 trees. A023 adds the closer cryptographic interpolation and efficiently
 computable-homomorphism lines that the initial pass missed.
@@ -503,12 +503,25 @@ computable-homomorphism lines that the initial pass missed.
   for exponent samples dense in an interval. Its arbitrary-subset XTR and
   multiplicative-subgroup bounds again have quadratic
   $|S|(|S|-1)/(\text{ambient size})$ form, with trace or digit-carry losses.
+- Lange--Winterhof's 2002 *Acta Arithmetica* paper and 2003 *Discrete
+  Applied Mathematics* paper treat Boolean functions computing a bit of the
+  finite-field discrete logarithm and multivariate polynomials computing it
+  modulo a divisor of \(q-1\). They prove substantial degree and sparsity
+  lower bounds, but for the inverse exponent function on a finite-field
+  representation, not the forward elliptic-to-root representation change.
 - Kiltz--Winterhof, *Polynomial Interpolation of Cryptographic Functions
   Related to Diffie--Hellman and Discrete Logarithm Problem*, *Discrete
   Applied Mathematics* 154 (2006), 326--336, relates useful low-degree
   interpolants of transformed finite-field cryptographic functions to
   algorithms for the underlying hard problems and proves corresponding
   degree bounds.
+- Satoh, *On Polynomial Interpolations Related to Verheul Homomorphisms*,
+  *LMS Journal of Computation and Mathematics* 9 (2006), 135--158, is the
+  closest direct Verheul interpolation predecessor. The polynomial returning
+  the elliptic \(x\)-coordinate of the reverse same-characteristic map has
+  degree \(N-1\) and is dense for a positive proportion of the stated level
+  structures. Satoh explicitly does not claim that this density proves
+  computational hardness.
 
 Equation (10.1) recovers $D_+B^2=\Omega(r)$ after choosing a largest branch
 in its scalar finite-field specialization. It does **not** state Theorem 4.1:
@@ -528,6 +541,9 @@ random samples, or other distribution hypotheses. For arbitrary $S\subset C$,
 so the universally guaranteed overlap remains of order $|S|^2/r$, exactly
 the scale producing $D=\Omega(r/B^2)$. Whether another argument can exploit
 several branches jointly and improve the exponent to $1$ remains open.
+The Boolean sparsity results do not change that conclusion: a lower bound
+for a target discrete-logarithm bit does not lower-bound a potentially
+one-way forward converter \(xP\mapsto\zeta^x\).
 
 ### 10.2 Homomorphism consequences and generic/concrete boundaries
 
@@ -544,6 +560,14 @@ several branches jointly and improve the exponent to $1$ remains open.
   features of concrete encodings and that coordinate or implementation
   structure must be audited separately. This is conceptual prior art for
   SG-14's generic-versus-coordinate boundary.
+- Maurer--Raub, *Black-Box Extension Fields and the Inexistence of
+  Field-Homomorphic One-Way Permutations*, ASIACRYPT 2007, reduce
+  extension-field representation and isomorphism to prime-field extraction
+  and exclude field-homomorphic one-way permutations in small
+  characteristic. Their black box supplies both field operations. A
+  group-only SG-39 character on one prime-order subgroup does not supply
+  field addition on its elliptic encoding, so their inversion does not
+  apply.
 
 ### 10.3 Remaining general literature and verdict
 
@@ -552,6 +576,68 @@ subgroups on commutative algebraic groups. Gomez-Perez--Shparlinski studies
 rational-function values in finite-field subgroups. Miller records the short
 program versus expanded-degree distinction, and Ben-Or supplies a different
 algebraic-computation-tree precedent.
+
+Feisel--von zur Gathen--Shokrollahi develop finite-field normal bases from
+general Gauss periods. Bernstein gives an explicit prime-conductor account
+of Gauss periods as traces generating cyclotomic fixed fields of degree
+\((r-1)/|H|\). These are the direct classical ingredients behind A037; only
+the exact SG-39 local/global degree-product interpretation is recorded as the
+repository synthesis.
+
+Kumallagov--Sizikov--Zarubin (2026) characterize finite-field Fourier
+spectra by Frobenius consistency, decompose them into native cyclotomic-orbit
+subfields, and prove optimal base-field coordinate storage. This is direct
+prior art for the Fourier/Galois-descent language used later in A038; it does
+not state the translated elliptic-source feature filter lower bound.
+
+Tao proves the sharp support-sum uncertainty principle for prime cyclic
+groups over \(\mathbb C\) and records the relevant cyclotomic
+minimal-polynomial lemma. Emmrich--Kunis (2025, corrected v2) analyze when
+the all-minors theorem survives in finite characteristic and record
+counterexamples to using primitive order alone. A039 therefore uses only the
+consecutive-zero Vandermonde/product bound valid in arbitrary
+characteristic \(\ell\ne r\); its transfer-specific claim is the
+defect/tap and exceptional-resultant synthesis.
+
+Serre's rational representation theory contains the classical decomposition
+\[
+  \mathbb Q[C_r]\simeq\mathbb Q\oplus\mathbb Q(\zeta_r).
+\]
+Consequently the nontrivial rational constituent has dimension \(r-1\).
+This is the checked prior-art backbone of A040's Galois-span argument. A040
+claims only the SG-39 application to arbitrary fixed multi-feature probe
+spans and the explicit exceptional-resultant criterion after modular
+reduction.
+
+Lopez--Soprunov--Villarreal give the direct standard language for A041:
+polynomial evaluation on a finite point set, the vanishing ideal, indicator
+functions, and the equality between evaluation-code dimension and the affine
+Hilbert function. A041 does not claim those ingredients. Its transfer-specific
+claim is the Galois saturation forcing full Hilbert rank when a unital
+rational evaluation code contains one forward primitive character, plus the
+modular exceptional-resultant consequence.
+
+A042 uses Tao's characteristic-zero Fourier-minor theorem once more, now on
+each branch restriction. This produces a linear-\(B\) tradeoff only because
+every leaf outputs the same forward primitive character and its monomial
+evaluation code is rational. It does not contradict A023's verdict: the
+checked arbitrary-subset inverse-logarithm and general affine rational-map
+models still provide only the quadratic overlap mechanism.
+
+Randriambololona gives the standard language of componentwise products and
+powers of linear codes, including their symmetric-algebra interpretation and
+dimension stabilization. A043 uses this framework after an arbitrary
+target-independent rational preprocessing cut. Its transfer-specific theorem
+is that the resulting Schur code is Galois-saturated by one forward
+character. For a final quotient \(p/q\), A043 measures the denominator by the
+projective Galois orbit of its evaluation shape, an invariant unchanged by a
+common target-scalar rescaling. If that orbit has size \(e\), the containing
+rational code has dimension at least
+\[
+  \min\left\{|S|,1+\frac{r-1}{e}\right\}.
+\]
+No checked interpolation result states this arbitrary-preprocessing,
+forward-character, projective-denominator combination.
 
 A023 assigns a verdict to each of the five synthesis items. None is derivable
 as stated from the checked interpolation results, but the scalar half-degree
@@ -567,9 +653,21 @@ Primary links:
 - <https://doi.org/10.1007/s001450010002>
 - <https://doi.org/10.1023/A:1012556500517>
 - <https://doi.org/10.1007/3-540-45655-4_16>
+- <https://doi.org/10.4064/aa101-3-3>
+- <https://doi.org/10.1016/S0166-218X(02)00445-6>
 - <https://doi.org/10.1016/j.dam.2005.03.030>
+- <https://doi.org/10.1112/S1461157000001224>
 - <https://www.cs.ru.nl/E.Verheul/papers/Joc2004/joc2004.pdf>
 - <https://eprint.iacr.org/2008/456>
+- <https://doi.org/10.1007/978-3-540-76900-2_26>
+- <https://doi.org/10.1090/S0025-5718-99-00988-6>
+- <https://doi.org/10.1007/s40993-022-00402-0>
+- <https://arxiv.org/abs/2605.20062>
+- <https://arxiv.org/abs/math/0308286>
+- <https://arxiv.org/abs/2506.02947>
+- <https://doi.org/10.1007/978-1-4684-9458-7>
+- <https://doi.org/10.1007/s10623-021-00872-w>
+- <https://doi.org/10.1090/conm/637/12749>
 - <https://eprint.iacr.org/2006/230>
 - <https://arxiv.org/abs/1205.4088>
 
@@ -656,3 +754,428 @@ unconditionally: conductor \(r^2\) in \(\mathbb Q(i)\) gives the
 form \([r^2,2r,r^2+1]\). Its explicit additive conductor logarithm places it
 inside A028's known residue branch; it does not supply or classify a source
 evaluator.
+
+A030 makes the last sentence exact: because
+\(v_r(h(-4r^4))=1\), the A029 line is the unique \(r\)-Sylow subgroup, and a
+polynomial-time evaluator into it exists if and only if source ECDLP is
+polynomial-time solvable.
+
+A031 is a new theorem outside the rational models in this review. For an
+arbitrary evaluator into an affine group over \(\mathbb F_{p^e}\) with a
+faithful \(m\)-dimensional representation, \(em=(\log r)^{O(1)}\), the
+order-\(r\) generator image is one matrix \(M\). If \(r\ne p\), an exact
+order-\(r\) eigenvalue of \(M\) has degree at most \(m\), so
+\(\operatorname{ord}_r(p)\le em\) and MOV/Frey--Rück applies. If \(r=p\), a
+dual functional on the nilpotent powers of \(M-I\) extracts the scalar and
+Hasse forces trace one. This permits disconnected, noncommutative targets and
+does not inspect the evaluator.
+
+Combining A031 with A028 gives A032's trichotomy: an ordinary class evaluator
+either solves source ECDLP through an additive character, forces the known
+pairing regime through a same-characteristic multiplicative character, or
+produces a cross-characteristic converter
+\[
+\langle P\rangle\to\mu_r(\mathbb F_{\ell^d}),\qquad\ell\ne p.
+\]
+The last branch remains open to construction or an unconditional
+coordinate-aware lower bound. Accordingly, P1.5 is not marked unrestrictedly
+complete.
+
+A033 subsequently excludes the standard algebraic lift-and-specialize
+interpretation of that last branch. Prime-to-characteristic torsion lifts
+uniquely through a same-prime nilpotent thickening. Once an order-\(r\)
+second fiber is attached, however, the homomorphic sections are precisely
+the graphs of \(\operatorname{Hom}(C,T)\); selecting a nonzero section is
+the converter, not an independent Hensel or CRT operation. Materializing a
+common point through a canonical/Deuring CM lift or a rational global torsion
+lift requires number-field degree \(\Omega(r)\) by
+Clark--Cook--Stankewicz and Lozano-Robledo. Silverman's lifting survey and
+Huang--Raskind's global-signature equivalence are recorded as the closest
+prior art. This is a repository-original synthesis at a strictly named
+algebraic-lift interface, and it still does not exclude an arbitrary
+representation-dependent bit-level evaluator.
+
+A034 further reconciles the residual with elliptic-divisibility-sequence
+constructions. A multiplicative character cannot satisfy the Ward EDS
+recurrence: the \((m,n)=(2,3)\) instance makes its left side \(u^4\) and its
+right side zero. More generally, the least positive representatives of a
+prime-order subgroup of \(\mathbb F_p^\times\) cannot retain a nonzero
+labelled multiplication table modulo a distinct prime \(\ell\). Their sum
+would be divisible by both \(p\) and \(\ell\), while
+\(0<S<rp<p\ell\). Lauter--Stange's point-computable perfectly periodic EDS
+label and Shipsey--Swart's same-characteristic MOV variant are recorded as
+the closest prior art. Applied coordinatewise, the same proof says that
+canonical extension-field coefficient rebasing can be nonzero only for
+\(\ell<r\) and \(\operatorname{ord}_r(\ell)\) no larger than the coordinate
+dimension. The remaining case must use a small target characteristic or
+genuinely alter and mix extension-field output coordinates; A034 does not
+exclude that arbitrary interface.
+
+A035 closes the larger common-base naturality route. For
+\(R=\mathbb Z[1/r]\), fiberwise nonzero homomorphisms
+\(\underline C_r\to\mu_r\) are represented by the primitive-root scheme
+\[
+X_r=\operatorname{Spec}R[T]/(\Phi_r(T)).
+\]
+It is a finite etale \((\mathbb Z/r\mathbb Z)^\times\)-torsor of degree
+\(r-1\), and it has no \(R\)-section. By Yoneda there is therefore no
+parameter-free base-change-natural character bridge. If a nonzero finite
+locally free \(R\)-algebra \(A\) supplies a section, then
+\(\mathbb Q(\zeta_r)\hookrightarrow A\otimes_R\mathbb Q\), forcing
+\(\operatorname{rank}_R A\ge r-1\). The dense global character parameter is
+exponential in \(\log r\).
+
+The local factor degree of \(\Phi_r\) in characteristic \(q\ne r\) is
+\(\operatorname{ord}_r(q)\). Hence small local source and target fields give
+two trivializations, but their oriented transport is exactly
+\(\zeta_p^x\mapsto\zeta_\ell^x\), the SG-39 computation. Milne's
+diagonalizable-group equivalence and cyclotomic degree are the classical
+ingredients; Ganz's work on standard and logarithmic finite-field
+representations is the closest checked computational predecessor. A035 is
+recorded as a repository-original SG-39 synthesis and naturality no-go, not
+as a new cyclotomic theorem. A sparse or arbitrary Boolean circuit is outside
+the dense/natural model, so unrestricted SG-39 remains open at precisely that
+bit-complexity boundary.
+
+A036 then removes the circuit-internal assumptions from the remaining
+symmetry argument. Let \(D\) be every declared target-orientation datum in
+\(K=\mathbb F_{\ell^d}\), and let \(\Gamma_D\) be its stabilizer under
+\(\operatorname{Gal}(K/\mathbb F_\ell)\). Any arbitrary \(D\)-canonical
+program computing a nonzero character \(C\to\mu_r(K)\) must satisfy
+\[
+  \operatorname{ord}_r(\ell)
+  \mid[\operatorname{Gal}(K/\mathbb F_\ell):\Gamma_D].
+\]
+This is a fixed-field and orbit--stabilizer obstruction, not an algebraic or
+rational-map theorem. It excludes every basis-free or insufficiently
+oriented Boolean/bit evaluator. Moreover, if
+\(\operatorname{ord}_r(\ell)>1\), norm and every invariant algebraic
+character are trivial on the \(r\)-torsion.
+
+Lange--Winterhof's Boolean interpolation results concern bits or residues of
+the inverse finite-field discrete logarithm; Satoh's full-degree and dense
+interpolation result concerns the reverse same-characteristic Verheul map;
+and Maurer--Raub's inversion theorem assumes field-homomorphic structure.
+None covers the forward group-only cross-characteristic map. A036 is recorded
+as a repository-original Frobenius-orientation synthesis. It is sharp: a
+primitive \(r\)-th root itself has the required orbit, so a fully oriented
+polynomial-basis circuit remains outside the theorem.
+
+A037 rules out compressing that orbit by replacing the primitive root with
+its Frobenius trace. Let \(f=\operatorname{ord}_r(\ell)\) and
+\(H=\langle\ell\rangle\). The Gaussian period
+\(\eta_H=\sum_{h\in H}\zeta_r^h\) has exact stabilizer \(H\): equality of two
+coset sums would give a degree-at-most-\(r-1\) relation among the
+\(r\)-th roots, and the cyclotomic relation forces the cosets to coincide.
+Therefore
+\[
+  [\mathbb Q(\eta_H):\mathbb Q]
+    =\frac{r-1}{f},
+  \qquad
+  f[\mathbb Q(\eta_H):\mathbb Q]=r-1.
+\]
+The local root-field degree and global period-field degree cannot both be
+polynomial in \(\log r\). Feisel--von zur Gathen--Shokrollahi and Bernstein
+are recorded for the classical finite-field and cyclotomic Gauss-period
+theory. The repository-original claim is only the exact SG-39 degree-product
+synthesis. A fully oriented circuit that never takes the trace remains
+outside A037.
+
+A038 then keeps the full orientation public and treats a different finite
+mechanism. If a scalar source feature \(u:C\to\mathbb F_\ell\) has nonzero
+cyclic Fourier transform at every frequency, any target-field-linear filter
+\[
+  \sum_k A_k u(Q+kP)
+\]
+equal to a nonzero oriented character has all \(r\) coefficients nonzero.
+For one nonzero base-field coordinate, even allowing coefficients in the
+full oriented target field, the Fourier support is the
+\(\operatorname{ord}_r(\ell)\)-element Frobenius orbit. Its complement has a
+consecutive run of length at least
+\(\lceil(r-f)/f\rceil\), and the corresponding Vandermonde system forces one
+more translated probe. Thus the bound is exponential for every
+polynomial-degree target extension.
+
+Kumallagov--Sizikov--Zarubin's 2026 preprint gives direct prior art for the
+Frobenius-consistent Fourier decomposition, native orbit subfields, and
+optimal orbit-seed storage. Irreducible cyclic codes and the
+consecutive-zero bound are also classical. A038 is therefore recorded only
+as the repository-original SG-39 translated-feature reduction and lower
+bound. It does not cover multi-feature nonlinear circuits.
+
+A039 removes A038's full-spectrum hypothesis. If the source feature has
+\(z\) Fourier zeros, the target has support \(h\), and the coefficient
+filter has \(t\) nonzero taps, deconvolution and the finite-field-safe
+consecutive-zero Vandermonde bound give
+\[
+  t(z+h)\ge r.
+\]
+For a nonconstant integer-lifted feature \(w_j\), the nonzero-frequency
+defect occurs only in target characteristics dividing
+\[
+  \operatorname{Res}\!\left(\Phi_r,\sum_jw_jX^j\right)\ne0.
+\]
+Tao's stronger support-sum theorem is characteristic zero. Emmrich--Kunis
+record why the corresponding all-minors assertion is not automatic in
+small finite characteristic, so A039 does not use it. The claimed
+repository contribution is only the exact SG-39 defect/tap and
+exceptional-resultant synthesis.
+
+A040 then permits several fixed integer-valued feature channels with
+arbitrary linear cancellation. A rational subspace containing one primitive
+character contains its \(r-1\) Galois conjugates, so it has dimension at
+least \(r-1\). For a smaller fixed integer probe span, a sparse integral
+annihilator \(\lambda\) gives a nonzero resultant
+\[
+  \operatorname{Res}\!\left(
+    \Phi_r,\sum_j\lambda_jX^j
+  \right),
+\]
+and modular containment forces the target characteristic to divide it.
+Taking the product over every subset of a finite dictionary produces an
+explicit generic-characteristic multi-feature barrier. The rational
+representation ingredient is classical; Serre is the checked reference.
+The claimed repository content is only this SG-39 finite-dictionary reduction
+and exceptional-prime boundary.
+
+A041 closes the polynomial multiplication left outside A040, at bounded
+expanded degree or sparsity. For fixed integer features \(U=(u_1,\ldots,u_m)\),
+let \(H_U(D)\) be the rational dimension of the evaluation space generated by
+all monomials of total degree at most \(D\). This space contains the constant
+vector. If it contains one primitive character after adjoining \(\zeta_r\),
+Galois stability supplies all \(r-1\) nontrivial Fourier vectors, while the
+constant supplies the last basis vector. Therefore
+\[
+  H_U(D)=r,\qquad \binom{m+D}{m}\ge r.
+\]
+An explicitly expanded polynomial needs at least \(r-1\) monomials.
+
+If \(H_U(D)<r\), an integral annihilator has coordinate sum zero, hence is
+nonconstant, and its cyclotomic resultant is nonzero. A degree-\(D\) modular
+character can then occur only when the target characteristic divides that
+resultant. The full pointwise polynomial algebra has dimension equal to the
+number of distinct joint feature tuples, so unrestricted polynomial
+existence is exactly joint injectivity. Polynomial evaluation codes and
+their affine Hilbert functions are standard; Lopez--Soprunov--Villarreal is
+the checked direct reference. The claimed repository content is only the
+forward-character full-rank saturation, exceptional-resultant, and SG-39
+degree/sparsity synthesis. Factored gate complexity, adaptive
+exceptional-prime features, divisions, branches, and Boolean/carry operations
+remain outside it.
+
+A042 closes the ordinary polynomial branch part left in that last sentence.
+On a branch \(S\), Galois conjugation supplies every nontrivial Fourier
+column restricted to \(S\). Chebotarev's nonvanishing-minor theorem makes
+those columns span the full coordinate space on every proper branch; the
+constant monomial completes the full branch. Thus a partition into \(B\)
+degree-\(D\) leaves in \(m\) rational features satisfies
+\[
+  B\binom{m+D}{m}\ge r.
+\]
+For integral features, put \(M=\binom{m+D}{m}<r\). Taking the product of the
+nonzero sum-zero annihilator resultants over every \((M+1)\)-point subset
+gives an explicit \(\Delta_{U,D}\); outside its prime divisors, the same bound
+holds uniformly over every branch partition and all extension-field
+coefficients.
+
+Tao supplies the Fourier-minor ingredient, and Emmrich--Kunis explain why it
+cannot simply be reduced to arbitrary finite characteristic. The
+repository-original claim is only the forward-character full-leaf-rank,
+linear-\(B\), and partition-uniform resultant synthesis. This improves the
+branch exponent inside the fixed-feature forward-character model, not in
+Section 4's general piecewise rational-map theorem. Succinct factored leaves,
+adaptive target-prime features, divisions, and Boolean/carry circuits remain
+outside it.
+
+A043 advances into that last boundary without claiming a general gate lower
+bound. Let \(V\subseteq\mathbb Q^S\) be any unital width-\(w\) interface of
+rational source functions, regardless of how they were computed. Its
+\(D\)-th Schur power has dimension at most
+\(\binom{w+D-1}{w-1}\), and containing one forward primitive character
+forces full branch rank. If a final quotient \(p/q\) is used and the
+projective Galois orbit of \(q\) has size \(e\), the leaf rank is at least
+\[
+  \min\left\{|S|,1+\frac{r-1}{e}\right\}.
+\]
+Thus projectively orientation-free denominators do not help, while a uniform
+\(B\)-leaf model obeys
+\[
+  M\max\{B,e\}\ge r-1.
+\]
+For a fixed integral denominator, weighting every subset annihilator by that
+denominator gives a nonzero cyclotomic resultant and a partition-uniform
+generic-characteristic obstruction.
+
+Randriambololona supplies the standard Schur-power framework; the
+repository-original claim is only the Galois--Schur cut, projective
+denominator-orbit bound, and weighted resultant synthesis. At the A043 stage,
+the immediate arithmetic question was a simultaneous orbit-rank inequality
+for \(q\) and \(c_a\ast q\). Target-mixed nested division and unrestricted
+Boolean/carry circuits remained open.
+
+A044 then resolves that immediate rank--rank question in the negative.
+Writing \(j=tk(j)+a(j)\) gives
+\[
+  q_j=\zeta_r^{-a(j)},\qquad
+  p_j=\zeta_r^{tk(j)},\qquad
+  p_j/q_j=\zeta_r^j.
+\]
+The denominator has maximal projective orbit, but the exact common rational
+envelope has dimension
+\[
+  t+\left\lceil\frac rt\right\rceil-1=O(\sqrt r)
+\]
+for balanced \(t\). Conversely, for any pure cyclotomic-monomial numerator
+and denominator on \(s\) points, the exponent pairs form a simple bipartite
+graph, and common-envelope dimension \(M\) forces
+\[
+  s\le\left\lfloor\frac{(M+1)^2}{4}\right\rfloor.
+\]
+Banakh--Gavrylkiv's difference-basis work is the closest combinatorial prior
+art. The repository-original synthesis is the exact cyclotomic
+denominator-code translation, not the mixed-radix device.
+
+This square-root escape is algebraic, not computational: defining its two
+coordinates uses \(j\bmod t\) and \(\lfloor j/t\rfloor\). It therefore
+falsifies a proposed proof route without constructing the SG-39 evaluator.
+Any further lower bound must charge how those labels are computed from the
+encoded source point rather than only the final rational envelope.
+
+A045 shows that the algebraic escape is much stronger when multiplication is
+iterated. For mixed-radix digits
+\[
+  j=\sum_iR_ia_i(j),\qquad
+  f_i(j)=\zeta_r^{R_ia_i(j)},
+\]
+the factors multiply to \(\zeta_r^j\). If \(d_i\) digit values occur, then
+\[
+  \rho(f_i)=d_i,\qquad
+  \dim A_{\min}=1+\sum_i(d_i-1),
+\]
+and every nonconstant factor has maximal projective orbit. The proof
+identifies the exact rational coefficient code with the span of all
+digit-class indicators and proves that their only dependencies are the
+common partition sums.
+
+Binary digits give the sharp consequence
+\[
+  \rho(f_i)=2,\qquad
+  \dim A_{\min}=1+\lceil\log_2r\rceil,
+\]
+with only \(\lceil\log_2r\rceil\) factors and balanced target multiplication
+depth \(O(\log\log r)\). Therefore a final invariant based only on Galois
+rank, common rational envelope, factor count, or multiplication depth cannot
+exclude fully target-mixed character synthesis.
+
+The compression moves all difficulty into source preprocessing. Each exposed
+binary factor is either \(1\) or \(\zeta_r^{2^i}\), so equality tests recover
+the \(i\)-th bit of the source logarithm. Consequently joint evaluation of
+the named factors from \(jP\) is polynomial-time equivalent to ECDLP,
+regardless of the concrete source representation. De Bruijn supplies the
+classical mixed-radix number-system ingredient, while Shoup supplies the
+generic-source corollary. The exact cyclotomic coefficient-code formula and
+exposed-factor completeness are the repository-original synthesis, not a
+claim that binary decomposition is new.
+
+A045 closes the explicit iterated mixed-radix route as an evaluator, but not
+a direct circuit that never exposes the digit factors, a small-range tuple
+without an efficient public inverse, arbitrary algebraic or nested
+divisions, or unrestricted coordinate Boolean/carry code. SG-39 remains
+open at that computational boundary.
+
+A046 removes the need for a digit decoder whenever the exposed factors have
+public cyclotomic exponent alphabets. If
+\[
+  g_i(jP)\in\{\zeta^u:u\in U_i\},\qquad
+  \prod_i g_i(jP)^{\varepsilon_i}=\zeta^{aj+b},
+\]
+then public table lookup recovers each selected \(u_i\) and hence
+\[
+  j=a^{-1}\left(\sum_i\varepsilon_i u_i-b\right)\pmod r.
+\]
+The cost is \(O(\sum_i|U_i|)\) target operations. This reduction is
+independent of source representation and permits arbitrary coordinate
+arithmetic, branching, exceptional target primes, denominators, nested
+divisions, and Boolean/carry computation *inside the named factor
+subroutines*. Thus every exposed polynomial-total-size public cyclotomic
+factorization is ECDLP-complete.
+
+The balanced A044 alphabets have total size \(\Theta(\sqrt r)\), while
+A045's binary alphabets have total size
+\(2\lceil\log_2r\rceil\). The exact decoder therefore explains both outcomes
+without a new rank argument. Shoup supplies the generic-query corollary, and
+Koblitz--Menezes plus Verheul/Moody are conceptual predecessors for the
+generic/concrete and hard-problem-consequence boundaries. The
+public-exponent decoder applied to arbitrary coordinate-aware factor
+subroutines is the repository-original synthesis.
+
+The remaining circuit must use a superpolynomial or unlabelled exponent
+alphabet, values outside a public cyclotomic torsor, or no exposed factors at
+all. Arbitrary final character circuits and algebraic/nested denominators
+remain open.
+
+A047 removes the remaining *labels*. Let
+\[
+  V_i=g_i(C)\subseteq\gamma_i\langle h\rangle,\qquad
+  \prod_i g_i(jP)^{\varepsilon_i}=h^j,
+  \qquad A=\sum_i|V_i|,
+\]
+where the finite images \(V_i\), their exponent labels, and the coset
+representatives \(\gamma_i\) are all unknown. The signed one-hot incidence
+row \(z(j)\in\mathbb F_r^{A+1}\) admits an unknown linear functional
+\(\theta\) with \(z(j)\cdot\theta=j\). Evaluations at known random multiples
+\(T_sP\) therefore calibrate the functional on their row span: whenever
+\(z(J)=\sum_s\lambda_sz(T_s)\), one has
+\[
+  J=\sum_s\lambda_sT_s.
+\]
+Shamir's distribution-free span lemma bounds the failure probability after
+\(m\) calibrations by \((A+1)/(m+1)\). Combined with additive random
+self-reduction, polynomial \(A\) makes joint factor evaluation a randomized
+polynomial-time ECDLP algorithm. No target DLP, public exponent table, or
+coset representative is used.
+
+Shamir supplies the rank-sampling lemma, not this cryptographic application.
+The hidden factor-incidence functional, calibration on known elliptic-curve
+multiples, and source-DLP consequence are the repository-original synthesis.
+At the A047 stage, the residual was a superpolynomial total alphabet, a
+register whose image meets several cyclotomic cosets, a final-only character
+circuit, or general additive/algebraic intermediates with no exposed signed
+multiplicative factorization. A public group retraction onto the order-\(r\)
+target subgroup was the next test for the several-coset branch.
+
+A048 performs that test. In a cyclic ambient group of order \(rs\), the
+identity-preserving projector onto its order-\(r\) subgroup exists exactly
+when \(\gcd(r,s)=1\), and is
+\[
+  x\longmapsto x^{s(s^{-1}\bmod r)}.
+\]
+It converts arbitrary multi-coset factors to A047 factors. Standard
+cofactor clearing is prior art; the exact retraction criterion and decoder
+composition are the repository synthesis.
+
+A049 then removes the direct-summand restriction and every coset hypothesis.
+Let \(T\) be any finite abelian target with public annihilator \(N\). Signed
+factor-incidence rows lie in
+\((\mathbb Z/N\mathbb Z)^{A+1}\). Mapping each formal symbol to its actual
+target value is a module homomorphism, so any row relation among known
+calibrations and a challenge produces the same relation among
+\(h^{aT_s+b}\) and \(h^{aJ+b}\), recovering \(J\bmod r\). A
+distribution-free finite-module chain argument gives
+\[
+  \Pr[\text{failure}]
+  \le
+  \frac{(A+1)\lceil\log_2N\rceil}{m+1}.
+\]
+Smith/Hermite normal form solves the composite-modulus relation in
+polynomial bit complexity. Therefore every exposed signed factorization with
+polynomial total finite alphabet and polynomial target encoding length is
+ECDLP-complete, regardless of cosets, cyclicity, or whether \(r^2\mid N\).
+
+Shamir supplies the vector-space sampling predecessor, Kannan--Bachem the
+polynomial normal-form algorithms, and RFC 9380 the standard cofactor
+operation. The finite-module chain lemma, formal factor homomorphism, and
+DLP calibration synthesis are repository-original. The remaining boundary
+is now a superpolynomial alphabet, final-only circuit, or nonseparable
+additive/algebraic/Boolean computation without an exposed
+polynomial-alphabet signed-product interface.
