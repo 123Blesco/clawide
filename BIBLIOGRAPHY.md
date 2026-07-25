@@ -341,8 +341,10 @@ checked against a primary source.
   and Coding 2005, LNCS 3796, pp. 1–12. Hidden-state operations-and-relations
   framework.
 - Georg Fuchsbauer, Eike Kiltz, and Julian Loss, "The Algebraic Group Model and
-  its Applications," CRYPTO 2018, LNCS 10993. Defines the AGM and distinguishes
-  it from an information-theoretic lower-bound model.
+  its Applications," CRYPTO 2018, LNCS 10992, 33--62; IACR ePrint 2017/620.
+  Defines the AGM, discusses the group-valued-random-oracle extension, and
+  distinguishes algebraic extraction from an information-theoretic lower-bound
+  model. <https://eprint.iacr.org/2017/620.pdf>
 - Divesh Aggarwal and Ueli Maurer, "Breaking RSA Generically is Equivalent to
   Factoring," EUROCRYPT 2009; full version IACR ePrint 2008/260. Defines the
   generic ring interface used in the model comparison.
@@ -869,8 +871,21 @@ checked against a primary source.
   Groups: Separating Q-Type from Static Assumptions,” CRYPTO 2024 Part V,
   LNCS 14924, 46–74; IACR ePrint 2024/993. Relevance: fully black-box generic
   separation for prime-order $q$-type assumptions, explicitly including
-  $q$-SDH; Lemmas 5.1/5.3 and Theorem 5.2 provide the column-space root-list
-  ingredient used by P2.2/A008. <https://eprint.iacr.org/2024/993.pdf>
+  $q$-SDH and AGM explanations; Lemma 5.1 gives the polynomial/subspace
+  bound, Lemma 5.3 bounds the candidate list, Lemma 5.4 establishes
+  efficiency, and later hybrids prove the transcript relation. P2.2/A009
+  uses the column-space mechanism as prior art rather than claiming it as new.
+  <https://eprint.iacr.org/2024/993.pdf>
+- [CITED] Helger Lipmaa, Roberto Parisella, and Janno Siim, “Algebraic Group
+  Model with Oblivious Sampling,” TCC 2023; IACR ePrint 2023/1504. Relevance:
+  defines AGMOS explanations relative to original inputs and earlier oblivious
+  samples. P2.2/A010 applies the call-local rank budget to those explanation
+  columns. <https://eprint.iacr.org/2023/1504.pdf>
+- [CITED] Antonio Faonio, Dario Fiore, and Federico Russo, “Real-world
+  Universal zkSNARKs are non-malleable,” IACR ePrint 2024/721. Relevance:
+  positive KZG analysis combining algebraic/oracle explanations with
+  \(q\)-SDH and one-more-SDH-style assumptions; comparison boundary for A010,
+  not a reduction lower bound. <https://eprint.iacr.org/2024/721.pdf>
 - [CITED] Omer Reingold, Luca Trevisan, and Salil Vadhan, “Notions of
   Reducibility between Cryptographic Primitives,” TCC 2004, LNCS 2951, 1–20,
   doi:10.1007/978-3-540-24638-1_1. Relevance: formal taxonomy separating
@@ -892,10 +907,24 @@ checked against a primary source.
   Structured Generic-Group Model,” EUROCRYPT 2026; IACR ePrint 2026/384.
   Relevance: formalizes free partial structure on labels and proves a
   density-sensitive discrete-log lower bound; A007 audits why its density
-  parameter does not itself bound native-label trace dimension, while A008
-  conditionally uses the factor-base exponent vectors and linear-relation
-  machinery of Definition 4.3 and Theorem 4.2.
+  parameter does not itself bound native-label trace dimension, while A009
+  conditionally uses exponent vectors only for call-relevant labels whose
+  factor-base factorization succeeds and is exposed by the CAT monitor.
   <https://www.cs.utexas.edu/~dwu4/papers/SGGM.pdf>
+- [CITED] Elwyn R. Berlekamp, “Factoring Polynomials over Large Finite
+  Fields,” *Mathematics of Computation* 24(111), 713–735, 1970.
+  Relevance: foundational randomized finite-field factorization used for the
+  A009 root-list implementation. <https://doi.org/10.1090/S0025-5718-1970-0276200-X>
+- [CITED] Michael O. Rabin, “Probabilistic Algorithms in Finite Fields,”
+  *SIAM Journal on Computing* 9(2), 273–280, 1980.
+  Relevance: randomized polynomial-time finite-field algorithms supporting
+  the expected-PPT/strict-PPT distinction in A009.
+  <https://doi.org/10.1137/0209024>
+- [CITED] David G. Cantor and Hans Zassenhaus, “A New Algorithm for Factoring
+  Polynomials over Finite Fields,” *Mathematics of Computation* 36(154),
+  587–592, 1981. Relevance: bounded randomized factorization trials with
+  efficiently verifiable output for the A009 simulator.
+  <https://doi.org/10.1090/S0025-5718-1981-0606517-5>
 - [CITED] Tsz Hon Yuen, Sherman S. M. Chow, Huangting Wu, Cong Zhang, and
   Siu-Ming Yiu, “Exponent-Inversion P-Signatures and Accountable Identity-Based
   Encryption from SXDH,” *IACR Communications in Cryptology* 1(3), article 48,

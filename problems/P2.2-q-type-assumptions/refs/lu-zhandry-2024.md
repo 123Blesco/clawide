@@ -29,6 +29,13 @@ functions tied to a recoverable hidden value.
 
 ## Main results
 
+[CITED] Section 1.1 already gives the specialized power-ladder simulation used
+as the basis for A009: a query
+\((g^w,g^{wx},\ldots,g^{wx^q})\), a
+\((q+1)\times(n+1)\) trace matrix, the condition \(q>n\), finite-field root
+finding, real-group checks for the unique candidate, and the same input/output
+behavior as the inefficient adversary.
+
 [CITED] Theorem 5.2 says that a reduction from such a $q$-type assumption to a
 fixed-size assumption with $n<q-1$ yields a GGM attack on the fixed-size
 assumption.
@@ -42,14 +49,28 @@ that no generic reduction from $q$-SDH to a true fixed-size assumption exists.
 
 ## Audit note
 
-[PROVED] The GR-BB definition in Section 3.2, Definitions 4.1 and 4.2,
-Lemma 5.1, Lemma 5.3, the proofs of Theorems 5.2 and 5.10, and the $q$-SDH
-instantiation in Claim 6.2 were checked in the primary text.
+[PROVED] The Section 1.1 overview, GR-BB definition in Section 3.2,
+Definitions 4.1 and 4.2, Lemma 5.1, Lemmas 5.3--5.8, Claim 5.9, the proofs of
+Theorems 5.2 and 5.10, and the $q$-SDH instantiation in Claim 6.2 were checked
+in the primary text.
 
-[PROVED] A008 uses the fact visible in the proof of Theorem 5.2 that the
-root-list construction depends on the column-space dimension of the query
-matrix.  It replaces one formal coordinate per native label by an online
-affine parametrization after quotienting verified source-log relations.
+[CITED] Lemma 5.3 bounds the candidate list. Lemma 5.4, not Lemma 5.3,
+establishes simulator efficiency; Lemma 5.5 together with Experiments 0--1,
+Lemmas 5.6--5.8, and Claim 5.9 establishes the transcript and success
+relation.
+
+[PROVED] A009 rederives that specialized $q$-SDH mechanism from a verified CAT
+quotient: after a certificate parametrizes the call-local logarithms, a
+nonzero vector in the left kernel of the rows for
+$H,X_1,\ldots,X_q$ defines a polynomial whose roots contain the hidden
+exponent. Including the base row gives the same specialized threshold
+$\kappa<q$ already visible in Section 1.1. A009 claims only the public
+call-local quotient interface as potentially separate.
+
+[CITED] Section 1.4 explicitly explains that the separation covers algebraic
+reductions whose outputs carry linear explanations. CAT-FBB therefore does
+not supersede AGM; its separate scope is a fixed representation with native
+labels and a call-local verified certificate.
 
 [CITED] The paper does not claim an impossibility for representation-dependent
 or non-black-box-in-the-adversary standard-model reductions.  [§§1.3–1.4]
@@ -58,3 +79,17 @@ or non-black-box-in-the-adversary standard-model reductions.  [§§1.3–1.4]
 bit strings, equality-dependent operations, or concrete representation bits;
 its structural reduction to products of the base group assumes a natural
 affine algebraic form for the derived group law.
+
+## A010 boundary
+
+[PROVED] A010 does not claim the root-list mechanism as new. It uses the
+Section 1.1 mechanism after normalizing RO-AGM or AGMOS output explanations.
+If a fixed game contributes at most $n$ non-base source elements and the
+group-valued oracle/sampling coefficient block at a solver call has rank
+$\sigma<q-n$, the full $(q+1)$-row explanation matrix is rank deficient and
+the same root-list simulator applies.
+
+[EMPIRICAL] A primary-text search found no theorem in this paper that assigns
+rank to group-valued random-oracle or oblivious-sampling columns and derives
+the sharp call-local threshold $\sigma\ge q-n$. That negative search is not a
+priority proof.

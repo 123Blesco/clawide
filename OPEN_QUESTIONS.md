@@ -977,33 +977,69 @@ density $\delta$ in the structured generic-group model does not imply a small
 freshness budget.  Its density term controls a random-hybrid probability, and
 its group-query count does not charge free structured-label computation.
 
-[PROVED] P2.2/A008 replaces the raw freshness count by an online quotient
-invariant.  At each adversary-call prefix \(\tau\), collect every efficiently
-available, group-verifiable affine relation \(A_\tau z=b_\tau\) among typed
-source-label logarithms and set
-\(d(\tau)=m-\operatorname{rank}(A_\tau)\).  If
-\(\max_\tau d(\tau)\le\kappa<q-1\), online affine reparametrization reduces
-the Lu--Zhandry query matrix to at most \(\kappa+1<q\) columns and yields a
-PPT attack on the fixed-size premise.  Thus arbitrarily many affine-derived
-labels over \(k\) native seeds contribute only \(k\) dimensions; an available
-factor-base exponent presentation gives the same conditional bridge to
-structured generic groups.
+[PROVED] P2.2/A009 repairs A008's implicit observability assumption by
+formalizing a CAT-FBB reduction as a pair \((R,T)\). Before every solver call,
+the PPT monitor \(T\) must expose a polynomial-size typed label list, a total
+index map with concrete equality checks for the query elements, and a
+group-verifiable affine system \(A_\tau z=b_\tau\). The joint-execution
+definition covers copies, rewinds, monitor state, and alternative valid
+certificates; it does not assume that every true affine relation is supplied.
+If
+\(\max_\tau d(\tau)\le\kappa<q\), the rows of
+\(H,X_1,\ldots,X_q\) give the specialized nonzero-left-kernel polynomial
+already described by Lu--Zhandry Section 1.1, containing
+the valid hidden exponent in a list of at most \(q\) roots, and real group
+checks select the unique candidate. The selected perfect solver is
+simulated exactly in Las Vegas expected polynomial time, or in strict PPT
+with negligible statistical distance across the polynomial call bound.
+Certified affine derivation DAGs over \(k\) raw
+seeds contribute only \(k\) native dimensions.  The structured-GGM bridge is
+conditional on exposing each call-relevant star derivation or successful
+factor-base factorization; density alone is insufficient.
+
+[PROVED] P2.2/A010 closes the established-model comparison branch directly.
+For a call-algebraic RO-AGM/AGMOS reduction, substitute every earlier
+deterministic solver reply into its known base-row explanation and write the
+current \((q+1)\)-row query matrix as
+\(C_\tau=[C_{\tau,I}\mid C_{\tau,Q}]\). If the fixed game has at most \(n\)
+non-base source elements and
+\(\sigma_\tau=\operatorname{rank}C_{\tau,Q}<q-n\), then
+\(\operatorname{rank}C_\tau\le q\) and the Lu--Zhandry root-list simulator
+answers that call. Therefore a valid reduction must with nonnegligible
+probability reach one call with \(\sigma_\tau\ge q-n\). The identity matrix
+shows this threshold is sharp for coefficient-only arguments.
+
+[PROVED] P2.2/A011 proves a complementary high-rank incidence bound. If
+uniform sample logarithms \(Q\) are independent of a call's offset \(u\) and
+coefficient matrix \(D\), with \(\sigma=\operatorname{rank}D\), then
+\[
+  \Pr[u+DQ\text{ is a valid }q\text{-SDH ladder}]
+  \le \min\{1,r(r-1)/r^\sigma\}.
+\]
+Together with A010, a full-rank first call is valid with probability at most
+\((r-1)/r^{q-n-1}<1/r\) for \(q\ge n+3\). Existing AGMOS TOFR does not
+mechanically extend this through adaptive solver feedback: its tensor relation
+is cross-source, while the ladder needs same-source powers, and substituted
+solver replies can make later normalized coefficients depend on earlier
+sample logs.
 
 > [PROVED] **Residual gap.** No impossibility or positive reduction is established for
-> a representation-dependent reduction whose affine trace reaches
-> \(q-1\) at an actual adversary-call prefix, for useful native relations that
-> are nonlinear or not efficiently available and verifiable, or for a
-> reduction that uses the code of the $q$-SDH adversary.  Density and raw label
-> count are no longer the right invariants.
+> RO-AGM/AGMOS reductions that genuinely reach oracle coefficient rank
+> \(q-n\) and exploit adaptive solver feedback, arbitrary fixed-representation
+> code without an algebraic
+> explanation or CAT monitor, useful nonlinear native relations, or a
+> reduction that uses the code of the $q$-SDH adversary. High rank is necessary
+> but not sufficient, and the identity witness is not a construction. Priority
+> for the A010/A011 results still requires expert review.
 > Blocking: no. Logged as P2.2/Q003.
 
-[PROVED] **Closure criterion.** The representation-dependent branch closes if
-one proves that every reduction in a precisely named concrete-operation class
-has prefix affine trace dimension below \(q-1\), extends the trace to cover a
-bounded nonlinear relation class, or instead supplies a positive constant-size
-reduction that reaches the required dimension.  The code-using branch closes
-only through an explicitly non-black-box construction or a meta-reduction
-whose scope includes code access.
+[PROVED] **Closure criterion.** The algebraic-oracle branch now closes only if
+one proves a solver-feedback-stable incidence or same-source relation theorem,
+or constructs a reduction that uses high oracle rank. The
+fixed-representation branch closes through a natural CAT operation class, a
+bounded nonlinear extension, or a positive constant-size reduction. The
+code-using branch closes only through an explicitly non-black-box construction
+or a meta-reduction whose scope includes code access.
 
 [PROVED] **Do not repeat.** Random relabeling (A004), finite-seed substitution
 (A005), and density-to-rank transfer (A007) have distinct recorded
