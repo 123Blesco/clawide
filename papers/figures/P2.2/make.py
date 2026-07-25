@@ -1,7 +1,7 @@
-"""Figures for the P2.2 paper (q-type assumptions and relation-rank separation).
+"""Figures for the P2.2 paper (q-type assumptions and certified affine traces).
 
 All three figures are honest schematics reconstructed from the recorded
-research content (NOTES.md and attempts A002/A008). The relation-rank audit
+research content (NOTES.md and attempts A002/A009). The relation-rank audit
 has a separate JSON certificate; nothing drawn here is presented as measured
 data.
 """
@@ -123,87 +123,91 @@ def fig_implication_graph():
 
 
 def fig_metareduction():
-    """A008: architecture of the prefix relation-rank meta-reduction."""
+    """A009: architecture of the CAT-FBB verified-quotient simulation."""
     fig, ax = plt.subplots(figsize=(7.5, 4.7))
     ax.set_xlim(0, 12)
     ax.set_ylim(0, 7.8)
     ax.axis("off")
 
-    _node(ax, 2.65, 6.9, "fixed-size challenger $F^{G_*}$\nat most $n$ "
-          "source-group labels", w=4.5, h=1.0, ec=F.PALETTE[0], fs=9.3)
-    _node(ax, 9.25, 6.9, "native representation code\nraw seeds $+$ derived "
-          "labels\nverified affine relations", w=4.7, h=1.25,
+    _node(ax, 2.65, 6.9, "fixed-size challenger $F^{G_*}$\n"
+          "challenge labels and group oracles", w=4.5, h=1.0,
+          ec=F.PALETTE[0], fs=9.3)
+    _node(ax, 9.25, 6.9, "CAT monitor $T$\ntotal query map $+$ "
+          "equality checks\nverified $A_\\tau z=b_\\tau$", w=4.7, h=1.25,
           ec=F.PALETTE[1], fs=9.0)
-    _node(ax, 5.95, 4.95, "reduction $R$ — PPT and fully black-box",
+    _node(ax, 5.95, 4.95, "concrete fixed-representation reduction $R$\n"
+          "(PPT, oracle access to solver)",
           w=5.9, h=0.85, ec=F.PALETTE[6], fs=9.5, lw=1.7)
-    _node(ax, 2.65, 3.0, "online quotient trace\n"
-          "$A_\\tau z=b_\\tau$,  $d(\\tau)=m-\\mathrm{rank}(A_\\tau)$\n"
-          "$z=z^{(0)}+\\sum_{i=1}^{d(\\tau)}\\theta_i u^{(i)}$",
+    _node(ax, 2.65, 3.0, "call-local affine quotient\n"
+          "$z=z^{(0)}+U\\theta$,  $d(\\tau)\\leq\\kappa$\n"
+          "$\\widetilde M[1,\\theta^\\top]^\\top="
+          "w(1,x,\\ldots,x^q)^\\top$",
           w=4.7, h=1.35, ec=F.PALETTE[2], fs=8.8)
-    _node(ax, 9.25, 3.0, "simulated perfect $q$-SDH adversary\n"
-          "root list from $M$ with $d(\\tau)+1$ columns\n"
-          "check candidates, return $(c,\\,U^{1/(x+c)})$",
+    _node(ax, 9.25, 3.0, "direct perfect-solver simulator\n"
+          "$0\\neq\\lambda\\in\\ker(\\widetilde M^\\top)$, "
+          "$f_\\lambda(X)=\\sum_{j=0}^q\\lambda_jX^j$\n"
+          "enumerate roots, verify ladder, return canonical answer",
           w=4.7, h=1.35, ec=F.PALETTE[3], fs=8.8)
-    _node(ax, 5.95, 0.85, "PPT attack on $F^{G_*}$ whenever "
-          "$\\max_\\tau d(\\tau)<q-1$ — "
-          "no additional success loss", w=7.6, h=0.8, ec=F.PALETTE[7], fs=9.3)
+    _node(ax, 5.95, 0.85, "exact expected-PPT transcript of $R^{S_*}$ "
+          "whenever $\\kappa<q$\n(strict PPT: negligible statistical distance)",
+          w=7.6, h=0.8, ec=F.PALETTE[7], fs=9.3)
 
     _edge(ax, (2.65, 6.35), (4.35, 5.42))
-    _elabel(ax, 2.9, 5.72, "challenge labels")
+    _elabel(ax, 2.9, 5.72, "challenge and oracle replies")
     _edge(ax, (9.25, 6.22), (7.55, 5.42))
     _elabel(ax, 9.05, 5.72, "labels $+$ certified rows")
     _edge(ax, (4.35, 4.48), (2.9, 3.72))
-    _elabel(ax, 2.9, 4.28, "trace every prefix")
+    _elabel(ax, 2.9, 4.28, "certificate at each solver call")
     _edge(ax, (7.55, 4.48), (9.0, 3.72), double=True)
     _elabel(ax, 9.15, 4.28, "$q$-SDH oracle calls / answers")
     _edge(ax, (5.95, 4.48), (5.95, 1.3))
     _edge(ax, (5.05, 3.0), (6.85, 3.0), color=F.PALETTE[2])
-    _elabel(ax, 5.95, 3.0, "ladder rows form $M$\n"
-            "($\\leq d(\\tau)+1$ columns)",
+    _elabel(ax, 5.95, 3.0, "left-kernel polynomial\n"
+            "has degree at most $q$",
             fs=8.2)
-    ax.set_title("A008 meta-reduction: quotient by verified affine relations "
-                 "at each call prefix", fontsize=10.5)
+    ax.set_title("A009 CAT-FBB: verified call-local quotient and "
+                 "root-list simulation", fontsize=10.5)
     F.finish(fig, os.path.join(OUT, "metareduction.svg"))
 
 
 def fig_freshness():
-    """A008 thresholds: relation rank and minimal ladder lengths."""
+    """A009 thresholds: CAT dimension and typed degree-two trace."""
     fig, (axa, axb) = plt.subplots(1, 2, figsize=(7.7, 3.25))
 
-    # Panel A: region n + rho < q - 1 for concrete q.
+    # Panel A: specialized CAT region n + rho < q for concrete q.
     n = np.linspace(0, 70, 300)
     qs = [64, 32, 16, 8]
     fills = [F.SEQ[0], F.SEQ[1], F.SEQ[2], F.SEQ[3]]
     lines = [F.SEQ[11], F.SEQ[9], F.SEQ[7], F.SEQ[5]]
     for q, fc in zip(qs, fills):
-        s = np.clip(q - 1 - n, 0, None)
+        s = np.clip(q - n, 0, None)
         axa.fill_between(n, 0, s, color=fc, lw=0, zorder=1)
     for q, lc in zip(qs, lines):
-        s = q - 1 - n
+        s = q - n
         m = s >= 0
         axa.plot(n[m], s[m], color=lc, lw=1.6, zorder=2)
-        axa.annotate(f"$q={q}$", xy=(max(q - 1 - 3.5, 0.6), 2.1),
+        axa.annotate(f"$q={q}$", xy=(max(q - 3.5, 0.6), 2.1),
                      fontsize=8.5, color=lc, rotation=0,
                      bbox=dict(boxstyle="round,pad=0.12", fc=F.SURFACE,
                                ec="none", alpha=0.85))
-    axa.text(6, 26, "separation applies:\nreduction impossible\nif $F^{G_*}$ "
-             "is hard", fontsize=8.6, color=F.INK_SECOND)
-    axa.text(40, 50, "outside the theorem\n(open residual class)",
+    axa.text(6, 26, "CAT-FBB separation applies\nif $F^{G_*}$ is hard",
+             fontsize=8.6, color=F.INK_SECOND)
+    axa.text(40, 50, "outside CAT threshold\n(open residual class)",
              fontsize=8.6, color=F.MUTED)
     axa.set_xlim(0, 70)
     axa.set_ylim(0, 70)
     axa.set_xlabel("challenge contribution, $n$")
-    axa.set_ylabel("native relation-independent dimension, $\\rho$")
-    axa.set_title("Source-valued region $n+\\rho<q-1$", fontsize=10.5)
+    axa.set_ylabel("certified native affine dimension, $\\rho$")
+    axa.set_title("CAT source region $n+\\rho<q$", fontsize=10.5)
 
     # Panel B: minimal ladder length q for the separation to bite.
     k = np.arange(0, 31)
-    lin = k + 2                      # smallest q with kappa < q-1
+    lin = k + 1                      # smallest q with kappa < q
     quad = (k + 2) * (k + 1) // 2 + 1  # smallest q with C(kappa+2,2) < q
     axb.plot(k, lin, color=F.PALETTE[0], lw=2.0,
-             label="source-valued $q$-SDH: $q_{\\min}=\\kappa{+}2$")
+             label="CAT source trace: $q_{\\min}=\\kappa{+}1$")
     axb.plot(k, quad, color=F.PALETTE[1], lw=2.0,
-             label="bilinear overcount, $\\tau{=}0$:\n"
+             label="typed degree-two trace, $\\tau{=}0$:\n"
                    "$q_{\\min}=(\\kappa{+}2)(\\kappa{+}1)/2+1$")
     axb.set_yscale("log")
     axb.set_xlabel("source affine dimension $\\kappa$")

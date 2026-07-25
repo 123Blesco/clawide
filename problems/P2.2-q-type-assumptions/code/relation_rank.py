@@ -1,11 +1,17 @@
 """
 relation_rank.py - Exact affine relation ranks over a prime field.
 
-Sub-goal: P2.2 / SG-13
+Sub-goal: P2.2 / SG-15 and SG-17
 Inputs:   verified affine relations among typed source-label logarithms
 Outputs:  exact affine dimension and a parametric solution
-Runtime:  polynomial in the transcript size and log of the prime modulus
+Runtime:  polynomial in the transcript size and log of a certified < 2^64
+          prime modulus (the executable fixtures use toy fields)
 Validated against: hand-computed chain, collision, and inconsistency fixtures
+
+Every accepted modulus is proved prime by deterministic Miller--Rabin with the
+complete 64-bit witness set. Larger moduli are rejected rather than silently
+treated as fields; the asymptotic paper proof is independent of this toy audit
+implementation.
 """
 
 from __future__ import annotations
@@ -15,8 +21,39 @@ from typing import Iterable, Mapping, Sequence
 
 
 def _check_prime_field_modulus(modulus: int) -> None:
+    if isinstance(modulus, bool) or not isinstance(modulus, int):
+        raise TypeError("modulus must be an integer")
     if modulus < 2:
-        raise ValueError("modulus must be at least 2")
+        raise ValueError("modulus must be a prime at least 2")
+    if modulus >= 1 << 64:
+        raise ValueError("modulus must be a certified prime smaller than 2^64")
+
+    small_primes = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
+    if modulus in small_primes:
+        return
+    if any(modulus % prime == 0 for prime in small_primes):
+        raise ValueError("modulus must be prime")
+
+    odd_part = modulus - 1
+    power_of_two = 0
+    while odd_part % 2 == 0:
+        odd_part //= 2
+        power_of_two += 1
+
+    # Complete deterministic Miller--Rabin witness set for n < 2^64.
+    for witness in (2, 325, 9375, 28178, 450775, 9780504, 1795265022):
+        base = witness % modulus
+        if base == 0:
+            continue
+        value = pow(base, odd_part, modulus)
+        if value in (1, modulus - 1):
+            continue
+        for _ in range(power_of_two - 1):
+            value = value * value % modulus
+            if value == modulus - 1:
+                break
+        else:
+            raise ValueError("modulus must be prime")
 
 
 def rref_mod(
@@ -143,6 +180,146 @@ def affine_dimension(
         modulus,
     )
     return len(basis)
+
+
+def moment_curve_annihilator(
+    coefficient_rows: Sequence[Sequence[int]],
+    modulus: int,
+) -> list[int]:
+    """Return a nonzero annihilator of a low-dimensional power-ladder trace.
+
+    ``coefficient_rows`` is a matrix ``M`` with one row for each of
+    ``H, X_1, ..., X_q``.  The result is a nonzero vector ``lambda``
+    satisfying ``lambda^T M = 0``.  Such a vector exists exactly when the row
+    count is larger than the rank of ``M``.
+    """
+
+    _check_prime_field_modulus(modulus)
+    if not coefficient_rows:
+        raise ValueError("the power-ladder matrix must have at least one row")
+    width = len(coefficient_rows[0])
+    if any(len(row) != width for row in coefficient_rows):
+        raise ValueError("all power-ladder rows must have the same width")
+    transpose = [
+        [row[column] for row in coefficient_rows]
+        for column in range(width)
+    ]
+    _, basis = affine_parametrization(
+        len(coefficient_rows),
+        transpose,
+        [0] * width,
+        modulus,
+    )
+    if not basis:
+        raise ValueError("the power-ladder matrix has full row rank")
+    annihilator = basis[0]
+    if not any(annihilator):
+        raise AssertionError("nullspace basis unexpectedly contains zero")
+    return annihilator
+
+
+def moment_curve_candidates_bruteforce(
+    coefficient_rows: Sequence[Sequence[int]],
+    modulus: int,
+) -> list[int]:
+    """Enumerate toy roots of the CAT power-ladder annihilator.
+
+    This is a validation helper, not the asymptotic root-finding algorithm
+    used in the proof.  Its runtime is ``O(modulus * q)`` and it is therefore
+    intentionally restricted to toy prime fields.
+    """
+
+    annihilator = moment_curve_annihilator(coefficient_rows, modulus)
+    return [
+        candidate
+        for candidate in range(modulus)
+        if sum(
+            coefficient * pow(candidate, degree, modulus)
+            for degree, coefficient in enumerate(annihilator)
+        )
+        % modulus
+        == 0
+    ]
+
+
+def toy_perfect_solver_response(
+    query_exponents: Sequence[int],
+    modulus: int,
+) -> tuple[int, int] | None:
+    """Evaluate the deterministic perfect solver in a toy exponent model.
+
+    Group elements are represented by their discrete logarithms to a fixed
+    generator. This validation helper deliberately brute-forces the hidden
+    exponent and must not be confused with an implementable group algorithm.
+    """
+
+    _check_prime_field_modulus(modulus)
+    if len(query_exponents) < 2:
+        raise ValueError("a q-SDH query must contain H and at least X_1")
+    query = [value % modulus for value in query_exponents]
+    base = query[0]
+    if base == 0:
+        return None
+    candidates = [
+        candidate
+        for candidate in range(modulus)
+        if all(
+            query[degree] == base * pow(candidate, degree, modulus) % modulus
+            for degree in range(1, len(query))
+        )
+    ]
+    if not candidates:
+        return None
+    if len(candidates) != 1:
+        raise AssertionError("a nonidentity base produced multiple hidden exponents")
+    hidden = candidates[0]
+    offset = 0 if hidden else 1
+    response_exponent = base * pow(hidden + offset, -1, modulus) % modulus
+    return offset, response_exponent
+
+
+def toy_cat_solver_response(
+    coefficient_rows: Sequence[Sequence[int]],
+    query_exponents: Sequence[int],
+    modulus: int,
+) -> tuple[int, int] | None:
+    """Evaluate the CAT root-list simulator in the same toy exponent model.
+
+    For a valid certified trace, the actual query-log vector lies in the column
+    span of ``coefficient_rows``. The helper obtains candidates only from the
+    annihilator and then performs the exact group-equation checks from the
+    proof. Its output is therefore certificate-independent whenever the trace
+    premise holds.
+    """
+
+    _check_prime_field_modulus(modulus)
+    if len(query_exponents) < 2:
+        raise ValueError("a q-SDH query must contain H and at least X_1")
+    if len(coefficient_rows) != len(query_exponents):
+        raise ValueError("coefficient rows must match H, X_1, ..., X_q")
+    query = [value % modulus for value in query_exponents]
+    base = query[0]
+    if base == 0:
+        return None
+    passing = [
+        candidate
+        for candidate in moment_curve_candidates_bruteforce(
+            coefficient_rows,
+            modulus,
+        )
+        if all(
+            query[degree] == base * pow(candidate, degree, modulus) % modulus
+            for degree in range(1, len(query))
+        )
+    ]
+    if not passing:
+        return None
+    if len(passing) != 1:
+        raise AssertionError("group verification accepted multiple candidates")
+    hidden = passing[0]
+    offset = 0 if hidden else 1
+    response_exponent = base * pow(hidden + offset, -1, modulus) % modulus
+    return offset, response_exponent
 
 
 @dataclass

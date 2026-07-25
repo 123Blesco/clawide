@@ -3,7 +3,7 @@
 // Usage (from papers/<PID>.typ):
 //   #import "lib/paper.typ": *
 //   #show: paper.with(
-//     title: "...", subtitle: "...", pid: "P1.1",
+//     title: "...", short-title: "...", subtitle: "...", pid: "P1.1",
 //     abstract: [ ... ], keywords: ("a", "b"),
 //   )
 //   = Introduction
@@ -81,6 +81,7 @@
 // ---- main template ------------------------------------------------------
 #let paper(
   title: "",
+  short-title: none,
   subtitle: none,
   pid: "",
   series: "ECC Research Program",
@@ -95,6 +96,7 @@
   keywords: (),
   body,
 ) = {
+  let running-title = if short-title == none { title } else { short-title }
   set document(title: title, author: ("math.st", "@math__street"))
   set page(
     paper: "us-letter",
@@ -106,7 +108,7 @@
         set text(size: 8.5pt, fill: muted)
         grid(columns: (1fr, 1fr),
           align(left)[#pid],
-          align(right)[#title],
+          align(right)[#running-title],
         )
         v(-0.4em)
         line(length: 100%, stroke: 0.4pt + rule-col)
@@ -115,8 +117,12 @@
   )
   set text(font: ("Libertinus Serif", "New Computer Modern", "Times New Roman"),
     size: 10.5pt, fill: ink, lang: "en")
-  set par(justify: true, leading: 0.62em, first-line-indent: (amount: 1.2em, all: true))
-  show par: set block(spacing: 0.9em)
+  set par(
+    justify: true,
+    leading: 0.62em,
+    spacing: 0.9em,
+    first-line-indent: (amount: 1.2em, all: true),
+  )
 
   // Math
   set math.equation(numbering: "(1)")

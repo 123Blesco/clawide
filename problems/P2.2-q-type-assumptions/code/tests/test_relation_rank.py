@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sys
 import unittest
+from itertools import product
 from pathlib import Path
 
 CODE_DIR = Path(__file__).resolve().parents[1]
@@ -14,7 +15,11 @@ from audit_relation_rank import run_audit
 from relation_rank import (
     AffineRelationTrace,
     affine_parametrization,
+    moment_curve_annihilator,
+    moment_curve_candidates_bruteforce,
     rank_mod,
+    toy_cat_solver_response,
+    toy_perfect_solver_response,
 )
 
 
@@ -80,6 +85,104 @@ class RelationRankTests(unittest.TestCase):
         )
         self.assertEqual(certificate["final_affine_dimension"], 4)
         self.assertEqual(certificate["independent_control_dimension"], 10)
+        self.assertTrue(certificate["hidden_exponent_in_root_list"])
+        self.assertLessEqual(
+            certificate["root_list_size"],
+            certificate["power_ladder_degree"],
+        )
+
+    def test_moment_curve_annihilator_contains_hidden_exponent(self) -> None:
+        modulus = 101
+        hidden = 17
+        scale = 9
+        matrix = [
+            [
+                scale * pow(hidden, degree, modulus) % modulus,
+                degree,
+                degree * degree,
+            ]
+            for degree in range(8)
+        ]
+        annihilator = moment_curve_annihilator(matrix, modulus)
+        for column in range(3):
+            self.assertEqual(
+                sum(
+                    annihilator[row] * matrix[row][column]
+                    for row in range(8)
+                )
+                % modulus,
+                0,
+            )
+        candidates = moment_curve_candidates_bruteforce(matrix, modulus)
+        self.assertIn(hidden, candidates)
+        self.assertLessEqual(len(candidates), 7)
+
+    def test_full_row_rank_has_no_annihilator(self) -> None:
+        with self.assertRaisesRegex(ValueError, "full row rank"):
+            moment_curve_annihilator(
+                [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                101,
+            )
+
+    def test_zero_hidden_exponent_is_listed(self) -> None:
+        scale = 9
+        matrix = [
+            [
+                scale * pow(0, degree, 101) % 101,
+                degree + 1,
+            ]
+            for degree in range(6)
+        ]
+        self.assertIn(0, moment_curve_candidates_bruteforce(matrix, 101))
+
+    def test_composite_moduli_are_rejected(self) -> None:
+        for composite in (4, 15, 341, 561):
+            with self.subTest(composite=composite):
+                with self.assertRaisesRegex(ValueError, "prime"):
+                    rank_mod([[1]], composite)
+                with self.assertRaisesRegex(ValueError, "prime"):
+                    AffineRelationTrace(composite)
+
+    def test_toy_cat_simulator_matches_perfect_solver_exhaustively(self) -> None:
+        for modulus in (2, 3, 5, 7):
+            for degree in range(1, 4):
+                for query in product(range(modulus), repeat=degree + 1):
+                    with self.subTest(
+                        modulus=modulus,
+                        degree=degree,
+                        query=query,
+                    ):
+                        exact_trace = [[value] for value in query]
+                        self.assertEqual(
+                            toy_cat_solver_response(exact_trace, query, modulus),
+                            toy_perfect_solver_response(query, modulus),
+                        )
+
+    def test_alternative_certificates_and_repeated_calls_are_stateless(self) -> None:
+        modulus = 101
+        hidden = 17
+        base = 23
+        degree = 5
+        query = [
+            base * pow(hidden, power, modulus) % modulus
+            for power in range(degree + 1)
+        ]
+        exact_trace = [[value] for value in query]
+        wider_trace = [
+            [value, row + 1, (row + 1) * (row + 1) % modulus]
+            for row, value in enumerate(query)
+        ]
+        expected = toy_perfect_solver_response(query, modulus)
+        self.assertEqual(toy_cat_solver_response(exact_trace, query, modulus), expected)
+        self.assertEqual(toy_cat_solver_response(wider_trace, query, modulus), expected)
+        self.assertEqual(toy_cat_solver_response(wider_trace, query, modulus), expected)
+
+    def test_malformed_query_returns_bottom_after_group_checks(self) -> None:
+        modulus = 101
+        query = [9, 18, 37, 72]
+        exact_trace = [[value] for value in query]
+        self.assertIsNone(toy_perfect_solver_response(query, modulus))
+        self.assertIsNone(toy_cat_solver_response(exact_trace, query, modulus))
 
 
 if __name__ == "__main__":
