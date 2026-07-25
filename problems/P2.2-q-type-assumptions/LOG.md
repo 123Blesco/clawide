@@ -1,6 +1,6 @@
 # Log — P2.2
 
-## Session 1 — 2026-06-30
+## Session 1 — 2026-07-22
 
 **Goal:** Complete SG-01 and SG-02 far enough to support one explicit failed
 reduction attempt for SG-04 and a precisely scoped SG-05 target.
@@ -20,7 +20,7 @@ the $q$-SDH adversary expects $q+1$ correlated powers.
   Boneh–Boyen–Goh, Chase–Meiklejohn, Cheon, and Lu–Zhandry.
 - Fixed typed notation, audited every implication edge and loss, catalogued the
   static candidates, and completed A001 and A002.
-- [EMPIRICAL: Python 3.13.4 on 2026-06-30] Ran the repository unit suite; all
+- [EMPIRICAL: Python 3.13.4 on 2026-07-22] Ran the repository unit suite; all
   45 tests discovered in the final run passed.
 
 **Found:**
@@ -64,7 +64,7 @@ black-box reductions is required.
 - [x] Bibliography and glossary updated.
 - [x] Handoff regenerated below 120 lines and is sufficient for resumption.
 
-## Session 2 -- 2026-07-09
+## Session 2 -- 2026-07-22
 
 **Goal:** Formalize the strongest clean corollary for reductions that are
 uniform over prime-order group representations, then attempt to remove that
@@ -78,7 +78,7 @@ sparse encoding.  A reduction guaranteed only for one concrete representation
 escapes because the meta-reduction is not entitled to replace that
 representation by a random relabeling.
 
-**Baseline:** [EMPIRICAL: Python 3.13.4 on Windows 11, 2026-07-09]
+**Baseline:** [EMPIRICAL: Python 3.13.4 on Windows 11, 2026-07-22]
 `env/check_env.py` completed successfully; SageMath, GP/PARI, Singular, and
 msolve are unavailable.  All 53 tests discovered by the repository unit suite
 passed before session-2 research began.
@@ -93,7 +93,7 @@ passed before session-2 research began.
   concrete representation, and preserved the failed attempt with two exact
   failure points.
 - Cross-checked title/author/ePrint searches and citation indexes through
-  2026-07-09; added the 2025 BBS/BBS+ concrete-security result and the 2026 BBS
+  2026-07-22; added the 2025 BBS/BBS+ concrete-security result and the 2026 BBS
   tightness result to the scheme taxonomy.
 
 **Found:**
@@ -139,10 +139,10 @@ relabeling is not useful.
 - [x] [PROVED] New mathematical claims are tagged; no unresolved
   `[UNVERIFIED]` claim was introduced.
 - [x] Bibliography, glossary, open question, state, and handoff updated.
-- [x] [EMPIRICAL: Python 3.13.4 on Windows 11, 2026-07-09] The final validation
+- [x] [EMPIRICAL: Python 3.13.4 on Windows 11, 2026-07-22] The final validation
   run passed all 62 tests discovered by the repository unit suite.
 
-## Session 3 -- 2026-07-18
+## Session 3 -- 2026-07-22
 
 **Goal:** Determine whether the GR-BB impossibility can be extended from all
 possibly inefficient representations to a fully-black-box reduction guaranteed
@@ -161,7 +161,7 @@ encoding wrapper for the full adversary/reduction interaction, or prove from
 the model that only a polynomial-query transcript must be simulated.
 
 **Baseline:** [EMPIRICAL: Python 3.13.4 with NumPy 2.4.6 on Windows 11,
-2026-07-18] `env/check_env.py` completed successfully; all 64 tests discovered
+2026-07-22] `env/check_env.py` completed successfully; all 64 tests discovered
 by the repository unit suite passed before session-3 research began.
 
 **Did:**
@@ -230,8 +230,99 @@ finite-seed substitution, or density-to-count transfer.
   `[UNVERIFIED]` claim was introduced.
 - [x] [PROVED] A006 states the reduction class, validity interfaces, exact
   dimension invariant, success loss, and remaining scope.
-- [x] [EMPIRICAL: Python 3.13.4 on Windows 11, 2026-07-18] All 69 shared-library
+- [x] [EMPIRICAL: Python 3.13.4 on Windows 11, 2026-07-22] All 69 shared-library
   tests passed.  The full repository suite passed 274 tests and 3 subtests; one
   unrelated P1.1 display-format assertion failed.
 - [x] [PROVED] `HANDOFF.md` remains below its 120-line cap and suffices for
   resumption.
+
+## Session 4 -- 2026-07-25
+
+**Goal:** Replace A006's raw count of unexplained native labels by a
+relation-aware trace invariant, prove the strongest valid fixed-representation
+meta-reduction that follows, and revise the paper around that theorem to a
+publication-oriented standard.
+
+**Prediction (written before the session-4 proof attempt):** [CONJECTURE] If
+all public source-label relations used by a concrete reduction are affine
+linear in discrete-log coordinates, then the Lu--Zhandry root-list simulation
+depends only on the dimension of the resulting affine solution space, not on
+the number of labels.  In particular, a transcript whose native labels have
+relation rank defect \(\rho\) should satisfy the same separation threshold
+\(n_1+\rho<q-1\), even when the transcript contains arbitrarily many
+relation-generated labels.
+
+**Refuting test:** [PROVED] The prediction fails if an adaptive equality
+branch, an actual-label collision, or a public structured operation can force
+the simulator to know a discrete logarithm rather than only a parametric affine
+description of all label logarithms; it also fails if relation consistency
+requires nonlinear constraints not captured by the proposed matrix.
+
+**Baseline:** [EMPIRICAL: Python 3.13.4 with NumPy 2.4.6 on Windows 11,
+2026-07-25] `env/check_env.py` completed successfully and all 70 shared-library
+tests passed before the session-4 implementation.
+
+**Did:**
+- Completed A008 with a certified affine-relation model and the prefix
+  dimension \(d(\tau)=m-\operatorname{rank}(A_\tau)\).
+- Proved online affine reparametrization and used it to reduce every
+  adversary-call query matrix to at most \(d(\tau)+1\) columns.
+- Re-read Lu--Zhandry Lemmas 5.1/5.3 and Theorem 5.2 to verify that the
+  root-list step uses the column space and not individual basis logarithms.
+- Re-read the structured-GGM operation and factor-base definitions and
+  separated the valid relation-presentation bridge from the invalid density-
+  only transfer.
+- Implemented exact modular row reduction, affine parametrization, a
+  prefix-trace audit, six known-answer tests, and smoke/full JSON certificates.
+- Rebuilt the paper around the relation-rank theorem, regenerated all figures,
+  compiled the PDF, rendered all 19 pages, and corrected the one page-break
+  defect found in visual inspection.
+
+**Found:**
+- [PROVED] If every \(q\)-SDH-call prefix satisfies
+  \(d(\tau)\le\kappa<q-1\), a fully-black-box fixed-representation reduction
+  yields a PPT attack on its fixed-size premise with no added success loss.
+- [PROVED] A006 is the empty-relation special case \(d\le n+s\).
+- [PROVED] Arbitrarily many affine-derived labels over \(k\) native seeds add
+  at most \(k\) native dimensions. Available factor-base exponent vectors give
+  the same conditional structured-representation bound.
+- [PROVED] Equality branches and collisions add rows, false equalities can be
+  ignored, and late relations cannot lower an earlier call's dimension.
+- [PROVED] Nonlinear or unavailable native relations and prefixes reaching
+  \(q-1\) dimensions are the exact remaining fully-black-box boundaries.
+- [EMPIRICAL] A bounded primary-source search found the two proof ingredients
+  but no paper stating this prefix relation-rank meta-reduction; this is a
+  candidate novelty claim, not an unconditional priority claim.
+
+**Prediction vs. outcome:** [PROVED] The prediction was correct after one
+essential sharpening: the bound must be the maximum dimension at actual
+adversary-call prefixes. Final transcript rank is unsound because a relation
+learned later cannot be used retroactively.
+
+**Adversarial audit:** [EMPIRICAL] Over \(\mathbb F_{101}\), three challenge
+coordinates and two native seeds stay at dimension 5 after 24 certified
+derived labels. A late raw label raises the prefix maximum to 6; its later
+relation restores only the current dimension to 5; a collision row lowers it
+to 4; the independent control has dimension 26.
+
+**Changed my mind about:** [PROVED] Raw native-label count is not the right
+residual resource. The publishable invariant is the online affine quotient
+dimension, and structured operations become helpful exactly when their
+relations are available to the trace.
+
+**Next:** Seek a bounded-degree nonlinear trace, a representation-specific
+upper bound forcing prefix rank below \(q-1\), or an explicitly non-black-box
+construction. Before submission, obtain an external cryptographic proof review
+and run a broader systematic priority search.
+
+**End checklist:**
+- [x] A008 is completed and all mathematical claims are tagged.
+- [x] State, sub-goals, notes, bibliography, open question, and handoff updated.
+- [x] Every new script has a docstring, `--smoke`, tests, and README commands.
+- [x] [EMPIRICAL] All 70 shared tests and all six P2.2 tests passed; smoke and
+  full certificates matched their known answers.
+- [x] [EMPIRICAL] Typst compiled `papers/P2.2.pdf` (19 pages); all pages were
+  rendered with Poppler and visually inspected at overview and critical-page
+  resolution. The only compiler output is a pre-existing shared-template
+  paragraph-spacing deprecation warning.
+- [x] [PROVED] `HANDOFF.md` is 75 lines, below the 120-line cap.

@@ -12,9 +12,10 @@ different.
 | P1.2/Q002 | Open, optional Candidate-D continuation |
 | P1.2/Q003 | Needs a specification choice |
 | P1.2/Q004 | Open only for corrected Variant S |
-| P1.3/Q022, P1.3/Q023 | Open |
+| P1.3/Q022 | Resolved by counterexample |
+| P1.3/Q023 | Resolved negatively by A008 |
 | P1.4/Q002, P1.4/Q003 | Open |
-| P1.5/Q004 | Resolved by A028 under the standing ERH/GRH convention |
+| P1.5/Q004 | Reopened only for the A032 cross-characteristic residual |
 | P1.6/Q008, P1.6/Q018 | Open |
 | P2.1/Q005 | Open and blocking the full reduction |
 | P2.2/Q003 | Open residual branch |
@@ -148,11 +149,11 @@ with multiple pre-publication menus.
   history at version 0.9.0 on 2017-07-08. There is no indexed 0.8.x or earlier
   registry snapshot that predates the announcement. See
   `problems/P5.3-rigidity-formalization/refs/crates-pairing2017.md`.
-- **[EMPIRICAL: all reachable refs in a 2026-07-01 clone of
+- **[EMPIRICAL: all reachable refs in a 2026-07-22 clone of
   `zkcrypto/pairing`]** The reachable history contains no earlier commit,
   selection program, finite \(u\)-domain, objective ordering, or rejection
   transcript.
-- **[EMPIRICAL: one public Web Archive CDX request on 2026-07-01]** The
+- **[EMPIRICAL: one public Web Archive CDX request on 2026-07-22]** The
   archive-index request timed out and supplied no additional artifact. This is
   a failed retrieval channel, not evidence that no private or unindexed
   artifact exists.
@@ -330,12 +331,12 @@ A004 class kernel attains the unique optimum \(1/67\).
   checks the exact counts and rational masses, every explicit scaling orbit,
   first/last ranks, subgroup points, deterministic domain separation, and the
   fixed \(p=31\) smoke CLI.
-- **[EMPIRICAL: deterministic replay on 2026-07-08]** The checked-in files are
-  `problems/P5.3-rigidity-formalization/data/class_kernel_b7_20260708.json`
+- **[EMPIRICAL: deterministic replay on 2026-07-22]** The checked-in files are
+  `problems/P5.3-rigidity-formalization/data/class_kernel_b7_20260722.json`
   with SHA-256
   `1BA019A7DA47C2FB64764B3D9A79680C7CB2904D6AD9062899069689AEB03F15`
   and
-  `problems/P5.3-rigidity-formalization/data/class_kernel_b7_20260708.csv`
+  `problems/P5.3-rigidity-formalization/data/class_kernel_b7_20260722.csv`
   with SHA-256
   `EDC4C7875E2CE7A0AB0F44529BD65A99D35ADF5A57C8E485070B983DBFD382A9`.
 
@@ -511,7 +512,9 @@ within a five-second SymPy limit. This does not establish a lower bound.
 
 ## P1.5/Q004 - Can a CM point subgroup map computably into a class group?
 
-**Status:** resolved by P1.5/A028 under the standing ERH/GRH convention.
+**Status:** the ordinary class layer is resolved by P1.5/A028, but the
+resulting source-character problem is reopened only for A032's explicit
+cross-characteristic residual.
 
 [CONDITIONAL: ERH and factor-base decomposition of represented inputs]
 Imaginary-quadratic class-group relations give a subexponential target route.
@@ -557,7 +560,7 @@ and Blum--Choi--Hoey--Iskander--Lakein--Martinez (2022) give genuine
 point-to-class homomorphisms or specializations for rational or algebraic
 points over number fields.
 
-[EMPIRICAL: bounded primary-source search on 2026-07-10] P1.5/A018 found no
+[EMPIRICAL: bounded primary-source search on 2026-07-22] P1.5/A018 found no
 direct homomorphism from $E(\mathbb F_q)[r]$ to one fixed number-field class
 group. The checked finite-field CM results instead use ideal classes acting on
 oriented curves, the reverse direction. This is a search result, not a
@@ -578,7 +581,7 @@ least qualifying discriminant had class number exactly $r$, with
 $0.684711\le|\Delta|/r^2\le2.555556$. Exhaustive class-number search does not
 give a uniform growing-family constructor.
 
-[EMPIRICAL: bounded prescribed-order literature search on 2026-07-10]
+[EMPIRICAL: bounded prescribed-order literature search on 2026-07-22]
 P1.5/A021 found exact-order existence theorems based on $n$-th-power
 discriminant families, but no checked uniform polynomial-bit construction.
 P1.5/A004 supplies a succinct ray target without solving this ordinary-class
@@ -713,14 +716,13 @@ Las Vegas expected-polynomial search for a separator with
 This is the same ERH/GRH convention already attached to the rigorous
 Hafner--McCurley target route.
 
-> **Resolution.** Every nonzero source evaluator into an explicit ordinary
+> **Class-layer resolution.** Every nonzero source evaluator into an explicit ordinary
 > imaginary-quadratic class target post-composes to a finite/local residue
 > character, regardless of coordinate access, lifts, valuations, branching,
 > direct form synthesis, external conductor support, or an unrelated maximal
 > field. The class presentation is therefore not an independent third
-> transfer endpoint. This does not prove that the source evaluator cannot
-> exist and does not claim that its resulting finite-field character is
-> pairing-derived.
+> transfer endpoint. A028 alone does not prove that the source evaluator
+> cannot exist.
 
 [PROVED] The separate P1.5/SG-30 target-construction problem is subsequently
 resolved by A029. For every odd prime \(r\), the order
@@ -735,6 +737,193 @@ has exact class order \(r\). This is an unconditional deterministic
 \(\mathrm{poly}(\log r)\) construction inside the SG-25 window. It supplies
 no source evaluator and is the explicit wild conductor branch already
 compatible with A028.
+
+[PROVED] A030 shows exactly what an evaluator into the A029 target would
+mean. Its class number has \(r\)-adic valuation one, so the wild line is the
+unique Sylow \(r\)-subgroup. A polynomial-time nonzero evaluator into this
+target exists if and only if source ECDLP is polynomial-time solvable.
+
+[PROVED] A031 removes A028's pairing-origin caveat for every
+same-characteristic affine endpoint with a polynomial-size faithful matrix
+representation, without restricting the evaluator. If the order-\(r\) image
+matrix is prime to the characteristic, one eigenvalue of exact order \(r\)
+has degree at most the matrix dimension, forcing polynomial embedding degree
+and MOV/Frey--Rück. If \(r=p\), its nilpotent coefficient exposes the source
+scalar and Hasse forces trace one.
+
+[PROVED] A032 therefore leaves exactly three outcomes for an ordinary-class
+evaluator:
+
+1. an additive character that solves source ECDLP in polynomial time;
+2. a same-characteristic multiplicative character that forces the known
+   pairing regime; or
+3. a cross-characteristic converter
+   \[
+   \langle P\rangle\to\mu_r(\mathbb F_{\ell^d}),
+   \qquad \ell\ne p,\quad d\log\ell=(\log r)^{O(1)}.
+   \]
+
+> **Gap.** No polynomial-time construction of outcome 3 and no
+> unconditional coordinate-aware lower bound excluding it is known here.
+> Generic-source and rational-evaluator lower bounds do not cover every
+> bit-level coordinate program. A033 additionally rules out the standard
+> algebraic lift-and-specialize shortcuts: same-prime torsion lifting is
+> unique but supplies no new endpoint; second-prime sections are exactly the
+> missing converters; and dense canonical/Deuring or rational global torsion
+> bridges require degree \(\Omega(r)\). A034 rules out preserving an EDS
+> recurrence across characteristics and rules out reducing the least positive
+> representatives of a prime-field character modulo a distinct prime. The
+> coefficientwise extension version can survive only for \(\ell<r\).
+>
+> [PROVED] A035 closes every parameter-free base-change-natural finite/local
+> character bridge. Over \(\mathbb Z[1/r]\), nonzero maps
+> \(\underline C_r\to\mu_r\) form the primitive-root torsor
+> \(\operatorname{Spec}\mathbb Z[1/r,T]/(\Phi_r)\), of degree \(r-1\), with
+> no integral section. Every finite locally free parameter algebra
+> trivializing it has rank at least \(r-1\). Small local residue degrees give
+> two local roots, but their transport
+> \(\zeta_p^x\mapsto\zeta_\ell^x\) is exactly the missing computation.
+>
+> [PROVED] A036 closes arbitrary basis-free or insufficiently oriented
+> Boolean/bit evaluators. If \(D\) is all public target-orientation data, a
+> nonzero \(D\)-canonical map requires
+> \[
+> \operatorname{ord}_r(\ell)\mid
+> |\operatorname{Gal}(\mathbb F_{\ell^d}/\mathbb F_\ell)\cdot D|.
+> \]
+> The norm and every invariant algebraic character collapse on the
+> \(r\)-torsion when this order exceeds one.
+>
+> [PROVED] A037 closes Frobenius-trace/Gaussian-period compression. For
+> \(f=\operatorname{ord}_r(\ell)\), the local root field has degree \(f\)
+> while the global period field has exact degree \((r-1)/f\). Their product
+> is \(r-1\), so both sides cannot have polynomial explicit degree.
+>
+> [PROVED] A038 keeps the full orientation public and closes every
+> spectrally full single-feature translation filter. Target-field-linear
+> output needs all \(r\) translated probes; a nonzero base-field coordinate
+> needs at least
+> \(\lceil(r-f)/f\rceil+1\), exponential for polynomial \(f\).
+>
+> [PROVED] A039 permits \(z\) source spectral zeros and proves the exact
+> coarse tradeoff \(t(z+h)\ge r\), where \(h\) is the target Fourier-support
+> size. For a nonconstant integer-lifted feature, nonzero-frequency holes can
+> occur only in characteristics dividing its explicit nonzero cyclotomic
+> resultant. Thus a polynomial-tap escape must be both exponentially
+> spectrally defective and arithmetically exceptional.
+>
+> [PROVED] A040 closes arbitrary linear cancellation across a fixed finite
+> integer-valued feature dictionary outside another explicit finite
+> exceptional-prime set. Characteristic zero needs at least \(r-1\) rational
+> probes; modular failure of a smaller chosen span forces the target prime
+> to divide its nonzero annihilator resultant. An eight-probe \(x/y\)
+> example modulo \(23\) confirms that the exceptional case is real.
+>
+> [PROVED] A041 closes bounded-degree and explicitly sparse nonlinear
+> polynomial postprocessing outside another explicit exceptional-prime set.
+> A unital degree-\(D\) feature-evaluation code containing one primitive
+> character must have full dimension \(r\), hence
+> \(\binom{m+D}{m}\ge r\); an expanded polynomial needs at least \(r-1\)
+> monomials. The unrestricted polynomial algebra contains the character
+> exactly when the joint features are injective, so dense interpolation is
+> always possible from a unique raw encoding.
+>
+> [PROVED] A042 closes arbitrary piecewise-polynomial partitions in the same
+> generic setting and improves the branch exponent from \(2\) to \(1\):
+> \[
+>   B\binom{m+D}{m}\ge r.
+> \]
+> The characteristic-zero proof combines Galois saturation with
+> Chebotarev's prime Fourier-minor theorem. For integral features, a product
+> of the annihilator resultants for every \((M+1)\)-point subset makes the
+> bound uniform over all branch partitions outside one explicit finite prime
+> set.
+>
+> [PROVED] A043 cuts after arbitrary rational or Boolean preprocessing and
+> charges only a rational interface of width \(w\). A target-oriented
+> Schur-degree-\(D\) suffix has dimension at most
+> \(\binom{w+D-1}{w-1}\), while containing one primitive forward character
+> forces full branch rank. For one final quotient \(p/q=c_a\), if the
+> projective cyclotomic orbit of \(q\) has size \(e\), the containing
+> rational code has dimension at least
+> \[
+>   \min\{|S|,1+(r-1)/e\}.
+> \]
+> Hence a uniform \(B\)-leaf model obeys \(M\max\{B,e\}\ge r-1\), with
+> \(BM\ge r\) for an orientation-free denominator. A weighted
+> subset-resultant makes the fixed integral-denominator obstruction uniform
+> over every partition outside an explicit finite prime set.
+>
+> [PROVED] A044 shows that no linear simultaneous-orbit-rank theorem can
+> finish the target-mixed case. For \(j=tk(j)+a(j)\),
+> \[
+>   q_j=\zeta_r^{-a(j)},\qquad p_j=\zeta_r^{tk(j)}
+> \]
+> have \(p_j/q_j=\zeta_r^j\), maximal projective denominator orbit, and exact
+> common rational-envelope dimension
+> \(t+\lceil r/t\rceil-1=O(\sqrt r)\). Conversely every pure-root pair on
+> \(s\) points with common-envelope dimension \(M\) satisfies
+> \(s\le\lfloor(M+1)^2/4\rfloor\). The construction is not an evaluator:
+> it explicitly reads \(j\bmod t\) and \(\lfloor j/t\rfloor\).
+>
+> [PROVED] A045 iterates the escape to binary digits. The factors
+> \(f_i(j)=\zeta_r^{2^ia_i(j)}\) have rank two, maximal projective orbit,
+> product \(\zeta_r^j\), and exact common rational-envelope dimension
+> \(1+\lceil\log_2r\rceil\). The general mixed-radix formula is
+> \(1+\sum_i(d_i-1)\). Thus no final-algebraic-rank or shallow-factor-depth
+> argument can close the fully target-mixed case.
+>
+> [PROVED] A045 simultaneously closes this explicit factorization as a
+> source evaluator: every exposed factor is either \(1\) or the public value
+> \(\zeta_r^{2^i}\), so joint evaluation recovers all bits of \(j\).
+> Evaluating the named factors from \(jP\) is polynomial-time equivalent to
+> ECDLP for any concrete source representation.
+>
+> [PROVED] A046 removes the digit-specific inverse. For arbitrary exposed
+> factors in public exponent alphabets \(U_i\), a signed product identity
+> \(\prod_i g_i(jP)^{\varepsilon_i}=\zeta^{aj+b}\) lets one recover each
+> selected exponent by table lookup and then compute
+> \(j=a^{-1}(\sum_i\varepsilon_i u_i-b)\). The cost is
+> \(O(\sum_i|U_i|)\), regardless of the coordinate, branching, denominator,
+> or Boolean implementation inside the factor subroutines. Hence every
+> exposed polynomial-total-size public cyclotomic factorization is
+> ECDLP-complete.
+>
+> [PROVED] A047 removes the public alphabets, exponent labels, and coset
+> representatives. If each finite exposed image satisfies
+> \(V_i\subseteq\gamma_i\langle h\rangle\), its signed one-hot incidence row
+> \(z(j)\) has an unknown linear functional \(z(j)\cdot\theta=j\).
+> Evaluations at known multiples calibrate this functional on their span.
+> With \(A=\sum_i|V_i|\) and \(m\) random calibration points, decoding
+> succeeds with probability at least \(1-(A+1)/(m+1)\); random
+> self-reduction makes every polynomial-\(A\) instance a randomized
+> polynomial-time ECDLP algorithm. Shamir supplies the distribution-free
+> span lemma; the factor-incidence/DLP application is the
+> repository-original synthesis.
+>
+> [PROVED] A049 removes every remaining factor-coset hypothesis. For any
+> finite abelian target with public annihilator \(N\), signed one-hot factor
+> rows over \(\mathbb Z/N\mathbb Z\) map formally to their actual target
+> products. A module-span relation therefore decodes the source scalar, and
+> a finite-submodule chain argument bounds failure by
+> \[
+>   \frac{(A+1)\lceil\log_2N\rceil}{m+1}.
+> \]
+> Polynomial total alphabet and polynomial \(\log N\) imply randomized
+> polynomial-time ECDLP, even for multi-coset factors, noncyclic targets, and
+> \(r^2\mid N\). A048's public direct-summand retraction is a strict
+> intermediate case.
+>
+> The fully oriented, exceptional-prime/adaptive, succinctly factored,
+> superpolynomial-alphabet, final-only, nonseparable nested-division, or
+> extension-coordinate Boolean/bit-mixing case remains. The immediate
+> residual is computational: expose no polynomial-total-alphabet factor
+> registers, abandon separable signed multiplicative factorization, or prove
+> a lower bound for those broader source circuits.
+> Closing it would
+> constitute a genuinely new ECDLP transfer or a genuine computational lower
+> bound, rather than another target-only class-group theorem. Logged as
+> P1.5/SG-39.
 
 ## P1.4/Q002 — How can the explicit basic-GHS cover be built without SageMath or Magma?
 
@@ -788,24 +977,36 @@ density $\delta$ in the structured generic-group model does not imply a small
 freshness budget.  Its density term controls a random-hybrid probability, and
 its group-query count does not charge free structured-label computation.
 
+[PROVED] P2.2/A008 replaces the raw freshness count by an online quotient
+invariant.  At each adversary-call prefix \(\tau\), collect every efficiently
+available, group-verifiable affine relation \(A_\tau z=b_\tau\) among typed
+source-label logarithms and set
+\(d(\tau)=m-\operatorname{rank}(A_\tau)\).  If
+\(\max_\tau d(\tau)\le\kappa<q-1\), online affine reparametrization reduces
+the Lu--Zhandry query matrix to at most \(\kappa+1<q\) columns and yields a
+PPT attack on the fixed-size premise.  Thus arbitrarily many affine-derived
+labels over \(k\) native seeds contribute only \(k\) dimensions; an available
+factor-base exponent presentation gives the same conditional bridge to
+structured generic groups.
+
 > [PROVED] **Residual gap.** No impossibility or positive reduction is established for
-> a representation-dependent reduction capable of introducing linearly many
-> unexplained source labels as $q$ grows, nor for a reduction that uses the code
-> of the $q$-SDH adversary.  Resolving the first branch requires controlling or
-> exploiting that high-dimensional native-label supply; density alone is
-> insufficient.  Resolving the second requires a non-fully-black-box
-> construction or a stronger meta-reduction.
+> a representation-dependent reduction whose affine trace reaches
+> \(q-1\) at an actual adversary-call prefix, for useful native relations that
+> are nonlinear or not efficiently available and verifiable, or for a
+> reduction that uses the code of the $q$-SDH adversary.  Density and raw label
+> count are no longer the right invariants.
 > Blocking: no. Logged as P2.2/Q003.
 
 [PROVED] **Closure criterion.** The representation-dependent branch closes if
 one proves that every reduction in a precisely named concrete-operation class
-has source-label trace rank below $q-n_1-1$, or instead supplies a positive
-constant-size reduction whose native rank reaches the required dimension.  The
-code-using branch closes only through an explicitly non-black-box construction
-or a meta-reduction whose scope includes code access.
+has prefix affine trace dimension below \(q-1\), extends the trace to cover a
+bounded nonlinear relation class, or instead supplies a positive constant-size
+reduction that reaches the required dimension.  The code-using branch closes
+only through an explicitly non-black-box construction or a meta-reduction
+whose scope includes code access.
 
 [PROVED] **Do not repeat.** Random relabeling (A004), finite-seed substitution
-(A005), and density-to-count transfer (A007) have distinct recorded
+(A005), and density-to-rank transfer (A007) have distinct recorded
 counterarguments and are not open approaches without an additional invariant.
 
 ## P2.1/Q005 - Can a polylog-smooth auxiliary curve be constructed uniformly?
@@ -992,25 +1193,43 @@ templates, relative to a supplied auxiliary-witness record.
 odd-prime-power quadratic non-base-target system and proves equality whenever
 $(G_0,G_1,x^q-x,y^q-y)$ strictly contains the core ideal $(G_0,G_1)$.
 
-[EMPIRICAL: 397 verified-root variants over $q=5,7,11$ and exhaustive actual
-$q=5$] Every checked system has nonredundant field equations.
+[REFUTED] A005 gives an infinite eligible counterexample family for every
+$q\equiv3\pmod4$, $q\ge7$. At $q=7$, the nonsingular curve
+$Y^2=X^3+3X$ and on-curve target with $x$-coordinate $2u$ have both field
+equations in the core ideal and solving degree five rather than seven.
 
-> **Gap.** I do not know whether nonsingularity and a non-base target force at
-> least one of $x^q-x,y^q-y$ outside the core ideal for every odd prime power.
-> Resolving this requires a geometric proof that the core scheme has a
-> non-$\mathbb F_q$ point or an exact counterexample where both field equations
-> reduce to zero. Blocking: yes for removing the final hypothesis from the
-> quadratic equality theorem; no for the unconditional upper bound. Logged as
-> P1.3/Q022.
+[PROVED] Redundancy is equivalent to identity $q$-Frobenius on the
+eight-dimensional core quotient, to both normal forms vanishing, and to the
+core splitting as $\mathbb F_q^8$.
 
-## P1.3/Q023 - Does the constant-degree mutant family extend beyond $n=m=2$?
+> **Resolution.** Automatic nonredundancy is false. Characterizing the entire
+> redundant locus beyond the exact Frobenius/normal-form criterion remains an
+> optional classification refinement, not a gap in the upper-bound theorem.
+> Blocking: no. P1.3/Q022 is closed.
+
+## P1.3/Q023 - Does a first-fall-scale universal bound extend to \(m>2\)?
 
 [PROVED] P1.3's quadratic proof uses a four-element degree-at-most-4 core
 basis and cubic field-equation remainders.
 
-> **Gap.** No analogous constant-degree replacement family is proved for
-> $n=3,m=2$ or $m>2$. Resolving this requires an exact core-basis/remainder
-> analysis in the next dimension, followed by either a parameter-uniform
-> symbolic certificate or the smallest counterexample. Blocking: yes for
-> extending the new upper-bound method toward the full $q,n,m$ problem.
-> Logged as P1.3/Q023.
+[PROVED] A006 extends the constant-degree mechanism to every extension degree
+at \(m=2\), proving
+\(\operatorname{sd}\le\max\{q,5\}\) for odd \(q\) and non-base targets.
+A007 independently resolves the full explicit-bound question with
+\(\operatorname{sd}\le\max\{m(q-1)+2,m2^{m-1}\}\).
+
+[PROVED] A008 gives the decisive obstruction. If the Weil core \(C\) is
+proper, has at most \(n\) generators, and \(n<m\), then Krull height forces at
+least one field equation outside \(C\); the closed-space definition then gives
+\(\operatorname{sd}_\sigma(F)\ge q\) for every degree-compatible order.
+
+[PROVED] The obstruction is attained inside an infinite genuine
+\(n=2,m=3\) family with nonsingular curves and non-base targets. Its exact
+first fall is \(14\), while
+\(q\le\operatorname{sd}_\sigma(F)\le2q+2\). Hence the gap is unbounded.
+
+> **Resolution.** A \(q\)-independent, first-fall-scale universal theorem for
+> \(m>2\) is impossible under the explicit-field-equation convention. Sharper
+> constants for square or overdetermined cores \(n\ge m\) remain optional
+> classification questions, not gaps in P1.3's bound-or-obstruction answer.
+> Blocking: no. P1.3/Q023 is closed.

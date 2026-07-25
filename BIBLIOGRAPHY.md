@@ -264,7 +264,8 @@ checked against a primary source.
 - [CITED] Igor Semaev, “Summation polynomials and the discrete logarithm problem on
   elliptic curves,” IACR Cryptology ePrint Archive, Report 2004/031, 2004.
   Relevance: introduces the summation-polynomial construction used to validate
-  P1.2 decompositions. <https://eprint.iacr.org/2004/031>
+  P1.2 decompositions and supplies the individual-degree formula used in
+  P1.3's global bound. <https://eprint.iacr.org/2004/031>
 - [CITED] Pierrick Gaudry, “Index calculus for abelian varieties of small dimension
   and the elliptic curve discrete logarithm problem,” *Journal of Symbolic
   Computation* 44(12), 1690–1702, 2009,
@@ -308,8 +309,14 @@ checked against a primary source.
 - [CITED] Flavio Salizzoni, "An upper bound for the solving degree in terms of
   the degree of regularity," arXiv:2304.13485v1, 2023. Relevance: Proposition
   3.10 bounds the closed/mutant solving degree by the maximum of regularity
-  plus one and the maximum input degree; this closes the quadratic mutant
-  family upper bound. <https://arxiv.org/abs/2304.13485>
+  plus one and the maximum input degree; this closes both P1.3's global
+  field-equation bound and its sharper mutant-family bounds.
+  <https://arxiv.org/abs/2304.13485>
+- [CITED] David Eisenbud, *Commutative Algebra with a View Toward Algebraic
+  Geometry*, Graduate Texts in Mathematics 150, Springer, 1995. Relevance:
+  Chapter 10's height theorem implies that a proper \(n\)-generated Weil core
+  in \(m>n\) variables cannot contain all finite-field equations, which drives
+  P1.3's underdetermined solving-degree lower bound.
 - Timothy J. Hodges, Christophe Petit, and Jacob Schlather, “First fall degree
   and Weil descent,” *Finite Fields and Their Applications* 30 (2014),
   155–177. DOI: 10.1016/j.ffa.2014.07.001. Defines first fall degree for
@@ -317,7 +324,8 @@ checked against a primary source.
 - Stavros Kousidis and Andreas Wiemers, “On the first fall degree of summation
   polynomials,” *Journal of Mathematical Cryptology* 13(3–4) (2019), 229–237.
   DOI: 10.1515/jmc-2017-0022; arXiv:1906.05594. Proves a first-fall bound for
-  binary Weil descents of Semaev polynomials and reports Magma step degrees.
+  binary Weil descents of Semaev polynomials, records the characteristic-two
+  individual-degree formula, and reports Magma step degrees.
 - Christophe Petit and Jean-Jacques Quisquater, “On polynomial systems arising
   from a Weil descent,” *ASIACRYPT 2012*, LNCS 7658, 451–466. DOI:
   10.1007/978-3-642-34961-4_28; IACR ePrint 2012/146. Source of the
@@ -456,6 +464,65 @@ checked against a primary source.
   doi:10.1515/crll.1999.506.85. Relevance: explicit polynomial-in-degree
   prime-power torsion bound used to exclude standard global lift packages in
   P1.5. <https://www.degruyter.com/document/doi/10.1515/crll.1999.506.85/html>
+- [CITED] Joseph H. Silverman, "Lifting and Elliptic Curve Discrete
+  Logarithms," Selected Areas in Cryptography 2008, LNCS 5381, 82--102,
+  published 2009, doi:10.1007/978-3-642-04159-4_6. Relevance: separates
+  local/global and torsion/nontorsion ECDLP lifts and records the distinct
+  roadblock in each case, the principal lifting prior art for P1.5/A033.
+  <https://doi.org/10.1007/978-3-642-04159-4_6>
+- [CITED] James Borger and Lance Gurney, "Canonical Lifts of Families of
+  Elliptic Curves," *Nagoya Mathematical Journal* 233, 193--213, 2019,
+  doi:10.1017/nmj.2017.34; arXiv:1608.05912. Relevance: functorial
+  Witt-vector canonical lifting used to position A033's elementary
+  prime-to-characteristic torsion-lift theorem.
+  <https://arxiv.org/abs/1608.05912>
+- [CITED] Pete L. Clark, Brian Cook, and James Stankewicz, "Torsion Points
+  on Elliptic Curves with Complex Multiplication," arXiv:0907.2499, 2009.
+  Relevance: the least degree of a prime-order CM point on \(X_1(r)\) is at
+  least \((r-1)/3\) for all sufficiently large \(r\), giving A033's
+  canonical/Deuring dense-global degree barrier.
+  <https://arxiv.org/abs/0907.2499>
+- [CITED] Alvaro Lozano-Robledo, "On the Field of Definition of
+  \(p\)-Torsion Points on Elliptic Curves over the Rationals,"
+  *Mathematische Annalen* 357(1), 279--305, 2013,
+  doi:10.1007/s00208-013-0906-5. Relevance: \(p\le2d+1\) for
+  \(p\ge11\), \(p\notin\{13,37\}\), gives A033's linear degree barrier for
+  dense torsion lifts of rational elliptic curves.
+  <https://alozano.clas.uconn.edu/wp-content/uploads/sites/490/2014/01/lozano-robledo_torsion_bounds_v11.pdf>
+- [CITED] Ming-Deh Huang and Wayne Raskind, "Global Duality, Signature
+  Calculus and the Discrete Logarithm Problem," arXiv:0710.2363, 2007.
+  Relevance: global lifting and duality do not provide a free elliptic
+  cross-characteristic label; computing the relevant signatures is
+  randomized polynomial-time equivalent to the DLP.
+  <https://arxiv.org/abs/0710.2363>
+- [CITED] Kristin E. Lauter and Katherine E. Stange, "The Elliptic Curve
+  Discrete Logarithm Problem and Equivalent Hard Problems for Elliptic
+  Divisibility Sequences," Selected Areas in Cryptography 2008, LNCS 5381,
+  309--327, published 2009, doi:10.1007/978-3-642-04159-4_20. Relevance:
+  point-computable perfectly periodic EDS labels, EDS hard-problem
+  equivalences, and the exact Tate/MOV boundary audited in P1.5/A034.
+  <https://arxiv.org/abs/0803.0728>
+- [CITED] Rachel Shipsey and Christine Swart, "Elliptic Divisibility
+  Sequences and the Elliptic Curve Discrete Logarithm Problem," IACR ePrint
+  2008/444. Relevance: the division-polynomial version of the MOV attack for
+  \(\#E(\mathbb F_q)=q-1\) and its stated failure to extend to the other MOV
+  cases, used as A034's same-characteristic control.
+  <https://eprint.iacr.org/2008/444.pdf>
+- [CITED] Jürg Ganz, "Binary Representations of Finite Fields and Their
+  Application to Complexity Theory," *Finite Fields and Their Applications*
+  2(4), 348--368, 1996, doi:10.1006/ffta.1996.0022. Relevance: compares
+  standard and logarithmic finite-field representations and relates Boolean
+  complexity of Zech logarithms to finite-field DLP, the closest checked
+  representation-complexity predecessor to P1.5/A035.
+  <https://doi.org/10.1006/ffta.1996.0022>
+- [CITED] James S. Milne, *Reductive Groups*, course notes, and
+  *Algebraic Number Theory*, version 3.08. Relevance: the classical
+  diagonalizable-group equivalence
+  \(D(\mathbb Z/r\mathbb Z)=\mu_r\), cyclotomic irreducibility, and
+  \([\mathbb Q(\zeta_r):\mathbb Q]=r-1\) used in A035's character-torsor and
+  dense-rank barrier.
+  <https://www.jmilne.org/math/CourseNotes/RG.pdf>;
+  <https://www.jmilne.org/math/CourseNotes/ANT.pdf>
 - [CITED] Bjorn Poonen, *Introduction to Drinfeld Modules*, notes dated
   December 29, 2021. Relevance: defines a Drinfeld module on the underlying
   additive group scheme $\mathbb G_a$.
@@ -465,6 +532,11 @@ checked against a primary source.
   doi:10.1007/3-540-69053-0_18. Relevance: random-injective-encoding generic
   group bound used to exclude every P1.5 transfer with only generic source
   access. <https://www.shoup.net/papers/dlbounds1.pdf>
+- [CITED] Ueli Maurer and Stefan Wolf, "Lower Bounds on Generic Algorithms in
+  Groups," EUROCRYPT 1998, LNCS 1403, 72--84. Relevance: generic
+  representation/reduction lower bounds used to position A032's remaining
+  cross-characteristic converter outside black-box algorithms.
+  <https://crypto.ethz.ch/publications/MauWol98e.html>
 - [CITED] Victor S. Miller, "Short Programs for Functions on Curves: A STOC
   Rejection," *12th International Conference on Fun with Algorithms*, LIPIcs
   291, 34:1--34:4, 2024, doi:10.4230/LIPIcs.FUN.2024.34. Relevance: makes the
@@ -474,7 +546,9 @@ checked against a primary source.
 - [CITED] James S. Milne, *Abelian Varieties*, course notes, version 2.00,
   2008. Relevance: Corollary 1.2 makes every zero-preserving morphism of
   abelian varieties a homomorphism, closing P1.5's single rational
-  proper-target branch. <https://www.jmilne.org/math/CourseNotes/AV110.pdf>
+  proper-target branch; Theorem 9.1 identifies the kernel of a dual isogeny
+  with the Cartier dual, supporting A031's pairing interpretation.
+  <https://www.jmilne.org/math/CourseNotes/AV110.pdf>
 - [CITED] The Stacks Project Authors, Section 53.2, "Curves and function
   fields," Lemma 53.2.2. Relevance: extends a rational map from the normal
   curve $E$ to a proper P1.5 target across every missing point.
@@ -512,6 +586,28 @@ checked against a primary source.
   scalar interpolation on dense exponent intervals and arbitrary-subset XTR
   bounds reconciled in P1.5/A023.
   <https://doi.org/10.1007/3-540-45655-4_16>
+- [CITED] Tanja Lange and Arne Winterhof, "Incomplete Character Sums over
+  Finite Fields and Their Application to the Interpolation of the Discrete
+  Logarithm by Boolean Functions," *Acta Arithmetica* 101(3), 223--229,
+  2002, doi:10.4064/aa101-3-3. Relevance: degree and sparsity lower bounds
+  for Boolean functions computing a bit of the inverse finite-field
+  discrete logarithm; it does not cover P1.5/A036's forward
+  elliptic-source representation conversion.
+  <https://doi.org/10.4064/aa101-3-3>
+- [CITED] Tanja Lange and Arne Winterhof, "Interpolation of the Discrete
+  Logarithm in \(F_q\) by Boolean Functions and by Polynomials in Several
+  Variables Modulo a Divisor of \(q-1\)," *Discrete Applied Mathematics*
+  128(1), 193--206, 2003, doi:10.1016/S0166-218X(02)00445-6. Relevance:
+  multivariate Boolean/polynomial interpolation of inverse logarithm
+  residues, separated in A023/A036 from a forward subgroup homomorphism.
+  <https://doi.org/10.1016/S0166-218X(02)00445-6>
+- [CITED] Takakazu Satoh, "On Polynomial Interpolations Related to Verheul
+  Homomorphisms," *LMS Journal of Computation and Mathematics* 9, 135--158,
+  2006, doi:10.1112/S1461157000001224. Relevance: proves full degree and,
+  for a positive asymptotic proportion of level structures, dense
+  coefficients for interpolation of the reverse same-characteristic
+  Verheul map, while explicitly not deriving computational hardness from
+  density. <https://doi.org/10.1112/S1461157000001224>
 - [CITED] Eike Kiltz and Arne Winterhof, "Polynomial Interpolation of
   Cryptographic Functions Related to Diffie--Hellman and Discrete Logarithm
   Problem," *Discrete Applied Mathematics* 154(2), 326--336, 2006,
@@ -543,12 +639,113 @@ checked against a primary source.
   52(3), 381--390, 2009. Relevance: generalizes the reverse-homomorphism
   consequence using computable pairings and distortion maps and supplies the
   template checked before P1.5/SG-32. <https://eprint.iacr.org/2008/456>
+- [CITED] Ueli Maurer and Dominik Raub, "Black-Box Extension Fields and the
+  Inexistence of Field-Homomorphic One-Way Permutations," ASIACRYPT 2007,
+  LNCS 4833, 427--443, doi:10.1007/978-3-540-76900-2_26. Relevance:
+  reduces extension-field representation and extraction questions to the
+  prime field and rules out the stated field-homomorphic one-way
+  permutations in small characteristic. P1.5/SG-39 is only group-homomorphic
+  on one prime-order subgroup, so A036 records this as a nearby but
+  nonapplicable theorem.
+  <https://www.iacr.org/archive/asiacrypt2007/48330430/48330430.pdf>
+- [CITED] Sandra Feisel, Joachim von zur Gathen, and Amin Shokrollahi,
+  "Normal Bases via General Gauss Periods," *Mathematics of Computation*
+  68(225), 271--290, 1999, doi:10.1090/S0025-5718-99-00988-6. Relevance:
+  finite-field Gauss-period normal-basis theory used to audit P1.5/A037's
+  Frobenius-trace compression route.
+  <https://doi.org/10.1090/S0025-5718-99-00988-6>
+- [CITED] Daniel J. Bernstein, "Fast Norm Computation in Smooth-Degree
+  Abelian Number Fields," *Research in Number Theory* 9, article 82, 2023,
+  doi:10.1007/s40993-022-00402-0. Relevance: Section 4.7 explicitly presents
+  prime Gauss periods as cyclotomic traces and bases of the fixed subfield of
+  degree \((r-1)/|H|\). P1.5/A037 applies this classical structure to the
+  SG-39 local/global degree product.
+  <https://doi.org/10.1007/s40993-022-00402-0>
+- [CITED] David Kumallagov, Daniil Sizikov, and Anton Zarubin,
+  "Cyclotomic Finite-Field Fourier Spectra: Galois Descent, Native
+  Subfields, and Residual Coding," arXiv:2605.20062, 2026. Relevance:
+  Theorem 3.1 characterizes base-field-valued finite-field Fourier spectra
+  by Frobenius consistency and gives optimal orbit-seed coordinate storage.
+  This is the closest checked spectral prior art for P1.5/A038; A038's
+  claim is limited to the translated elliptic-source feature reduction and
+  its resulting probe lower bounds. <https://arxiv.org/abs/2605.20062>
+- [CITED] Terence Tao, "An Uncertainty Principle for Cyclic Groups of Prime
+  Order," *Mathematical Research Letters* 12(1), 121--127, 2005,
+  doi:10.4310/MRL.2005.v12.n1.a11. Relevance: sharp complex support-sum
+  uncertainty and the cyclotomic minimal-polynomial lemma audited against
+  P1.5/A039, and prime-order Fourier-minor nonvanishing used in P1.5/A042.
+  A039 uses only the weaker finite-field-safe product bound.
+  <https://arxiv.org/abs/math/0308286>
+- [CITED] Tarek Emmrich and Stefan Kunis, "Real and Finite Field Versions
+  of Chebotarev's Theorem," arXiv:2506.02947v2, 2025. Relevance: corrected
+  finite-field all-minors boundary and counterexamples showing why primitive
+  order alone does not justify importing Tao's sharp complex uncertainty
+  inequality into P1.5/A039's small target fields. P1.5/A042 likewise uses
+  explicit subset resultants instead of importing those minors modulo
+  \(\ell\).
+  <https://arxiv.org/abs/2506.02947>
+- [CITED] Jean-Pierre Serre, *Linear Representations of Finite Groups*,
+  Graduate Texts in Mathematics 42, Springer, 1977,
+  doi:10.1007/978-1-4684-9458-7. Relevance: the classical rational
+  group-algebra decomposition
+  \(\mathbb Q[C_r]\simeq\mathbb Q\oplus\mathbb Q(\zeta_r)\) and its
+  \(r-1\)-dimensional nontrivial constituent underlying P1.5/A040's
+  multi-feature Galois-span argument.
+  <https://doi.org/10.1007/978-1-4684-9458-7>
+- [CITED] Hiram H. Lopez, Ivan Soprunov, and Rafael H. Villarreal,
+  "The Dual of an Evaluation Code," *Designs, Codes and Cryptography* 89(7),
+  1367--1403, 2021, doi:10.1007/s10623-021-00872-w. Relevance: the standard
+  finite-point polynomial evaluation map, vanishing ideal, indicator
+  functions, and affine Hilbert-function dimension used as the
+  evaluation-code framework for P1.5/A041.
+  <https://doi.org/10.1007/s10623-021-00872-w>
+- [CITED] Hugues Randriambololona, "On Products and Powers of Linear Codes
+  under Componentwise Multiplication," in *Algorithmic Arithmetic, Geometry,
+  and Coding Theory*, Contemporary Mathematics 637, 3--78, AMS, 2015,
+  doi:10.1090/conm/637/12749. Relevance: standard Schur-product,
+  Schur-power, symmetric-algebra, and stabilization framework used by
+  P1.5/A043; the Galois--Schur cut and projective-denominator application are
+  repository-specific.
+  <https://doi.org/10.1090/conm/637/12749>
+- [CITED] Taras Banakh and Volodymyr Gavrylkiv, "Difference Bases in Cyclic
+  Groups," *Journal of Algebra and Its Applications* 18(5), 1950081, 2019,
+  doi:10.1142/S0219498819500816; arXiv:1702.02631. Relevance: the classical
+  square-root difference-basis framework closest to P1.5/A044's mixed-radix
+  denominator escape. The difference-cover device is prior art; its exact
+  cyclotomic numerator/denominator-code translation is repository-specific.
+  <https://doi.org/10.1142/S0219498819500816>
+- [CITED] N. G. de Bruijn, "On Number Systems," *Nieuw Archief voor
+  Wiskunde* 3(4), 15--17, 1956. Relevance: classical mixed-radix additive
+  systems underlying P1.5/A045's digit decomposition. A045's exact
+  cyclotomic coefficient-code dimension and exposed-factor ECDLP
+  completeness are repository-specific.
+  <https://research.tue.nl/en/publications/on-number-systems>
 - [CITED] Neal Koblitz and Alfred Menezes, "Another Look at Generic Groups,"
   *Advances in Mathematics of Communications* 1(1), 13--28, 2007,
   doi:10.3934/amc.2007.1.13; IACR ePrint 2006/230. Relevance: conceptual
   predecessor for P1.5/SG-14's distinction between generic handles and
   concrete coordinate/implementation features.
   <https://eprint.iacr.org/2006/230>
+- [CITED] Ohad Shamir, "Distribution-Specific Hardness of Learning Neural
+  Networks," *Journal of Machine Learning Research* 19, 1--29, 2018.
+  Relevance: Lemma 13 is the distribution-free span-sampling estimate used
+  in P1.5/A047. Its rank-increment proof is field-independent; the hidden
+  factor-incidence functional and discrete-log calibration application are
+  repository-specific.
+  <https://jmlr.org/papers/v19/17-537.html>
+- [CITED] Ravindran Kannan and Achim Bachem, "Polynomial Algorithms for
+  Computing the Smith and Hermite Normal Forms of an Integer Matrix,"
+  *SIAM Journal on Computing* 8(4), 499--507, 1979,
+  doi:10.1137/0208040. Relevance: polynomial bit-complexity exact normal-form
+  algorithms used to solve A049's linear systems over
+  \(\mathbb Z/N\mathbb Z\). The finite-module sampling and factor-decoder
+  application are repository-specific.
+  <https://doi.org/10.1137/0208040>
+- [CITED] Armando Faz-Hernandez, Sam Scott, Nick Sullivan, Riad S. Wahby,
+  and Christopher A. Wood, "Hashing to Elliptic Curves," RFC 9380, 2023.
+  Relevance: Section 7 records standard cofactor clearing, the closest prior
+  operation to A048's identity-preserving subgroup projector.
+  <https://www.rfc-editor.org/rfc/rfc9380.html#section-7>
 - [CITED] Keith Conrad, "The Conductor Ideal of an Order," expository notes,
   accessed 2026-07-23. Relevance: proves the conductor exact sequence and
   computes $h(\mathbb Z+p\mathbb Z[i])$, providing the ordinary ring-class
@@ -672,7 +869,8 @@ checked against a primary source.
   Groups: Separating Q-Type from Static Assumptions,” CRYPTO 2024 Part V,
   LNCS 14924, 46–74; IACR ePrint 2024/993. Relevance: fully black-box generic
   separation for prime-order $q$-type assumptions, explicitly including
-  $q$-SDH. <https://eprint.iacr.org/2024/993.pdf>
+  $q$-SDH; Lemmas 5.1/5.3 and Theorem 5.2 provide the column-space root-list
+  ingredient used by P2.2/A008. <https://eprint.iacr.org/2024/993.pdf>
 - [CITED] Omer Reingold, Luca Trevisan, and Salil Vadhan, “Notions of
   Reducibility between Cryptographic Primitives,” TCC 2004, LNCS 2951, 1–20,
   doi:10.1007/978-3-540-24638-1_1. Relevance: formal taxonomy separating
@@ -694,7 +892,9 @@ checked against a primary source.
   Structured Generic-Group Model,” EUROCRYPT 2026; IACR ePrint 2026/384.
   Relevance: formalizes free partial structure on labels and proves a
   density-sensitive discrete-log lower bound; A007 audits why its density
-  parameter does not itself bound native-label trace dimension.
+  parameter does not itself bound native-label trace dimension, while A008
+  conditionally uses the factor-base exponent vectors and linear-relation
+  machinery of Definition 4.3 and Theorem 4.2.
   <https://www.cs.utexas.edu/~dwu4/papers/SGGM.pdf>
 - [CITED] Tsz Hon Yuen, Sherman S. M. Chow, Huangting Wu, Cong Zhang, and
   Siu-Ming Yiu, “Exponent-Inversion P-Signatures and Accountable Identity-Based
@@ -735,7 +935,7 @@ checked against a primary source.
 - [CITED] Neal Koblitz, “Primality of the number of points on an elliptic curve over a finite field,” *Pacific Journal of Mathematics* 131(1), 157–165, 1988. Relevance: original prime-order conjecture, local product, CM distinction, and numerical tables. <https://msp.org/pjm/1988/131-1/pjm-v131-n1-p09-s.pdf>
 - [CITED] David Zywina, “A refinement of Koblitz's conjecture,” *International Journal of Number Theory* 7(3), 739–769, 2011; arXiv:0909.5280. Relevance: corrected adelic constant, explicit Serre-curve value, refined finite-cutoff predictor, and survey of partial results. <https://pi.math.cornell.edu/~zywina/papers/KoblitzConj.pdf>
 - [CITED] Chantal David and Jie Wu, “Almost prime values of the order of elliptic curves over finite fields,” *Forum Mathematicum* 24(1), 99–119, 2012; arXiv:0812.2860. Relevance: locates the zero-free/GRH input in effective Chebotarev and quantifies the resulting sieve level, almost-prime count, and prime-order upper bound. <https://arxiv.org/abs/0812.2860>
-- [CITED] LMFDB Collaboration, elliptic-curve records 1728.w1, 112.b4, and 540.f2, accessed 2026-06-29. Relevance: independent q-expansion point-count fixtures, torsion and CM status, and the level-30 adelic-image generators used for the exact 540.f2 quotient-constant certificate. <https://www.lmfdb.org/EllipticCurve/Q/540/f/2>
+- [CITED] LMFDB Collaboration, elliptic-curve records 1728.w1, 112.b4, and 540.f2, accessed 2026-07-22. Relevance: independent q-expansion point-count fixtures, torsion and CM status, and the level-30 adelic-image generators used for the exact 540.f2 quotient-constant certificate. <https://www.lmfdb.org/EllipticCurve/Q/540/f/2>
 - [CITED] Joseph H. Silverman, *The Arithmetic of Elliptic Curves*, second edition, Graduate Texts in Mathematics 106, Springer, 2009. Relevance: CM endomorphisms and integrality of CM $j$-invariants used to certify the hand-constructed torsion examples as non-CM.
 - [CITED] P. G. Walsh, "A note on the trace of Frobenius for curves of the form $y^2=x^3+dx$," *Annales Mathematicae et Informaticae* 55, 184--188, 2022, DOI 10.33039/ami.2022.11.003. Relevance: exact $j=1728$ trace formula and quartic-residue sign convention used for the complete Zywina Table 3 reproduction. <https://doi.org/10.33039/ami.2022.11.003>
 - [CITED] Sampa Dey, Arnab Saha, Jyothsnaa Sivaraman, and Akshaa Vatwani, "On the refined Koblitz conjecture," *Journal of Mathematical Analysis and Applications* 546(1), article 129212, 2025, DOI 10.1016/j.jmaa.2024.129212. Relevance: obtains the refined fixed-curve constant conditionally on an elliptic Elliott--Halberstam conjecture and a separate average-growth conjecture. <https://doi.org/10.1016/j.jmaa.2024.129212>

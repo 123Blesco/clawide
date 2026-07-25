@@ -1,40 +1,36 @@
 #import "lib/paper.typ": *
 
 #show: paper.with(
-  title: "The Dimension Barrier: Separating q-SDH from Constant-Size Assumptions up to Bounded Native Freshness",
-  subtitle: "A typed catalogue and audited implication graph, the generic-representation boundary, and a fixed-representation meta-reduction",
+  title: "Relation Rank, Not Label Count",
+  subtitle: "A relation-rank meta-reduction for q-SDH in structured representations",
   pid: "P2.2",
-  keywords: ("q-SDH", "q-type assumptions", "meta-reductions", "black-box separations", "generic group model", "pairing-based cryptography"),
+  keywords: ("q-SDH", "q-type assumptions", "meta-reductions", "relation rank", "structured generic groups", "black-box separations"),
   abstract: [
     A $q$-type assumption such as $q$-SDH hands the adversary a power ladder
     $g, g^x, dots, g^(x^q)$ whose length grows with a scheme's usage
-    parameter. Problem P2.2 asks for one of two outcomes: a black-box
-    reduction from $q$-SDH to a *constant-size* assumption, or a
-    meta-reduction proving that no such reduction exists. We deliver the four
-    required artifacts and locate the honest boundary between them. First, a
-    uniform typed catalogue of the inversion, exponent, and gap families,
-    together with an audited implication graph in which every edge carries its
-    breaker transformation, call count, and loss. Second, an exact account of
-    where a direct $q$-SDH-to-SXDH reduction dies: a constant-size decisional
-    challenge exposes only a fixed-dimensional exponent span, and already the
-    prefix $([1]_1, [x]_1, [x^2]_1)$ cannot be embedded. Third, an audit of
-    the Lu–Zhandry separation: no fully black-box generic-representation
-    reduction bases prime-order $q$-SDH on a true fixed-size assumption once
-    $n < q - 1$ (one group) or $binom(n+2, 2) < q$ (bilinear), and we prove
-    that any standard-oracle reduction whose guarantee is uniform over all
-    group representations is already inside that class. Fourth, our sharpest
-    new theorem: for one named concrete representation, a fully black-box
-    reduction that introduces at most $s_1$ unexplained ("fresh") labels in
-    the $q$-SDH source group is impossible under hardness of the fixed
-    assumption whenever $n_1 + s_1 < q - 1$; a safe overcounted threshold for
-    broader target-valued bilinear $q$-type games is $binom(n+s+2, 2) + t < q$.
-    Three attempted extensions fail for identifiable reasons, and we record
-    their post-mortems: random relabeling breaks at a representation
-    quantifier, efficiently seeded sparse encodings are information-theoretically
-    distinguishable from random injections, and structured-label density does
-    not bound execution-wise freshness. The unrestricted problem — reductions
-    with native-label rank linear in $q$, and reductions that read the
-    adversary's code — remains open, and we state it as such.
+    parameter. Existing meta-reductions rule out fully black-box reductions
+    from prime-order $q$-SDH to fixed-size assumptions in generic
+    representations, but do not directly cover one named concrete encoding
+    with native label operations. We identify the missing invariant. At every
+    adversary-call prefix, collect all efficiently available, group-verifiable
+    affine relations among source-label discrete logarithms and define the
+    *prefix affine trace dimension* as the dimension of their solution space.
+    Our main theorem shows that a fully-black-box fixed-representation
+    reduction yields an attack on its fixed-size assumption whenever this
+    dimension is bounded by $kappa < q-1$. The proof online-reparametrizes
+    every label by $kappa$ unknowns and imports only the column-space
+    root-list lemma of Lu–Zhandry. The theorem strictly strengthens a raw
+    fresh-label bound: arbitrarily many labels derived from $k$ native seeds
+    through certified affine operations cost only $k$ dimensions. It also
+    gives a precise conditional bridge to structured generic groups with
+    available factor-base exponent vectors; label density alone remains
+    insufficient. For target-valued bilinear games we derive the safe bound
+    $binom(kappa+2, 2)+tau<q$. We audit equality branches, collisions,
+    late relations, rewinding, and nonlinear native operations, and validate
+    the rank bookkeeping with exact finite-field tests. The residual
+    fully-black-box class must cross dimension $q-1$ at an actual call prefix
+    or rely on native structure outside the certified affine trace;
+    non-black-box code access remains separate.
   ],
 )
 
@@ -66,9 +62,9 @@ catalogue, an implication graph with cited edges and loss factors, a written
 account of where an attempted constant-size reduction breaks, and a precisely
 scoped meta-reduction statement, proved or stated as a target.
 
-This paper is the record of three research sessions on that problem, and its
-finding is a *scoped impossibility* — strictly more than the published
-boundary, strictly less than an unrestricted separation.
+Our answer is a *relation-aware scoped impossibility*: it goes beyond the
+published generic-representation boundary while making the remaining
+representation-specific escape routes explicit.
 
 #keybox(title: "Main finding (scoped)")[
   The strongest justified deliverable is a scoped impossibility, not a
@@ -78,14 +74,15 @@ boundary, strictly less than an unrestricted separation.
   fixed-size assumption whose challenger emits $n$ group elements, once
   $n < q - 1$ in a single group or $binom(n+2, 2) < q$ with a bilinear map
   @luzhandry2024.
-  #tag("PROVED") Our sharpest new theorem (Theorem 16, from attempt A006)
-  extends the separation to *one named concrete representation*: a fully
-  black-box reduction that introduces at most $s_1$ unexplained native labels
-  in the $q$-SDH source group is impossible under hardness of the fixed
-  assumption whenever $n_1 + s_1 < q - 1$; for broader target-valued bilinear
-  $q$-type games a safe overcounted threshold is $binom(n+s+2, 2) + t < q$.
+  #tag("PROVED") Our main theorem extends the separation to *one named
+  concrete representation*. If the maximum affine dimension $kappa$ of the
+  verified source-label trace at any $q$-SDH call satisfies
+  $kappa < q - 1$, a fully-black-box reduction yields an attack on its
+  fixed-size premise. Derived labels cost no new dimension when their affine
+  exponent relations are available and group-verifiable.
   #tag("PROVED") What remains open is exactly the residual class: reductions
-  whose native-label rank grows linearly with $q$, and reductions that use the
+  whose prefix affine trace reaches $q-1$, reductions whose useful native
+  relations are nonlinear or unavailable, and reductions that use the
   $q$-SDH adversary's code non-black-box.
 ]
 
@@ -100,19 +97,21 @@ attempt already at $x^2$ (§7); (v) an audit of the Lu–Zhandry
 generic-representation separation and a new boundary corollary: every
 *representation-uniform* fully black-box standard-oracle reduction is already
 a generic-representation reduction and inherits the published thresholds (§8);
-(vi) the bounded-native-freshness meta-reduction, our main new theorem, with
-its bilinear sharpening and safe overcount (§9, #ref(<fig:meta>),
+(vi) the prefix relation-rank meta-reduction, our main new theorem, with a
+strict fresh-label corollary, structured-operation corollaries, and bilinear
+safe overcount (§9, #ref(<fig:meta>),
 #ref(<fig:region>)); (vii) post-mortems of three dead extensions — random
-relabeling, efficient sparse encodings, and density-to-freshness transfer —
-each with its exact failure point (§10); and (viii) a final scope
+relabeling, efficient sparse encodings, and density-only transfer — each with
+its exact failure point (§10); and (viii) a final scope
 classification separating what is ruled out from what is open (§11–12).
 
 We state the scope plainly, as the problem's ground rules demand. Nothing
 here reduces $q$-SDH to a constant-size prime-order assumption, and nothing
 here is an unrestricted black-box impossibility. The status of P2.2 is
 *partial*: complete for the catalogue, the published generic boundary, and
-the bounded-freshness representation-dependent class; open for linear native
-rank and for non-black-box use of the adversary.
+the bounded-relation-rank representation-dependent class; open once the
+prefix rank reaches the threshold, for unmodelled nonlinear native
+structure, and for non-black-box use of the adversary.
 
 = Setting and typed notation
 
@@ -550,158 +549,245 @@ long as its guarantee is uniform over representations.
   quantifier is precisely the residual case attacked next.
 ]
 
-= Main theorem: bounded native freshness
+= Main theorem: prefix affine relation rank
 
-The remaining gap after §8 is the reduction promised for *one named concrete
-representation* $G_*$ — an elliptic-curve group with its standardized
-encoding, say — where the machine may exploit native operations: validation,
-decompression, hash-to-group, table lookups, arbitrary encoding-bit branches.
-Random relabeling cannot reach this class (§10.1). Attempt A006 reaches part
-of it directly, without relabeling, by charging a new resource.
+The remaining gap after §8 is a reduction promised for *one named concrete
+representation* $G_*$ — an elliptic-curve group with a standardized encoding,
+say — where the machine may branch on encoding bits and invoke native
+validation, decompression, hash-to-group, tables, or structured label
+operations. Random relabeling cannot reach this class (§10.1). Merely counting
+native labels is also too crude: a public operation may generate millions of
+labels while exposing an exact algebraic relation for every output. The
+correct resource is the number of relation-independent logarithmic degrees
+of freedom present when the adversary is actually called.
 
-#definition(name: [$s$-fresh reduction])[
-  #tag("PROVED") Fix a concrete prime-order group implementation $G_*$ with
-  efficient validity, equality, group operations, and known-scalar
-  exponentiation, and a fixed-size assumption $F^(G_*)$ whose challenger
-  returns at most $n$ source-group elements per execution. A PPT oracle
-  reduction $R$ is *$s$-fresh* if it is fully black-box in every, possibly
-  inefficient, $q$-SDH adversary and, on every execution, at most $s$
-  distinct valid source-group labels first appear without one of these
-  explanations: challenger output, the public generator, known-scalar
-  labeling, or a previously observed group operation. "First appear" is
-  tested when a bit string is first used as a typed group element, including
-  when it is supplied directly inside a $q$-SDH oracle query. Each such
-  unexplained label consumes one *freshness unit*.
+== Certified relations and the online invariant
+
+#definition(name: "certified affine source relation")[
+  #tag("PROVED") Fix a concrete cyclic source group
+  $G_* = ⟨g⟩$ of prime order $r$. At an execution prefix
+  $tau$, enumerate the distinct typed source labels
+  $L_1, dots, L_m$ and write $z_i = log_g L_i$. A *certified affine
+  relation* is a public row
+  $ a_1 z_1 + dots + a_m z_m = b mod r $
+  with known coefficients whose validity is checked by the group identity
+  $ product_(i=1)^m L_i^(a_i) = g^b . $
+  The verified rows form a consistent affine system
+  $A_tau z = b_tau$ over $FF_r$.
 ]
 
-#tag("PROVED") The budget is semantic and execution-wise; it need not be
-derivable from the source code of $R$. Native validation, decompression,
-hash-to-group, and arbitrary bit-dependent code are all permitted — the
-meta-reduction merely maintains a counter and invokes the theorem under the
-promise that the counter never exceeds $s$.
+#definition(name: "prefix affine trace dimension")[
+  #tag("PROVED") The *affine trace dimension* at prefix $tau$ is
+  $
+    d(tau)
+    = dim_(FF_r) {z in FF_r^m : A_tau z = b_tau}
+    = m - op("rank")_(FF_r)(A_tau).
+  $
+  The execution-wise relation-rank budget is the maximum of $d(tau)$ over
+  prefixes at which the reduction invokes its $q$-type adversary. Taking the
+  maximum over every prefix is a safe, possibly looser, sufficient bound.
+]
 
-#theorem(name: "bounded-fresh-label separation")[
-  #tag("PROVED") For polynomially bounded $q, n, s$ with $n + s < q - 1$, an
-  $s$-fresh PPT fully-black-box reduction from $q$-SDH to $F^(G_*)$ yields a
-  PPT attack on $F^(G_*)$ with the reduction's success probability against a
-  perfect $q$-SDH adversary. Consequently, if $F^(G_*)$ is hard, no such
-  reduction exists at that threshold.
+#tag("PROVED") The definition is operational. A raw native label adds a
+variable and no row, increasing $d$ by one. A group-operation output,
+known-scalar map, or public structured operation whose exponent is an affine
+combination of earlier exponents adds a variable and a row with nonzero
+coefficient on that variable, leaving $d$ unchanged. A true equality or
+collision adds a row and can only decrease $d$; a false equality provides
+only a disequality and is not used for compression. All rows used by the
+meta-reduction are therefore efficiently checkable without computing a
+discrete logarithm.
+
+#lemma(name: "online affine reparametrization")[
+  #tag("PROVED") At every prefix with $d(tau)=d$, polynomial-time Gaussian
+  elimination computes a particular solution $z^(0)$ and a nullspace basis
+  $u^(1), dots, u^(d)$ such that every consistent logarithm vector is
+  $
+    z = z^(0) + theta_1 u^(1) + dots + theta_d u^(d).
+  $
+  Consequently, every current source label has a known affine coefficient
+  vector in $FF_r^(d+1)$, although neither the parameters $theta_i$ nor any
+  individual discrete logarithm is known.
 ]
 
 #proof[
-  *Enlarged coefficient trace.* The meta-reduction runs $R$ on the real
-  $F^(G_*)$ challenge and keeps a dictionary mapping every typed source label
-  seen so far to a vector $D(P) in ZZ_r^(n+s+1)$, with coordinates for the at
-  most $n$ challenger labels, the at most $s$ native fresh labels, and the
-  public generator. A newly returned challenger label and a newly
-  encountered fresh label each receive the next unused unit vector;
-  known-scalar labeling receives the corresponding multiple of the generator
-  vector; a group-operation output receives the sum or difference of its
-  operands' vectors. If an output label already occurs in the dictionary,
-  its *old* vector is retained.
-
-  *Evaluation invariant.* Let $b in ZZ_r^(n+s+1)$ hold the actual discrete
-  logarithms of the basis labels relative to the public generator.
-  Inductively every dictionary vector satisfies
-  $ log_g P = ⟨D(P), b⟩ . $
-  Retaining the old vector after an actual-label collision preserves this:
-  both candidate vectors evaluate to the same group element, so both evaluate
-  to the same logarithm — the meta-reduction never needs to *discover* the
-  hidden linear relation among the entries of $b$ that the collision
-  witnesses. Adaptivity and representation-bit branches do not disturb the
-  invariant: the same concrete code runs on the same labels, coefficients may
-  depend on all previously observed bits and equalities, and every
-  unexplained valid label created along the chosen branch is charged to the
-  freshness budget instead.
-
-  *Simulating the inefficient adversary.* In each oracle call, the labels of
-  the proposed $q$-SDH ladder form the rows of a known matrix $M$ with at
-  most $n + s + 1$ columns. Let $w$ be the actual discrete logarithm of the
-  queried generator. For a valid nonidentity tuple with hidden exponent $x$,
-  the invariant gives
-  $ M (b \/ w)^top = (s_1 (x), dots, s_q (x))^top , $
-  so the actual $x$ lies on the root list produced by the low-dimensional
-  subspace root-list argument of Lu–Zhandry with $n + s$ replacing $n$
-  @luzhandry2024 — only the *dimension of the column space* is used, never
-  the logarithms of the fresh basis elements. When $n + s < q - 1$ the list
-  is polynomial. Fix the perfect adversary to reject invalid or
-  identity-generator tuples and use deterministic tie-breaking. For each
-  candidate $x$ the simulator checks the ladder equations by ordinary scalar
-  exponentiation and equality in the real group; the nonidentity first ladder
-  element makes a consistent $x$ unique; the simulator picks a public
-  $c eq.not -x$ and returns the queried generator raised to $(x+c)^(-1)$.
-  Rewinding and multiple adaptive calls are covered because the dictionary
-  and freshness counter persist across the whole execution. The simulation
-  is transcript-exact for the selected perfect adversary and adds only
-  polynomial field arithmetic, root finding, and group operations, so it
-  introduces no success-probability loss.
+  Row-reduce the augmented matrix $[A_tau mid b_tau]$. The actual logarithm
+  vector witnesses consistency. Set all free variables to zero for
+  $z^(0)$ and once to one for each nullspace vector. The number of field
+  operations is polynomial in the transcript size. After a label or relation
+  event, recompute the presentation; on rewinding, restore the matrix and
+  reduction state from the same branch snapshot. No later relation is used
+  at an earlier prefix.
 ]
 
-#ref(<fig:meta>) shows the architecture. The only imported mathematical
-ingredient is the root-list simulation and its bilinear quadratic lift; the
-theorem changes the column count, not the proof @luzhandry2024.
+== Fixed-representation separation
 
-#fig("/figures/P2.2/metareduction.svg", width: 90%, caption: [
-  Architecture of the bounded-fresh-label meta-reduction (A006); structural
-  schematic of the proof, not data. Native code may inject up to $s$
-  unexplained source labels; each receives one formal coordinate, so every
-  ladder row sent to the simulated adversary lies in a known
-  $(n+s+1)$-dimensional span and the root-list simulation applies whenever
-  $n + s < q - 1$.
+#theorem(name: "bounded prefix relation-rank separation")[
+  #tag("PROVED") Let $R$ be a PPT fully-black-box reduction from a fixed-size
+  assumption $F^(G_*)$ to $q$-SDH over the fixed prime-order representation
+  $G_*$. Suppose that every source label is entered into an online typed
+  trace, every relation used for compression is efficiently available and
+  certified as above, and every prefix at which $R$ calls its $q$-SDH
+  adversary satisfies
+  $
+    d(tau) <= kappa < q - 1.
+  $
+  Then $R$ yields a PPT attack on $F^(G_*)$ with its success probability
+  against a selected perfect $q$-SDH adversary. Consequently, if
+  $F^(G_*)$ is hard, no such reduction exists.
+]
+
+#proof[
+  The meta-reduction runs $R$ on the real $F^(G_*)$ challenge and executes
+  the same concrete representation code on the same bit strings. At a
+  $q$-SDH call prefix, the online affine reparametrization lemma represents every queried
+  source label by a known row in $FF_r^(d+1)$. Hence the matrix $M$ of the
+  $q$ requested power functions has at most
+  $d+1 <= kappa+1 < q$ columns.
+
+  The low-dimensional root-list argument of Lu–Zhandry uses only the column
+  space of $M$, not the logarithms assigned to its coordinates
+  @luzhandry2024. Their Lemma 5.1 constructs a polynomial-size list containing
+  the hidden exponent of every valid nonidentity ladder, and Lemma 5.3 checks
+  the candidates and returns a response consistent with a fixed perfect
+  $q$-SDH adversary. The affine constant is simply the extra column. The
+  unknown parameters $theta_i$ never have to be evaluated.
+
+  After each new certified relation the simulator reparametrizes the current
+  trace. Equality branches and actual collisions preserve consistency because
+  the real logarithm vector satisfies the added row; a false equality adds no
+  row. Multiple calls and rewinding are branch-local, so the presentation used
+  at each call is exactly the one available at that prefix. The root-list
+  simulator, field elimination, and real group checks are polynomial time and
+  reproduce the selected perfect adversary's transcript. Thus the reduction's
+  success probability becomes the meta-reduction's success probability
+  against $F^(G_*)$. 
+]
+
+#remark[
+  #tag("PROVED") Prefix sensitivity is load-bearing. A relation learned after
+  a $q$-SDH call may lower the final dimension but cannot retroactively lower
+  the dimension governing that earlier call. The theorem therefore bounds a
+  maximum over actual call prefixes, not a final matrix rank.
+]
+
+#ref(<fig:meta>) shows the quotient-trace architecture. Relative to the
+published proof, the only new step is the online affine reparametrization;
+the imported root-list lemma receives fewer columns, not a different query
+distribution @luzhandry2024.
+
+#fig("/figures/P2.2/metareduction.svg", width: 92%, caption: [
+  Architecture of the relation-rank meta-reduction (A008); a proof
+  schematic, not measured data. Verified rows $A_tau z=b_tau$ quotient all
+  source labels to $d(tau)$ unknown parameters plus one affine constant.
+  At an adversary-call prefix, the Lu–Zhandry root-list simulator applies
+  whenever $d(tau)+1<q$.
 ]) <fig:meta>
 
-== Bilinear sharpening and safe overcount
+== Strict corollaries: raw labels and structured operations
+
+#corollary(name: "bounded fresh labels, recovered")[
+  #tag("PROVED") If a fixed-assumption challenger supplies at most $n$
+  source labels and the native representation introduces at most $s$
+  unexplained source labels, then $d(tau)<=n+s$. Therefore the
+  bounded-fresh-label separation of A006 follows from the bounded prefix
+  relation-rank theorem whenever $n+s<q-1$.
+]
+
+#proof[
+  Give each challenger or unexplained label a free coordinate. Every recorded
+  group operation contributes a dependent label. This is exactly the empty-
+  relation upper bound underlying A006. The relation-rank theorem is strictly
+  sharper whenever nontrivial certified rows are available.
+]
+
+#corollary(name: "structured derivation DAG")[
+  #tag("PROVED") Suppose the fixed-assumption challenge contributes at most
+  $n$ relation-independent source coordinates and the native interface
+  contributes $k$ raw source seeds. If every other native label is produced
+  by a recorded group operation, known-scalar map, or public operation whose
+  exponent is a certified affine combination of earlier exponents, then
+  $d(tau)<=n+k$ at every prefix, independently of the total number of
+  derived labels. The separation holds when $n+k<q-1$.
+]
+
+#proof[
+  Each derived label adds one variable together with an independent defining
+  row whose new-label coefficient is nonzero. Variable count and relation
+  rank both rise by one. A collision may add another row and can only lower
+  the dimension. Unique factorization is not required when the derivation row
+  itself is recorded.
+]
+
+#corollary(name: "available factor-base presentation")[
+  #tag("PROVED") If a structured representation exposes a factor base of
+  size $k$ and an efficiently available, verifiable exponent vector for every
+  source label relative to that base, then its native contribution to
+  $d(tau)$ is at most $k$. Thus a challenge contributing $n$ dimensions is
+  separated whenever $n+k<q-1$.
+]
+
+#tag("CITED") This corollary identifies a concrete bridge to the structured
+generic-group literature. Its partial operation agrees with the hidden group
+operation wherever defined, and its index-calculus algorithm explicitly
+records factor-base exponent vectors and linear relations
+@cghw2026. #tag("PROVED") The corollary is conditional on those vectors being
+available to this transcript; the model's density parameter by itself does
+not provide them for every adaptively chosen label.
+
+== Bilinear lift and exact boundary
 
 #proposition(name: "source-valued pairing case")[
-  #tag("PROVED") For typed $q$-SDH whose oracle instance lies in one source
-  group, pairing outputs do not enlarge that source-group trace. If $n_1$
-  counts the fixed-assumption challenge labels that can reach that source
-  through recorded source-to-source maps and $s_1$ counts unexplained labels
-  in that source, the proof of Theorem 16 gives the sharper threshold
-  $ n_1 + s_1 < q - 1 , $
-  provided no unrecorded target-to-source conversion is available — if one
-  is, each of its outputs is fresh.
+  #tag("PROVED") For typed $q$-SDH whose oracle instance and answer lie in
+  one source group, target-group pairing outputs do not enlarge the relevant
+  source trace. The sharp sufficient threshold remains
+  $kappa<q-1$, provided there is no unrecorded target-to-source conversion.
 ]
 
 #proposition(name: "broader bilinear games")[
   #tag("PROVED") For a bilinear $q$-type game whose independent polynomial
-  family may occur in the target group, or as a conservative common-space
-  bound, at most $s$ unexplained source labels and $t$ unexplained target
-  labels give trace dimension at most
-  $ binom(n+s+2, 2) + t , $
-  the quadratic term containing all degree-at-most-two monomials in the
-  $n + s + 1$ source coordinates and each unexplained target label one
-  additional coordinate. Replaying the bilinear root-list theorem yields the
-  separation whenever $binom(n+s+2, 2) + t < q$. The bound deliberately
-  overcounts monomials that typing may forbid: it is a safe sufficient
-  threshold, not a claimed tight one.
+  family may occur in the target group, a relation-aware source dimension
+  $kappa$ spans at most the degree-at-most-two monomial space of dimension
+  $binom(kappa+2, 2)$. With $tau$ additional relation-independent target
+  coordinates, replaying the bilinear root-list theorem gives the safe
+  separation threshold
+  $
+    binom(kappa+2, 2) + tau < q.
+  $
+  This deliberately overcounts monomials forbidden by typing and is a
+  sufficient, not necessarily tight, condition.
 ]
 
 #corollary(name: "what a surviving reduction must do")[
-  #tag("PROVED") Contrapositively, any fully-black-box fixed-representation
-  reduction that coexists with hardness of $F^(G_*)$ must, in some execution,
-  introduce at least $q - 1 - n_1$ unexplained labels in the $q$-SDH source
-  group, or use an unrecorded conversion into that source, or leave the
-  fully-black-box class altogether. Linear-in-$q$ native freshness and
-  non-black-box access to the adversary remain outside the theorem.
+  #tag("PROVED") Contrapositively, a fully-black-box fixed-representation
+  reduction consistent with hardness of $F^(G_*)$ must have some
+  $q$-SDH-call prefix with $d(tau)>=q-1$, use native source structure not
+  captured by certified affine relations, or leave the fully-black-box class.
 ]
 
+#tag("PROVED") Nonlinear relations such as
+$z_"out"=z_"in"^2$ are outside the bounded prefix relation-rank theorem:
+one must either
+count the output as a new degree of freedom or lift the transcript to an
+explicitly bounded monomial space. An unverifiable relation is ignored.
+These are declared boundaries, not hidden assumptions.
+
 #fig("/figures/P2.2/freshness.svg", width: 100%, caption: [
-  Parameter regions of the A006 thresholds; direct plots of the theorem's
-  inequalities, not data. Left: the source-valued separation region
-  $n_1 + s_1 < q - 1$ for $q in {8, 16, 32, 64}$ — deeper shading marks
-  parameter pairs already separated at shorter ladders; above each line the
-  residual class is open. Right: the minimal ladder length at which the
-  separation bites, for the source-valued case ($q = n_1 + s_1 + 2$) versus
-  the conservative bilinear overcount with $t = 0$
-  ($q = (n+s+2)(n+s+1)\/2 + 1$): the safe bilinear bound demands
-  quadratically longer ladders.
+  Parameter regions of the relation-rank theorem; direct plots of its
+  inequalities, not measured data. Left: the source-valued separation region
+  $n+rho<q-1$, where $rho$ is the native relation-independent dimension.
+  Right: the minimal ladder length for the linear source theorem versus the
+  conservative degree-two bilinear lift with $tau=0$.
 ]) <fig:region>
 
-#tag("PROVED") This closes a genuine part of the representation-dependent
-gap left by Lu–Zhandry: bounded native operations are now covered, and the
-remaining resource is precisely *source-label rank growing with $q$* — or an
-unrecorded conversion supplying it.
+#tag("EMPIRICAL", detail: "exact finite-field audit, 2026-07-25") Exact
+Gaussian-elimination fixtures over $FF_101$ validate the bookkeeping:
+three challenge coordinates and two native seeds remain five-dimensional
+after 24 certified derived labels; one late raw label raises the prefix
+maximum to six; its later defining relation lowers only the current dimension
+to five; and a collision row lowers it to four. The independent-label control
+has dimension 26. The scripts, tests, and JSON certificate are identified in
+the reproducibility statement.
 
 = Dead ends and their exact failure points
 
@@ -741,8 +827,9 @@ constructions only @luzhandry2024. #tag("HEURISTIC") Fresh
 representation-derived points do not visibly generate the correlated ladder
 $g^x, dots, g^(x^q)$, so this trace failure is not positive evidence that a
 useful reduction exists; it only prevents the relabeling route from
-certifying impossibility. A006 is exactly the repair: charge the unexplained
-points instead of trying to relabel them away.
+certifying impossibility. A006 repaired this partially by charging every
+unexplained point; A008 is sharper, charging only the logarithmic degrees of
+freedom that remain after all available certified affine relations.
 
 == Efficient sparse encodings cannot replace random injections (A005)
 
@@ -790,7 +877,9 @@ encoding or group queries, a $t$-wise or lazy-table simulation becomes
 plausible — a strictly narrower class that must state its query bound
 explicitly.
 
-== Structured-label density does not bound freshness (A007)
+#pagebreak(weak: true)
+
+== Density does not bound rank; relations can (A007–A008)
 
 The structured generic-group model gives algorithms free access to a partial
 label operation $star.op$ agreeing with the hidden group law, and charges
@@ -798,30 +887,34 @@ only generic group-oracle queries. #tag("CITED") For a prime-order-$r$ group
 whose constrained-label fraction is $delta$, its hard labeling distribution
 bounds $T$-query discrete-log advantage by
 $ delta(3T+2) + (3T+1)^2\/r + 1\/r $
-@cghw2026. Could density $delta$ substitute for A006's freshness budget?
+@cghw2026. Could density $delta$ alone bound the prefix affine trace?
 
 #proposition(name: "density is not a label count")[
   #tag("PROVED") The $delta T$ term bounds a *random-hybrid probability* —
   the chance a random challenge interaction touches the structured region —
-  whereas freshness counts distinct labels *adaptively selected* along an
-  actual execution. A publicly recognizable structured subset of size
-  $delta r >= q$ lets a reduction deliberately address $q$ distinct labels
-  even when $delta$ is negligible. The query parameter $T$ cannot substitute
-  either: $star.op$ evaluations and all other label computation are free in
-  the model's cost measure, so $T$ does not bound the labels enumerated,
-  parsed, or produced through $star.op$ and then used as group elements.
+  whereas the trace dimension concerns labels *adaptively selected* along an
+  actual execution and the rank of their available relations. A publicly
+  recognizable structured subset of size $delta r >= q$ lets a reduction
+  deliberately address $q$ distinct relation-independent labels even when
+  $delta$ is negligible. The query parameter $T$ cannot substitute either:
+  $star.op$ evaluations and all other label computation are free in the
+  model's cost measure, so $T$ does not bound the labels enumerated, parsed,
+  or produced through $star.op$ and then used as group elements.
 ]
 
 #tag("PROVED") Instantiating the model's hard labeling distribution instead
 repeats A004's quantifier error: the theorem is existential in a labeling
 distribution, and a reduction promised for one named labeling need not
-retain its guarantee there @cghw2026. #tag("PROVED") The valid conditional
-transfer is explicit and modest: if a separate premise bounds by $u$ the
-total distinct valid labels first-used through raw code and free
-$star.op$ evaluation, then A006 applies verbatim with $s = u$, and
-$n_1 + u < q - 1$ suffices for the source-valued separation. Density alone
-supplies no such $u$; a future extension must bound native-label *rank* or
-exploit the algebraic relations revealed by $star.op$ directly.
+retain its guarantee there @cghw2026.
+
+#tag("PROVED") The bounded prefix relation-rank theorem supplies the positive statement that
+A007 lacked. If each $star.op$ output comes with the verified affine exponent
+relation induced by its inputs, arbitrarily many such outputs add no
+dimension beyond the raw structured seeds. More generally, available
+factor-base exponent vectors bound the native contribution by the factor-base
+rank. Thus density and relation rank are distinct resources: density alone
+does not bound the trace, while explicit relations can bound it without any
+label-count bound.
 
 = Scope classification and scheme evidence
 
@@ -844,21 +937,23 @@ ruled out, by what, and what survives.
     [#tag("PROVED") UR-FBB standard-oracle reduction, universal over
      representations],
       [Implies GR-BB (Theorem 13, A003); ruled out at the same thresholds.],
-    [#tag("PROVED") One fixed concrete representation, at most $s_1$
-     unexplained source labels],
-      [Direct trace separation at $n_1 + s_1 < q - 1$ (Theorem 16, A006),
-       without random relabeling.],
+    [#tag("PROVED") One fixed concrete representation, prefix affine source
+     dimension at most $kappa$],
+      [Direct quotient-trace separation at $kappa < q - 1$ (A008), without
+       random relabeling. This includes
+       $n_1+s_1$ fresh-label and $n+k$ structured-seed bounds.],
     [#tag("PROVED") Representation class not closed under random sparse
-     relabeling, native-label rank crossing A006's threshold],
-      [A004 blocks relabeling and A006 no longer applies; existence or
-       impossibility open.],
+     relabeling; prefix affine rank reaches $q-1$ or relations are not
+     available and affine],
+      [A004 blocks relabeling and the relation-rank theorem no longer applies;
+       existence or impossibility remains open.],
     [#tag("CITED") Non-black-box use of the adversary's code],
       [Outside the fully-black-box taxonomy and outside every theorem here
        @rtv2004 @luzhandry2024.],
     table.hline(stroke: 0.7pt),
   ),
-  caption: [Final scope classification (NOTES §11). The strongest justified
-  deliverable is the scoped impossibility of rows 1–4.],
+  caption: [Final scope classification. The strongest justified deliverable
+  is the relation-aware scoped impossibility of rows 1–4.],
 ) <tab:scope>
 
 Scheme-level evidence reinforces the same picture from the outside:
@@ -908,61 +1003,74 @@ prime-order barrier.
   BBS-family results retain $q$-dependent premises in both directions.],
 ) <tab:schemes>
 
-#tag("EMPIRICAL", detail: "literature searches, 2026-07-09") Primary-title,
-author, and ePrint-oriented searches found no later primary paper giving
-either an unrestricted prime-order reduction of $q$-SDH to a fixed-size
-assumption or an impossibility theorem covering every
-representation-specific black-box reduction.
+#tag("EMPIRICAL", detail: "bounded primary-source search, 2026-07-25")
+Primary-title, author, proceedings, and ePrint-oriented searches found the
+Lu–Zhandry column-space root-list proof and the structured-GGM factor-base
+relation machinery, but no primary paper stating the prefix relation-rank
+meta-reduction proved in A008. This is evidence for a candidate
+contribution, not an unconditional priority claim. The same search found no
+unrestricted prime-order reduction of $q$-SDH to a fixed-size assumption or
+impossibility theorem covering every representation-specific black-box
+reduction.
 
 = Open problems
 
-The residual gap is logged as P2.2/Q003 and has exactly two branches.
+The residual gap is logged as P2.2/Q003 and now has three sharply separated
+branches.
 
-#tag("PROVED") *Branch 1 — linear native rank.* No result here rules out a
-representation-dependent reduction that injects native-label rank linear in
-$q$: by the corollary of §9, a surviving reduction must place at least
-$q - 1 - n_1$ unexplained labels in the $q$-SDH source in some execution, and
-nothing yet shows a concrete-operation class cannot do so. Closure requires
-either proving that every reduction in a precisely named class has
-source-label trace rank below $q - n_1 - 1$, or exhibiting a positive
-constant-size reduction whose native rank reaches the required dimension.
+#tag("PROVED") *Branch 1 — threshold-crossing affine rank.* No result here
+rules out a representation-dependent reduction with an actual adversary-call
+prefix satisfying $d(tau)>=q-1$. Closure requires either an upper bound on
+prefix rank for a precisely named representation class or a positive
+constant-size reduction that crosses the threshold. A large final label set
+is not enough: the independent dimension must be present at the call prefix.
 
-#tag("PROVED") *Branch 2 — code access.* A reduction that reads the code of
+#tag("PROVED") *Branch 2 — nonlinear or unavailable native structure.* A
+concrete encoding may expose useful relations that are nonlinear in source
+logarithms, or whose coefficients cannot be efficiently obtained and
+verified by group identities. Closure requires a bounded-degree extension of
+the trace, a representation-specific extraction theorem, or a construction
+that exploits this structure.
+
+#tag("PROVED") *Branch 3 — code access.* A reduction that reads the code of
 the $q$-SDH adversary is outside the fully-black-box taxonomy @rtv2004 and
 outside every theorem above. Closure requires an explicitly non-black-box
 construction or a meta-reduction whose scope includes code access.
 
 #tag("PROVED") *Do not repeat.* Random relabeling (A004), finite-seed
-substitution (A005), and density-to-count transfer (A007) each fail for the
+substitution (A005), and density-to-rank transfer (A007) each fail for the
 recorded, distinct reasons; the structural conclusion of the whole record is
 that the common obstruction is *dimensional* — a fixed-size prime-order
 challenge exposes a fixed-dimensional algebraic span, bilinearity raises the
 degree but leaves an $O(n^2)$ monomial space, and only composite-order
 hidden subgroups have so far manufactured the missing dimensions
 @chasemeiklejohn2014 @luzhandry2024. The relevant resource for any future
-attack on Branch 1 is the rank of native labels actually injected into the
-adversary transcript, not their density, their efficiency, or their number
-in expectation.
+attack on Branch 1 is the prefix dimension after quotienting by all available
+verified relations, not label density, efficiency, raw label count, or an
+expectation over executions.
 
 = Conclusion
 
 P2.2 asked for a reduction or a separation. The answer supported by the
-record is a *layered separation with an honest boundary*. The catalogue and
-audited implication graph fix the objects (§3–5). Cheon's attacks quantify
-the ladder's intrinsic leak (§6). The direct constant-size embedding dies at
-$x^2$ for dimensional reasons (§7). The Lu–Zhandry theorem turns that
-dimension count into an impossibility for all fully black-box
-generic-representation reductions, and every representation-uniform
-standard-oracle reduction is inside that class (§8). Our main theorem
-extends the separation to a named concrete representation whenever the
-reduction's unexplained native source labels are bounded, at the sharp
-source-valued threshold $n_1 + s_1 < q - 1$ and the safe bilinear overcount
-$binom(n+s+2, 2) + t < q$ (§9). Three natural extensions fail at identified
-points, and their post-mortems narrow the residue to exactly two branches:
-native-label rank linear in $q$, and non-black-box use of the adversary's
-code (§10–12). Within prime-order pairing groups, no route to basing
-$q$-SDH on a constant-size assumption survives except through one of those
-two doors — and no one has yet opened either.
+record is a *relation-aware layered separation*. The catalogue and audited
+implication graph fix the objects (§3–5); Cheon's attacks quantify the
+ladder's intrinsic leak (§6); and the direct SXDH embedding already dies at
+$x^2$ (§7). Lu–Zhandry turn the dimension barrier into a generic-
+representation impossibility, and representation-uniform standard-oracle
+reductions inherit it (§8). The bounded prefix relation-rank theorem then crosses the
+fixed-representation boundary: after quotienting all source labels by the
+verified affine relations available at an actual call prefix, fewer than
+$q-1$ degrees of freedom suffice for the same root-list meta-reduction.
+This strictly replaces raw label count by relation rank, covers unbounded
+affine derivation DAGs over a bounded seed set, and isolates the exact
+conditional bridge to factor-base structured representations (§9–10).
+
+The remaining doors are correspondingly narrower: reach rank $q-1$ at a
+call prefix, exploit native structure outside an efficiently certified affine
+trace, or use the adversary's code non-black-box. The result is not an
+unrestricted separation, but it identifies a new invariant, proves the
+strongest theorem supported by it, and leaves falsifiable targets rather than
+an undifferentiated representation gap.
 
 #v(1em)
 #line(length: 100%, stroke: 0.6pt + rgb("#d8d7cf"))
@@ -971,17 +1079,23 @@ two doors — and no one has yet opened either.
 #heading(numbering: none, level: 1)[Reproducibility]
 
 #text(size: 9.3pt)[
-P2.2 is a theory problem: it contains no computational code and no `data/`
-CSVs, and this paper reports none. The three figures are schematics generated
-by `papers/figures/P2.2/make.py` directly from the recorded content — the
-implication graph from the audited edge table (NOTES §2), the meta-reduction
-architecture from the proof of Theorem 16 (attempt A006), and the threshold
-regions from the stated inequalities $n_1 + s_1 < q - 1$ and
-$binom(n+s+2, 2) + t < q$; none depicts measured data. Primary proof bodies
-checked during the research include four implication reductions, the
-Lu–Zhandry lemmas and main theorems, the Reingold–Trevisan–Vadhan
-fully-black-box definition, Zhandry's labeling model, and the structured-GGM
-lower bound. Every mathematical claim above carries one of the epistemic tags
+Exact relation-rank bookkeeping is implemented in
+`problems/P2.2-q-type-assumptions/code/relation_rank.py`; the deterministic
+audit driver is `code/audit_relation_rank.py`, and six known-answer tests are
+under `code/tests/`. The reported full fixture uses $FF_101$, seed 2208,
+and 24 derived labels; its machine-readable certificate is
+`data/audit_relation_rank_p101_g24_s2208_20260725.json`. It validates the
+linear-algebra accounting, not the cryptographic hardness theorem.
+
+The three figures are schematics generated by
+`papers/figures/P2.2/make.py` — the implication graph from the audited edge
+table, the relation-rank quotient architecture from A008, and direct plots of
+$n+rho<q-1$ and $binom(kappa+2,2)+tau<q$; none depicts measured data.
+Primary proof bodies checked during the research include four implication
+reductions, Lu–Zhandry Lemmas 5.1 and 5.3 and Theorems 5.2 and 5.10, the
+Reingold–Trevisan–Vadhan fully-black-box definition, Zhandry's labeling
+model, and the structured-GGM definitions and factor-base relation
+algorithm. Every mathematical claim above carries one of the epistemic tags
 #tag("PROVED"), #tag("CITED"), #tag("HEURISTIC"),
 #tag("EMPIRICAL", detail: "scope stated") exactly as in the research log;
 untagged sentences are exposition, not claims.

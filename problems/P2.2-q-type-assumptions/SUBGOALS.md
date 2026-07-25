@@ -38,3 +38,18 @@
   $\delta$ does not automatically bound A006 freshness: the former controls a
   random-hybrid probability while the latter counts adaptively selected native
   labels.  A transfer needs an additional label budget or rank invariant.
+- [PROVED] **SG-13 (complete):** A008 defines the prefix affine trace
+  dimension $d(\tau)=m-\operatorname{rank}(A_\tau)$ from efficiently
+  available, group-verifiable source-log relations and proves the
+  fixed-representation separation whenever every adversary-call prefix has
+  $d(\tau)\le\kappa<q-1$.  Online Gaussian elimination, equality branches,
+  collisions, late relations, multiple calls, and rewinding are covered.
+- [PROVED] **SG-14 (complete):** Derived the affine derivation-DAG and
+  available factor-base corollaries: arbitrarily many certified derived labels
+  over $k$ native seeds add at most $k$ dimensions, while density alone remains
+  insufficient.  The safe target-valued bilinear lift is
+  $\binom{\kappa+2}{2}+\tau<q$.
+- [EMPIRICAL] **SG-15 (complete):** Exact $\mathbb F_{101}$ fixtures and six
+  unit tests validate the prefix-rank bookkeeping on raw labels, 24-label
+  derived chains, late relations, collisions, inconsistency rejection, and an
+  independent-label control.

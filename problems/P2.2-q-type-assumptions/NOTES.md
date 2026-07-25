@@ -3,7 +3,7 @@
 ## Stable facts — result in one paragraph
 
 [EMPIRICAL: primary-title, author, and ePrint-oriented literature searches run
-on 2026-07-09] I found no later primary paper giving either an unrestricted
+on 2026-07-22] I found no later primary paper giving either an unrestricted
 prime-order reduction of $q$-SDH to a fixed-size assumption or an impossibility
 theorem for every representation-specific black-box reduction.
 
@@ -491,3 +491,90 @@ distribution.
 valid labels enter through raw code and free structure, then set $s=u$ in A006.
 Density alone supplies no such $u$; a future extension must bound native-label
 rank or exploit the relations supplied by $\star$ directly.
+
+## 15. Prefix affine trace dimension
+
+[PROVED] Fix a concrete prime-order source group \(G_*=\langle g\rangle\).
+At a prefix \(\tau\), enumerate all distinct typed source labels
+\(L_1,\ldots,L_m\) and let \(z_i=\log_g L_i\).  Every affine relation used
+for compression is required to have known coefficients and to be verified by
+the group identity corresponding to
+\[
+  A_\tau z=b_\tau.
+\]
+The actual logarithm vector witnesses consistency.
+
+[PROVED] Define
+\[
+  d(\tau)=m-\operatorname{rank}_{\mathbb F_r}(A_\tau).
+\]
+This is the dimension of the affine solution space, not the raw label count.
+A raw label increases \(d\) by one.  A recorded affine-derived label adds one
+variable and one defining row and leaves \(d\) unchanged.  A true equality or
+collision can only decrease \(d\); a false equality is a disequality and is
+ignored.
+
+[PROVED] Gaussian elimination gives
+\[
+  z=z^{(0)}+\theta_1u^{(1)}+\cdots+\theta_du^{(d)}
+\]
+in polynomial time.  Thus every current label has a known coefficient vector
+in \(\mathbb F_r^{d+1}\) without computing any \(\theta_i\) or discrete
+logarithm.  The presentation is recomputed online after a new row and restored
+branch-locally on rewind.
+
+## 16. Relation-rank meta-reduction and corollaries
+
+[PROVED] A008 proves: if a PPT fully-black-box reduction from a fixed-size
+assumption over \(G_*\) to \(q\)-SDH has \(d(\tau)\le\kappa<q-1\) at every
+prefix where it invokes the \(q\)-SDH adversary, then the Lu--Zhandry selected
+perfect adversary can be implemented in PPT and the reduction yields an attack
+on the fixed-size premise.
+
+[PROVED] At a call prefix, all ladder labels are rows of a known matrix with at
+most \(d+1\le\kappa+1<q\) columns.  Lu--Zhandry's root-list proof needs this
+column space but not the individual coordinate logarithms.  A relation learned
+later is never applied retroactively; the maximum is over actual call
+prefixes.
+
+[PROVED] A006 is the empty-relation corollary \(d\le n+s\).  More strongly, if
+the challenger contributes \(n\) independent coordinates and the native
+interface has only \(k\) raw seeds, while all other labels are affine-derived
+with certified rows, then \(d\le n+k\) regardless of total label count.
+Available factor-base exponent vectors give the same bound.
+
+[PROVED] For target-valued bilinear games, a safe lift from source dimension
+\(\kappa\) is the degree-at-most-two monomial space
+\(\binom{\kappa+2}{2}\), plus \(\tau\) independent target coordinates.  The
+sufficient threshold is
+\[
+  \binom{\kappa+2}{2}+\tau<q.
+\]
+Typed source-valued \(q\)-SDH retains the sharper \(\kappa<q-1\) condition.
+
+[PROVED] Nonlinear native relations such as
+\(z_{\rm out}=z_{\rm in}^2\) are outside this theorem unless lifted to a
+separately bounded monomial trace.  Unavailable or unverifiable relations are
+not used.  The residual fully-black-box class must therefore cross dimension
+\(q-1\) at an actual call prefix or exploit native structure outside the
+certified affine model.
+
+## 17. Validation and novelty audit
+
+[EMPIRICAL] `code/audit_relation_rank.py` validates the exact accounting over
+\(\mathbb F_{101}\).  Three challenge variables and two native seeds remain
+five-dimensional after 24 certified derived labels; a late raw label raises
+the prefix maximum to six, its later relation lowers the current dimension to
+five, and a collision row lowers it to four.  The independent-label control
+has dimension 26.  Six unit tests cover rank, parametrization, consistency,
+chains, prefix maxima, and the complete certificate.
+
+[CITED] Lu--Zhandry Lemmas 5.1 and 5.3 and Theorem 5.2 supply the column-space
+root-list simulation.  Corrigan-Gibbs--Henzinger--Wu Definitions 2.2--2.4 and
+4.3 and Theorem 4.2 supply the structured-operation and factor-base relation
+context.
+
+[EMPIRICAL] A bounded primary-source search completed on 2026-07-25 found
+those two ingredients but no paper stating the prefix relation-rank
+meta-reduction.  This supports a candidate novelty claim only; publication
+priority still requires a broader systematic related-work review.

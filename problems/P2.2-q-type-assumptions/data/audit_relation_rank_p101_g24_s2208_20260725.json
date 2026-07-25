@@ -1,0 +1,18 @@
+{
+  "challenge_labels": 3,
+  "dimension_after_collision_relation": 4,
+  "dimension_after_late_relation": 5,
+  "dimension_after_relation_generated_labels": 5,
+  "dimension_before_late_relation": 6,
+  "final_affine_dimension": 4,
+  "final_relation_count": 26,
+  "final_variable_count": 30,
+  "generated_labels": 24,
+  "independent_control_dimension": 26,
+  "initial_dimension": 5,
+  "maximum_prefix_dimension": 6,
+  "native_seed_labels": 2,
+  "particular_solution_satisfies_relations": true,
+  "prime": 101,
+  "seed": 2208
+}

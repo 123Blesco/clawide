@@ -42,8 +42,14 @@ that no generic reduction from $q$-SDH to a true fixed-size assumption exists.
 
 ## Audit note
 
-[PROVED] The GR-BB definition in Section 3.2, Definitions 4.1 and 4.2, the proofs of Theorems 5.2 and 5.10,
-and the $q$-SDH instantiation in Claim 6.2 were checked in the primary text.
+[PROVED] The GR-BB definition in Section 3.2, Definitions 4.1 and 4.2,
+Lemma 5.1, Lemma 5.3, the proofs of Theorems 5.2 and 5.10, and the $q$-SDH
+instantiation in Claim 6.2 were checked in the primary text.
+
+[PROVED] A008 uses the fact visible in the proof of Theorem 5.2 that the
+root-list construction depends on the column-space dimension of the query
+matrix.  It replaces one formal coordinate per native label by an online
+affine parametrization after quotienting verified source-log relations.
 
 [CITED] The paper does not claim an impossibility for representation-dependent
 or non-black-box-in-the-adversary standard-model reductions.  [§§1.3–1.4]

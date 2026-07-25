@@ -1,9 +1,9 @@
-"""Figures for the P2.2 paper (q-type assumptions: catalogue and separations).
+"""Figures for the P2.2 paper (q-type assumptions and relation-rank separation).
 
 All three figures are honest schematics reconstructed from the recorded
-research content (NOTES.md sections 1-2 and 13, attempts A002/A006/A007).
-P2.2 has no data/ CSVs and no empirical measurements; nothing drawn here is
-presented as measured data.
+research content (NOTES.md and attempts A002/A008). The relation-rank audit
+has a separate JSON certificate; nothing drawn here is presented as measured
+data.
 """
 import os, sys
 import numpy as np
@@ -123,7 +123,7 @@ def fig_implication_graph():
 
 
 def fig_metareduction():
-    """A006: architecture of the bounded-fresh-label meta-reduction."""
+    """A008: architecture of the prefix relation-rank meta-reduction."""
     fig, ax = plt.subplots(figsize=(7.5, 4.7))
     ax.set_xlim(0, 12)
     ax.set_ylim(0, 7.8)
@@ -131,44 +131,46 @@ def fig_metareduction():
 
     _node(ax, 2.65, 6.9, "fixed-size challenger $F^{G_*}$\nat most $n$ "
           "source-group labels", w=4.5, h=1.0, ec=F.PALETTE[0], fs=9.3)
-    _node(ax, 9.25, 6.9, "native representation code\nvalidate / decompress / "
-          "hash-to-group\nat most $s$ fresh source labels", w=4.7, h=1.25,
+    _node(ax, 9.25, 6.9, "native representation code\nraw seeds $+$ derived "
+          "labels\nverified affine relations", w=4.7, h=1.25,
           ec=F.PALETTE[1], fs=9.0)
-    _node(ax, 5.95, 4.95, "reduction $R$ — PPT, fully black-box, $s$-fresh",
+    _node(ax, 5.95, 4.95, "reduction $R$ — PPT and fully black-box",
           w=5.9, h=0.85, ec=F.PALETTE[6], fs=9.5, lw=1.7)
-    _node(ax, 2.65, 3.0, "dictionary $D$: every typed source label\n"
-          "$\\mapsto$ vector in $\\mathbb{Z}_r^{\\,n+s+1}$\n"
-          "basis: $n$ challenger $+$ $s$ fresh $+$ generator",
+    _node(ax, 2.65, 3.0, "online quotient trace\n"
+          "$A_\\tau z=b_\\tau$,  $d(\\tau)=m-\\mathrm{rank}(A_\\tau)$\n"
+          "$z=z^{(0)}+\\sum_{i=1}^{d(\\tau)}\\theta_i u^{(i)}$",
           w=4.7, h=1.35, ec=F.PALETTE[2], fs=8.8)
     _node(ax, 9.25, 3.0, "simulated perfect $q$-SDH adversary\n"
-          "root list from $M$ (Lu–Zhandry Lem. 5.1)\n"
+          "root list from $M$ with $d(\\tau)+1$ columns\n"
           "check candidates, return $(c,\\,U^{1/(x+c)})$",
           w=4.7, h=1.35, ec=F.PALETTE[3], fs=8.8)
-    _node(ax, 5.95, 0.85, "PPT attack on $F^{G_*}$ whenever $n+s<q-1$ — "
+    _node(ax, 5.95, 0.85, "PPT attack on $F^{G_*}$ whenever "
+          "$\\max_\\tau d(\\tau)<q-1$ — "
           "no additional success loss", w=7.6, h=0.8, ec=F.PALETTE[7], fs=9.3)
 
     _edge(ax, (2.65, 6.35), (4.35, 5.42))
     _elabel(ax, 2.9, 5.72, "challenge labels")
     _edge(ax, (9.25, 6.22), (7.55, 5.42))
-    _elabel(ax, 9.05, 5.72, "fresh labels (budget $s$)")
+    _elabel(ax, 9.05, 5.72, "labels $+$ certified rows")
     _edge(ax, (4.35, 4.48), (2.9, 3.72))
-    _elabel(ax, 2.9, 4.28, "trace every typed label")
+    _elabel(ax, 2.9, 4.28, "trace every prefix")
     _edge(ax, (7.55, 4.48), (9.0, 3.72), double=True)
     _elabel(ax, 9.15, 4.28, "$q$-SDH oracle calls / answers")
     _edge(ax, (5.95, 4.48), (5.95, 1.3))
     _edge(ax, (5.05, 3.0), (6.85, 3.0), color=F.PALETTE[2])
-    _elabel(ax, 5.95, 3.0, "ladder rows form $M$\n($\\leq n+s+1$ columns)",
+    _elabel(ax, 5.95, 3.0, "ladder rows form $M$\n"
+            "($\\leq d(\\tau)+1$ columns)",
             fs=8.2)
-    ax.set_title("A006 meta-reduction: one coordinate per native fresh label "
-                 "restores the trace invariant", fontsize=10.5)
+    ax.set_title("A008 meta-reduction: quotient by verified affine relations "
+                 "at each call prefix", fontsize=10.5)
     F.finish(fig, os.path.join(OUT, "metareduction.svg"))
 
 
 def fig_freshness():
-    """A006 thresholds: the separation region and minimal ladder lengths."""
+    """A008 thresholds: relation rank and minimal ladder lengths."""
     fig, (axa, axb) = plt.subplots(1, 2, figsize=(7.7, 3.25))
 
-    # Panel A: region n1 + s1 < q - 1 for concrete q.
+    # Panel A: region n + rho < q - 1 for concrete q.
     n = np.linspace(0, 70, 300)
     qs = [64, 32, 16, 8]
     fills = [F.SEQ[0], F.SEQ[1], F.SEQ[2], F.SEQ[3]]
@@ -190,21 +192,21 @@ def fig_freshness():
              fontsize=8.6, color=F.MUTED)
     axa.set_xlim(0, 70)
     axa.set_ylim(0, 70)
-    axa.set_xlabel("challenge labels reaching the source, $n_1$")
-    axa.set_ylabel("fresh native source labels, $s_1$")
-    axa.set_title("Source-valued region $n_1+s_1<q-1$", fontsize=10.5)
+    axa.set_xlabel("challenge contribution, $n$")
+    axa.set_ylabel("native relation-independent dimension, $\\rho$")
+    axa.set_title("Source-valued region $n+\\rho<q-1$", fontsize=10.5)
 
     # Panel B: minimal ladder length q for the separation to bite.
     k = np.arange(0, 31)
-    lin = k + 2                      # smallest q with n1+s1 < q-1
-    quad = (k + 2) * (k + 1) // 2 + 1  # smallest q with C(n+s+2,2) < q, t=0
+    lin = k + 2                      # smallest q with kappa < q-1
+    quad = (k + 2) * (k + 1) // 2 + 1  # smallest q with C(kappa+2,2) < q
     axb.plot(k, lin, color=F.PALETTE[0], lw=2.0,
-             label="source-valued $q$-SDH: $q_{\\min}=n_1{+}s_1{+}2$")
+             label="source-valued $q$-SDH: $q_{\\min}=\\kappa{+}2$")
     axb.plot(k, quad, color=F.PALETTE[1], lw=2.0,
-             label="bilinear overcount, $t{=}0$:\n"
-                   "$q_{\\min}=(n{+}s{+}2)(n{+}s{+}1)/2+1$")
+             label="bilinear overcount, $\\tau{=}0$:\n"
+                   "$q_{\\min}=(\\kappa{+}2)(\\kappa{+}1)/2+1$")
     axb.set_yscale("log")
-    axb.set_xlabel("$n+s$ (challenge $+$ fresh labels)")
+    axb.set_xlabel("source affine dimension $\\kappa$")
     axb.set_ylabel("minimal ladder length $q$")
     axb.set_title("Ladder length needed for separation", fontsize=10.5)
     axb.legend(fontsize=7.8, loc="upper left")

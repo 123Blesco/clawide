@@ -21,9 +21,19 @@ one structured labeling and randomly completes the remaining labels.  Thus its
 hardness statement is existential in a labeling distribution rather than
 pointwise over every concrete representation.
 
+[CITED] Definition 4.3 assigns exponent vectors relative to a factor base, and
+the index-calculus algorithm in Theorem 4.2 collects and solves linear
+relations among those vectors.
+
 ## Relevance to P2.2
 
 [PROVED] A007 checks that the theorem's density term is probabilistic and does
 not bound how many publicly recognizable labels an adaptive reduction may use.
 It therefore cannot be substituted directly for A006's execution-wise
 freshness budget.
+
+[PROVED] A008 gives the positive conditional bridge: when the structured
+derivation rows or factor-base exponent vectors are efficiently available and
+group-verifiable for the labels in the reduction transcript, their row rank
+bounds the native contribution to the prefix affine trace dimension.  This
+uses the relation presentation, not density alone.
