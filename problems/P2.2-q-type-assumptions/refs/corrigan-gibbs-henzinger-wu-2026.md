@@ -21,9 +21,10 @@ one structured labeling and randomly completes the remaining labels.  Thus its
 hardness statement is existential in a labeling distribution rather than
 pointwise over every concrete representation.
 
-[CITED] Definition 4.3 assigns exponent vectors relative to a factor base, and
-the index-calculus algorithm in Theorem 4.2 collects and solves linear
-relations among those vectors.
+[CITED] Definition 4.3 assigns exponent vectors relative to a factor base only
+to labels for which the supplied procedure successfully finds a factorization.
+The index-calculus algorithm in Theorem 4.2 includes the separate factoring
+procedure and its cost before collecting and solving linear relations.
 
 ## Relevance to P2.2
 
@@ -32,8 +33,10 @@ not bound how many publicly recognizable labels an adaptive reduction may use.
 It therefore cannot be substituted directly for A006's execution-wise
 freshness budget.
 
-[PROVED] A008 gives the positive conditional bridge: when the structured
-derivation rows or factor-base exponent vectors are efficiently available and
-group-verifiable for the labels in the reduction transcript, their row rank
-bounds the native contribution to the prefix affine trace dimension.  This
-uses the relation presentation, not density alone.
+[PROVED] A009 gives the positive conditional bridge: when every call-relevant
+structured label has an exposed star derivation or a successful factor-base
+factorization before the solver call, and the resulting relation is included
+in the group-verifiable CAT certificate, its row rank bounds the native
+contribution to the call-local affine dimension.  The structured-GGM model
+does not promise successful factorization for every label, so the paper makes
+no unconditional transfer from density or factor-base size.

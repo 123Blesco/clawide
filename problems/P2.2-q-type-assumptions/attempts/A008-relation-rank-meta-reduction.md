@@ -1,8 +1,18 @@
 ---
 attempt: A008
-status: completed
+status: superseded
 ---
 # A008 - Relation-rank meta-reduction
+
+## Self-audit correction
+
+[PROVED] The affine parametrization and prefix-rank bookkeeping below are
+valid, but the theorem statement leaves implicit how a meta-reduction over one
+fixed representation obtains the native-label relation system. A009
+supersedes the result with the explicit CAT-FBB monitor interface, a direct
+left-kernel \(q\)-SDH simulator, the expected-PPT/strict-PPT distinction, and
+corrected AGM and structured-label scope. Do not cite A008 as the final
+separation theorem.
 
 ## Idea
 

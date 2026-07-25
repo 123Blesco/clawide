@@ -1,7 +1,7 @@
 """
 audit_relation_rank.py - Exact certificates for the P2.2 relation-rank model.
 
-Sub-goal: P2.2 / SG-13
+Sub-goal: P2.2 / SG-15 and SG-17
 Inputs:   --prime <prime> --generated <int> --seed <int>
 Outputs:  data/audit_relation_rank_<params>_<date>.json
 Runtime:  under one second for the default and smoke fixtures
@@ -16,7 +16,11 @@ import random
 from datetime import date
 from pathlib import Path
 
-from relation_rank import AffineRelationTrace
+from relation_rank import (
+    AffineRelationTrace,
+    moment_curve_annihilator,
+    moment_curve_candidates_bruteforce,
+)
 
 
 def run_audit(prime: int, generated: int, seed: int) -> dict[str, object]:
@@ -62,6 +66,21 @@ def run_audit(prime: int, generated: int, seed: int) -> dict[str, object]:
         independent.add_raw_label(f"independent_{index}")
 
     particular, basis = trace.parametrization()
+
+    hidden_exponent = 17 % prime
+    ladder_scale = 9 % prime
+    ladder_degree = 7
+    power_column = [
+        ladder_scale * pow(hidden_exponent, degree, prime) % prime
+        for degree in range(ladder_degree + 1)
+    ]
+    power_matrix = [
+        [value, rng.randrange(prime), rng.randrange(prime)]
+        for value in power_column
+    ]
+    annihilator = moment_curve_annihilator(power_matrix, prime)
+    root_candidates = moment_curve_candidates_bruteforce(power_matrix, prime)
+
     certificate = {
         "prime": prime,
         "seed": seed,
@@ -79,6 +98,21 @@ def run_audit(prime: int, generated: int, seed: int) -> dict[str, object]:
         "final_affine_dimension": len(basis),
         "independent_control_dimension": independent.dimension(),
         "particular_solution_satisfies_relations": trace.evaluate_relations(particular),
+        "power_ladder_degree": ladder_degree,
+        "power_ladder_rows": ladder_degree + 1,
+        "power_ladder_columns": len(power_matrix[0]),
+        "annihilator_is_nonzero": any(annihilator),
+        "annihilator_kills_matrix": all(
+            sum(
+                annihilator[row] * power_matrix[row][column]
+                for row in range(ladder_degree + 1)
+            )
+            % prime
+            == 0
+            for column in range(len(power_matrix[0]))
+        ),
+        "hidden_exponent_in_root_list": hidden_exponent in root_candidates,
+        "root_list_size": len(root_candidates),
     }
     expected = {
         "initial_dimension": 5,
@@ -89,6 +123,9 @@ def run_audit(prime: int, generated: int, seed: int) -> dict[str, object]:
         "final_affine_dimension": 4,
         "independent_control_dimension": generated + 2,
         "particular_solution_satisfies_relations": True,
+        "annihilator_is_nonzero": True,
+        "annihilator_kills_matrix": True,
+        "hidden_exponent_in_root_list": True,
     }
     for key, value in expected.items():
         if certificate[key] != value:
@@ -96,6 +133,8 @@ def run_audit(prime: int, generated: int, seed: int) -> dict[str, object]:
                 f"relation-rank certificate mismatch for {key}: "
                 f"{certificate[key]} != {value}"
             )
+    if certificate["root_list_size"] > ladder_degree:
+        raise AssertionError("power-ladder root list exceeds polynomial degree")
     return certificate
 
 
