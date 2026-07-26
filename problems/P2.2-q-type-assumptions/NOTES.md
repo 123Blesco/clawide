@@ -523,25 +523,28 @@ in \(\mathbb F_r^{d+1}\) without computing any \(\theta_i\) or discrete
 logarithm.  The presentation is recomputed online after a new row and restored
 branch-locally on rewind.
 
-## 16. Relation-rank meta-reduction and corollaries
+## 16. Relation-rank proof sketch and corollaries (superseded by A009)
 
-[PROVED] A008 proves: if a PPT fully-black-box reduction from a fixed-size
-assumption over \(G_*\) to \(q\)-SDH has \(d(\tau)\le\kappa<q-1\) at every
-prefix where it invokes the \(q\)-SDH adversary, then the Lu--Zhandry selected
-perfect adversary can be implemented in PPT and the reduction yields an attack
-on the fixed-size premise.
+[PROVED] A008 established the affine linear-algebra core but did not formalize
+how a fixed-representation meta-reduction obtains the native-label relations.
+A009 supersedes its theorem statement with an explicit CAT-FBB pair \((R,T)\)
+and a verified-quotient specialization of Lu--Zhandry's prior \(q\)-SDH
+root-list simulation.
 
-[PROVED] At a call prefix, all ladder labels are rows of a known matrix with at
-most \(d+1\le\kappa+1<q\) columns.  Lu--Zhandry's root-list proof needs this
+[PROVED] At a call prefix, all ladder labels are rows of a known matrix with
+\(q+1\) rows and at most \(d+1\le\kappa+1<q+1\) columns. Lu--Zhandry's
+root-list proof needs this
 column space but not the individual coordinate logarithms.  A relation learned
 later is never applied retroactively; the maximum is over actual call
 prefixes.
 
-[PROVED] A006 is the empty-relation corollary \(d\le n+s\).  More strongly, if
+[PROVED] Under the A009 interface, A006 is the empty-relation corollary
+\(d\le n+s\).  More strongly, if
 the challenger contributes \(n\) independent coordinates and the native
 interface has only \(k\) raw seeds, while all other labels are affine-derived
 with certified rows, then \(d\le n+k\) regardless of total label count.
-Available factor-base exponent vectors give the same bound.
+Successfully exposed and verified factor-base exponent vectors give the same
+conditional bound.
 
 [PROVED] For target-valued bilinear games, a safe lift from source dimension
 \(\kappa\) is the degree-at-most-two monomial space
@@ -550,14 +553,16 @@ sufficient threshold is
 \[
   \binom{\kappa+2}{2}+\tau<q.
 \]
-Typed source-valued \(q\)-SDH retains the sharper \(\kappa<q-1\) condition.
+The specialized source-valued \(q\)-SDH count is \(\kappa<q\) because it
+includes the base row \(H\). This same base-inclusive count already appears in
+Lu--Zhandry Section 1.1; it is not a new strengthening attributable to A009.
 
 [PROVED] Nonlinear native relations such as
 \(z_{\rm out}=z_{\rm in}^2\) are outside this theorem unless lifted to a
 separately bounded monomial trace.  Unavailable or unverifiable relations are
-not used.  The residual fully-black-box class must therefore cross dimension
-\(q-1\) at an actual call prefix or exploit native structure outside the
-certified affine model.
+not used.  The residual CAT-FBB class must therefore reach dimension \(q\) at
+an actual call prefix or exploit native structure outside the certified
+affine model.
 
 ## 17. Validation and novelty audit
 
@@ -566,15 +571,188 @@ certified affine model.
 five-dimensional after 24 certified derived labels; a late raw label raises
 the prefix maximum to six, its later relation lowers the current dimension to
 five, and a collision row lowers it to four.  The independent-label control
-has dimension 26.  Six unit tests cover rank, parametrization, consistency,
-chains, prefix maxima, and the complete certificate.
+has dimension 26. Thirteen unit tests additionally cover composite-modulus
+rejection and exhaustively compare the CAT and perfect solvers for every query
+over \(\mathbb F_r\), \(r\in\{2,3,5,7\}\), for \(q\in\{1,2,3\}\), including
+malformed queries, arbitrary bases, repeated calls, and alternative
+certificates.
 
-[CITED] Lu--Zhandry Lemmas 5.1 and 5.3 and Theorem 5.2 supply the column-space
-root-list simulation.  Corrigan-Gibbs--Henzinger--Wu Definitions 2.2--2.4 and
-4.3 and Theorem 4.2 supply the structured-operation and factor-base relation
-context.
+[CITED] Lu--Zhandry Section 1.1 already gives the specialized base-row,
+root-list, and real-group-check simulation. Lemma 5.1 gives the
+curve/subspace bound, Lemma 5.3 bounds the list, Lemma 5.4 proves efficiency,
+and Lemma 5.5 together with Experiments 0/1, Lemmas 5.6--5.8, and Claim 5.9
+establishes the transcript/probability relation. AGM, RO-AGM, and AGMOS are
+the closest certificate-aware comparison models. Corrigan-Gibbs--Henzinger--Wu
+Definitions 2.2--2.4 and 4.3 and Theorem 4.2 supply the structured-operation
+and successful-factorization context.
 
-[EMPIRICAL] A bounded primary-source search completed on 2026-07-25 found
-those two ingredients but no paper stating the prefix relation-rank
-meta-reduction.  This supports a candidate novelty claim only; publication
-priority still requires a broader systematic related-work review.
+[EMPIRICAL] The primary-source search completed on 2026-07-26 establishes that
+the base-row/root-list/check mechanism belongs to Lu--Zhandry. The only
+potentially separate contribution is the verified call-local affine quotient
+for native fixed-representation operations. Failure to find the exact CAT
+syntax does not establish novelty or priority; publication requires a precise
+separation from AGM, RO-AGM, AGMOS, and annotated/knowledge assumptions.
+
+## 18. CAT-FBB interface and q-SDH specialization
+
+[PROVED] A CAT-FBB reduction is a pair \((R,T)\) over one named
+representation. \(R\) is strict PPT, and the qualitative definition requires
+its black-box implication for every solver, including inefficient ones. A
+quantitative subtype fixes a polynomial \(p\) and negligible \(\nu\) such that
+\(\operatorname{Adv}_F(R^S)\ge
+\operatorname{Succ}_{q\text{-SDH}}(S)/p-\nu\).
+Immediately before every solver call, the PPT monitor \(T\) supplies a
+polynomial-size typed label list, a total index map for
+\(H,X_1,\ldots,X_q\), concrete equality checks for those query elements, and
+coefficients \(A_\tau,b_\tau\). Every row is checked through a real-group
+identity before use. The joint-execution definition includes challenger and
+oracle messages, random coins, copies, rewinds, monitor state, and alternative
+valid certificates. No completeness of affine relations is assumed; omitted
+relations only increase \(d\).
+
+[PROVED] After affine parametrization, the coefficient rows of
+\(H,X_1,\ldots,X_q\) form
+\(\widetilde M\in\mathbb F_r^{(q+1)\times(d+1)}\). When \(d<q\), compute
+\(0\ne\lambda\in\ker(\widetilde M^\mathsf T)\) and
+\[
+  f_\lambda(Z)=\sum_{j=0}^q\lambda_jZ^j.
+\]
+The polynomial is nonzero.  For a valid query \(X_j=H^{x^j}\) with
+\(H\ne1\), its actual parameter evaluation gives
+\(\widetilde M\eta^\mathsf T=w(1,x,\ldots,x^q)^\mathsf T\), hence
+\(f_\lambda(x)=0\).  At most \(q\) field roots are possible, and the real
+group checks \(X_j=H^{a^j}\) select at most one candidate.
+
+[PROVED] Choosing \(c=0\) for \(x\ne0\) and \(c=1\) for \(x=0\) defines a
+single deterministic stateless perfect \(q\)-SDH solver \(S_\star\).
+Las Vegas finite-field factorization implements it exactly in expected
+polynomial time under a known expected runtime bound. Markov-bounded,
+independently repeated trials with complete factorization verification give a
+strict-PPT simulator whose joint output distribution is at negligible
+statistical distance across the polynomial solver-call bound.
+
+[PROVED] Therefore a CAT-FBB pair with
+\(\max_\tau d(\tau)\le\kappa<q\) contradicts the corresponding expected-PPT
+single-stage hardness assumption. For the quantitative subtype, the attack
+has advantage at least \(1/p-\nu\); the strict-PPT compiler changes the joint
+output distribution by only a negligible statistical distance. This theorem
+does not cover arbitrary native code without a monitor.
+
+[PROVED] A natural monitored operation class can expose either a raw seed or a
+verified affine equation \(Y=g^c\prod_i L_i^{a_i}\) for each native output.
+This covers branch-resolved serialization/decompression, normalization,
+fixed tables, multiscalar multiplication, and known-eigenvalue subgroup
+endomorphisms. It is a usability example, not a novelty or completeness claim.
+
+## 19. Structured and bilinear scope after repair
+
+[CITED] Structured-GGM exponent vectors are available only for labels that
+the supplied procedure successfully factors over its factor base.  CAT
+therefore gives a conditional transfer for call-relevant labels whose star
+derivations or successful factorizations are actually exposed before the
+call.  Density alone is not a certificate.
+
+[PROVED] If all source logs are affine in \(\kappa\) parameters, pairing
+outputs lie in a degree-at-most-two monomial space of dimension
+\(\binom{\kappa+2}{2}\), plus any raw target coordinates.  This is only a
+typed trace lemma.  A target-valued separation additionally needs the
+specific game's recovery algorithm and interface; it is not asserted as a
+general bilinear theorem.
+
+## 20. Direct RO-AGM/AGMOS theorem
+
+[PROVED] A010 removes the need to argue that CAT is a distinct model. At a
+solver-call prefix, normalize the algebraic explanations of
+\(H,X_1,\ldots,X_q\) to the canonical generator, at most \(n\) non-base
+fixed-game elements, and the earlier group-valued RO or AGMOS answers. A
+previous perfect-solver reply \(Y=H^{1/(x+c)}\) is not a permanent independent
+coordinate: after recovering \(x\), the simulator substitutes the known scalar
+multiple \((x+c)^{-1}h\) of the explanation row \(h\) for \(H\).
+
+[PROVED] Write the normalized matrix as
+\(C=[C_I\mid C_Q]\) and let
+\(\sigma=\operatorname{rank}C_Q\). Then
+\[
+  \operatorname{rank}C\le n+1+\sigma.
+\]
+If \(\sigma<q-n\), the \((q+1)\)-row query matrix has a nonzero left kernel,
+so the Lu--Zhandry root-list/check simulator answers the deterministic perfect
+solver exactly. This holds for adaptive, correlated, or redundant oracle
+answers and needs no FPR, TOFR, or entropy premise.
+
+[PROVED] Consequently, a fully-black-box RO-AGM/AGMOS reduction basing
+$q$-SDH on a hard fixed game must with nonnegligible probability reach one call with
+\(\sigma\ge q-n\). Quantitatively, if \(\delta\) is that event probability and
+\(\mu\) bounds expected-PPT attacks on the fixed game, then
+\[
+  \delta\ge 1/p-\nu-\epsilon_{\rm ext}-\mu,
+\]
+with an additional negligible compiler term under strict-PPT hardness.
+
+## 21. Sharpness, evidence, and novelty boundary
+
+[PROVED] Splitting \(I_{q+1}\) into \(n+1\) initial columns and \(q-n\) oracle
+columns gives full row rank and zero left kernel. Hence \(q-n\) is the exact
+threshold for any coefficient-only argument. This witness is not a positive
+reduction: it need not arise from an admissible or useful oracle distribution,
+and high rank is necessary rather than sufficient.
+
+[EMPIRICAL: CPython 3.13.4, Windows 11, 2026-07-26] All 70 shared tests and all
+23 P2.2 tests pass. The A010 tests enumerate 36,928 binary matrices with
+redundant sampling columns at \(q\le2\), verify the exact identity boundary,
+substitute previous solver answers, reject malformed calls, and exhaustively
+match the simulated and perfect solver over
+\(r\in\{2,3,5,7\}\), \(q\in\{1,2,3\}\).
+
+[CITED] Lu--Zhandry own the root-list mechanism and ordinary AGM scope.
+Lipmaa--Parisella--Siim define AGMOS explanations over prior oblivious samples;
+Fuchsbauer--Kiltz--Loss give the AGM/group-valued-RO setting; and
+Faonio--Fiore--Russo show that AGMOS-style oracle explanations and \(q\)-SDH
+co-occur in a positive KZG analysis. [EMPIRICAL] The bounded primary-source
+search found no identical call-local \(q-n\) rank lower bound. This supports a
+candidate contribution but does not establish priority.
+
+## 22. Rank-or-rarity beyond the A010 threshold
+
+[PROVED] A011 handles the first high-rank subcase without inventing another
+certificate model. The valid nonidentity-base ladder logs form
+\[
+  \mathcal M_q
+  =\{w(1,x,\ldots,x^q):w\ne0,\ x\in\mathbb F_r\},
+  \qquad |\mathcal M_q|=r(r-1).
+\]
+If \(Q\) is uniform, \(D\) and \(u\) are independent of \(Q\), and
+\(\sigma=\operatorname{rank}D\), then \(u+DQ\) is uniform on an affine space
+of \(r^\sigma\) points. Hence
+\[
+  \Pr[u+DQ\in\mathcal M_q]
+  \le\min\{1,r(r-1)/r^\sigma\}.
+\]
+
+[PROVED] Combining this with A010, a full-rank call has
+\(\sigma\ge q-n\) and validity at most
+\((r-1)/r^{q-n-1}\), below \(1/r\) when \(q\ge n+3\). The global cardinality
+bound is attained by the full ambient space. A rank-one moment line is valid
+with probability \((r-1)/r\), showing why low rank is handled by simulation
+rather than rarity.
+
+[CITED] AGMOS TOFR controls relations in \(1,q_1,q_2,q_1\otimes q_2\), while
+FPR controls polynomials vanishing at fixed input trapdoors. [PROVED] Neither
+automatically gives the adaptive extension needed here: the power ladder
+imposes same-source quadratic and higher-degree relations, and after a valid
+low-rank call the substituted coefficient \((x+c)^{-1}\) can depend on prior
+sample logs. Solver-feedback-stable incidence, not sample count, is the precise
+remaining obstruction.
+
+[EMPIRICAL] Three A011 tests check the full-space equality case, the rank-one
+moment line, and all 20,195 three-row/two-sample affine images over
+\(\mathbb F_2\) and \(\mathbb F_3\).
+
+## 23. Final paper integration
+
+[PROVED] The paper now presents A010/A011 as the main established-model
+contribution, treats CAT-FBB as complementary, and marks adaptive solver
+feedback as the remaining conjectural boundary rather than a proved class.
+[EMPIRICAL] The compiled artifact has 27 pages. Every page was rendered, the
+new theorem and conclusion pages were inspected at original resolution, and
+text extraction found no unresolved reference, placeholder, or draft marker.

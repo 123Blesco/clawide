@@ -326,3 +326,170 @@ and run a broader systematic priority search.
   resolution. The only compiler output is a pre-existing shared-template
   paragraph-spacing deprecation warning.
 - [x] [PROVED] `HANDOFF.md` is 75 lines, below the 120-line cap.
+
+## Session 5 -- 2026-07-26
+
+**Goal:** Repair every major-revision issue found by the adversarial
+self-audit: formalize the certificate-bearing fixed-representation reduction
+class, replace the imported proof sketch by a direct \(q\)-SDH simulator,
+separate the result from Lu--Zhandry's AGM coverage, and narrow the structured
+and bilinear claims to their proved interfaces.
+
+**Prediction (written before the repair proof):** [CONJECTURE] The affine-rank
+core survives if the reduction is formalized as a pair \((R,T)\), where the
+PPT trace monitor \(T\) supplies a verified call-local affine presentation
+before every solver invocation.  For a query
+\((H,X_1,\ldots,X_q)\), a nonzero left-kernel vector of the
+\(q\times(d+1)\) coefficient matrix should give a degree-at-most-\(q\)
+polynomial whose roots contain every valid hidden exponent.  Candidate
+verification in the real group should then implement a deterministic perfect
+\(q\)-SDH solver exactly whenever \(d+1<q\).
+
+**Refuting tests:** [PROVED] The repair fails if (1) the monitor cannot provide
+the query-label index map and relation coefficients before the call, (2) the
+left-kernel polynomial can vanish identically despite a nonzero kernel vector,
+(3) a valid hidden exponent need not be a root, (4) two distinct candidates
+can pass verification for a nonidentity base, (5) the simulator's behavior
+depends on the trace presentation rather than only on the solver query, or
+(6) the reduction guarantee excludes the possibly inefficient perfect solver.
+
+**Did:**
+- Marked A008 superseded and completed A009 with a formal CAT-FBB pair
+  \((R,T)\), a quantitative black-box guarantee, a call-local label map, and
+  group-verified affine certificates.
+- Wrote a direct specialized \(q\)-SDH proof rather than importing the
+  Lu--Zhandry meta-reduction as a black box.
+- Corrected the literature attribution: Lemma 5.3 bounds the candidate list,
+  Lemma 5.4 establishes efficiency, and later hybrids prove the transcript
+  relation; Section 1.4 already covers AGM explanations.
+- Restricted the structured-GGM bridge to exposed star derivations or
+  successful call-relevant factor-base factorizations, and restated the
+  bilinear result as a typed trace lemma.
+- Extended the audit code to compute a nonzero left-kernel vector and toy root
+  list, added three adversarial tests, regenerated the smoke/full JSON
+  certificates, and updated every research artifact.
+- Completed the mandatory fifth-session audit in
+  `audits/AUDIT-2026-07-26.md`.
+
+**Found:**
+- [PROVED] Including the base row \(H\) gives
+  \(\widetilde M\in\mathbb F_r^{(q+1)\times(d+1)}\), so the specialized CAT
+  threshold is \(d<q\), one dimension stronger than the preregistered
+  \(d+1<q\) sketch.
+- [PROVED] A nonzero
+  \(\lambda\in\ker(\widetilde M^\mathsf T)\) defines
+  \(f_\lambda(Z)=\sum_{j=0}^q\lambda_jZ^j\). For every valid query,
+  \(\widetilde M\eta^\mathsf T=w(1,x,\ldots,x^q)^\mathsf T\), hence
+  \(f_\lambda(x)=0\); real-group checks select at most one root.
+- [PROVED] Las Vegas finite-field factorization gives an exact
+  expected-PPT simulation. Bounded verified trials repeated
+  \(\lambda\) times give strict PPT with negligible total error across
+  polynomially many solver calls.
+- [PROVED] If the CAT guarantee is
+  \(\operatorname{Adv}_F(R^S)\ge
+  \operatorname{Succ}_{q\text{-SDH}}(S)/p-\nu\), then a CAT budget
+  \(\kappa<q\) yields expected-PPT advantage at least \(1/p-\nu\), or the
+  same bound minus a negligible strict-PPT simulation term.
+- [EMPIRICAL: \(\mathbb F_{101}\), 2026-07-26] The eight-row,
+  three-column \((H,X_1,\ldots,X_7)\) fixture produces a nonzero annihilator,
+  kills every column, includes the hidden exponent in a root list of size at
+  most seven, handles \(x=0\), and rejects full row rank.
+
+**Prediction vs. outcome:** [PROVED] The certificate-interface prediction
+matched, but the adversarial audit corrected the priority and runtime claims.
+Retaining \(H\) gives \(d<q\), but Lu--Zhandry §1.1 already contains that
+specialized base-row count, root list, group check, and same-behavior
+simulation. Exactness is stated for Las Vegas expected PPT; the strict-PPT
+execution is stated at negligible statistical distance using a capped,
+verified factoring compiler and an explicit call bound.
+
+**Changed my mind about:** [PROVED] The candidate contribution cannot be
+described as a new column-space, base-row, exact-simulator, or AGM theorem. Its
+only potentially separate content is the public, call-local, equality-checked
+affine quotient interface. AGM, RO-AGM, and AGMOS are now compared explicitly,
+and no strict-extension or priority claim is made.
+
+**Next:** Prove a model-comparison theorem and identify a natural class whose
+late public affine relations add scope beyond AGM, RO-AGM, or AGMOS. The paper
+now gives an operational branch-resolved affine API example, but does not claim
+that this establishes novelty.
+
+**End checklist:**
+- [x] A009 completed; A008 marked superseded; no active `[UNVERIFIED]` claim.
+- [x] State, sub-goals, notes, bibliography, open question, references,
+  fifth-session audit, and handoff updated.
+- [x] [EMPIRICAL] Python 3.13.4 environment check passed; all 70 shared tests
+  and all 13 P2.2 tests passed. Smoke/full certificates are byte-identical to
+  the recorded JSON files.
+- [x] [EMPIRICAL] Typst 0.15.1 compiled `output/pdf/P2.2.pdf` without warnings
+  (23 pages). Poppler rendered all pages at 144 dpi; every page was visually
+  inspected. No clipping, overlap, empty page, missing citation, broken
+  reference, placeholder, or unreadable table remains.
+- [x] [PROVED] `HANDOFF.md` is 118 lines, below the 120-line cap.
+
+## Session 7 — 2026-07-26
+
+**Goal:** Stop treating PDF polish or CAT syntax as the research endpoint and
+extract a genuinely new, model-relevant theorem from the remaining
+RO-AGM/AGMOS branch.
+
+**Prediction:** [CONJECTURE] Algebraic explanations for group-valued oracle
+answers should give a direct rank budget. The difficult point will be whether
+earlier perfect-solver replies accumulate as new independent coordinates and
+destroy a call-local lower bound.
+
+**Did:**
+- Completed A010 and a separate adversarial theorem audit.
+- Proved a substitution lemma eliminating every earlier deterministic
+  perfect-solver reply from later algebraic explanations.
+- Split each solver-call matrix into fixed-game and oracle/sampling blocks and
+  derived the sharp \(q-n\) oracle-coefficient-rank threshold.
+- Added exact rank/normalization code and seven tests.
+- Rechecked Lu--Zhandry, AGM/RO-AGM, AGMOS, and a positive
+  AGMOS-style \(q\)-SDH application using primary sources.
+- Completed A011's coefficient-oblivious rank-or-rarity theorem, tested every
+  small affine image, and recorded why TOFR does not close solver feedback.
+- Integrated A010/A011 into papers/P2.2.typ as the main contribution and
+  rebuilt the paper as a 27-page PDF.
+
+**Found:**
+- [PROVED] For \(C=[C_I\mid C_Q]\),
+  \(\operatorname{rank}C\le n+1+\operatorname{rank}C_Q\). If the oracle block
+  has rank \(\sigma<q-n\), the complete \(q+1\)-row query is rank deficient and
+  the Lu--Zhandry perfect-solver simulation applies.
+- [PROVED] A reduction basing \(q\)-SDH on a hard fixed game must therefore
+  reach one call with \(\sigma\ge q-n\) with nonnegligible probability.
+  Quantitatively,
+  \(\delta\ge1/p-\nu-\epsilon_{\mathrm{ext}}-\mu\), with the strict-PPT
+  compiler loss added when required.
+- [PROVED] The threshold is sharp for coefficient-only arguments by splitting
+  \(I_{q+1}\) into \(n+1\) initial and \(q-n\) oracle columns.
+- [PROVED] For uniform sample logs independent of the coefficients, validity
+  is at most \(\min\{1,r(r-1)/r^\sigma\}\). A full-rank first call is therefore
+  valid with probability below \(1/r\) when \(q\ge n+3\).
+- [PROVED] The adaptive extension is not automatic: low-rank solver replies
+  can make later normalized coefficients depend on earlier sample logs, and
+  standard type-3 TOFR does not expose all required same-source powers.
+- [EMPIRICAL] The candidate new contribution is the established-model
+  extension and rank resource lower bound, not the root-list method. Bounded
+  negative search does not establish priority.
+
+**Attempt that needed correction:** [EMPIRICAL] The first binary-matrix test
+only enumerated matrices with \(q\) total columns. Although valid, it did not
+directly exercise arbitrarily many redundant sampling columns, so its prose
+overstated the evidence. It was replaced by an exhaustive test of 36,928
+matrices with \(q+1\) sampling columns and an explicit sample-rank filter.
+
+**Next:** Build a solver-feedback-stable incidence invariant or same-source
+bounded-degree oracle-relation theorem, or construct a useful high-rank
+reduction. Seek expert priority review before claiming novelty.
+
+**End checklist:**
+- [x] A010, A011, and AUDIT-A010-2026-07-26.md completed.
+- [x] All 70 shared tests and all 23 P2.2 tests pass under Python 3.13.4.
+- [x] Bytecode compilation passes.
+- [x] HANDOFF.md is 120 lines, meeting the 120-line cap.
+- [x] The 27-page PDF compiles without warnings; every page was rendered and
+  visually inspected at full-page scale, with targeted original-resolution QA.
+- [x] Smoke and full audit certificates were regenerated and are byte-identical
+  to the recorded 2026-07-26 artifacts.
